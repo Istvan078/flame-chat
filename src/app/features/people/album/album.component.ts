@@ -14,7 +14,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Subscription, map } from 'rxjs';
 import { FilesModalComponent } from '../../../shared/ui/files-modal/files-modal.component';
 import { Router } from '@angular/router';
-import { UtilityService } from 'src/app/services/utility.service';
+import { PeopleStateService } from 'src/app/features/people/people-state.service';
 import { SharedModule } from '../../../shared/shared.module';
 
 @Component({
@@ -47,7 +47,7 @@ export class AlbumComponent implements OnInit, OnDestroy {
     private modalRef: NgbModal,
     private firestore: MessagingFirestoreService,
     private router: Router,
-    private utilsService: UtilityService
+    private utilsService: PeopleStateService
   ) {}
   ngOnInit(): void {
     const shouldNavigate = localStorage.getItem('shouldNavigate');

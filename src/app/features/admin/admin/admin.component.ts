@@ -4,7 +4,7 @@ import { Component, inject, Input, OnInit } from '@angular/core';
 import { Observable, Subscription, take } from 'rxjs';
 import { Post } from 'src/app/features/posts/post.model';
 import { Friends, UserClass } from 'src/app/features/people/user.model';
-import { UtilityService } from 'src/app/services/utility.service';
+import { PeopleStateService } from 'src/app/features/people/people-state.service';
 import { ModalComponent } from '../../../shared/ui/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { AuthService } from 'src/app/core/session/auth.service';
@@ -21,7 +21,7 @@ import { RouterModule } from '@angular/router';
 export class AdminComponent implements OnInit {
   private shellNavigation = inject(ShellNavigationService);
 
-  utilService = inject(UtilityService);
+  utilService = inject(PeopleStateService);
   firestoreService = inject(PostsService);
   ngbModal = inject(NgbModal);
   authService = inject(AuthService);

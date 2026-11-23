@@ -2,7 +2,7 @@ import { PeopleService } from 'src/app/features/people/people.service';
 import { MessagesService } from 'src/app/features/messaging/messages.service';
 import { inject, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Chat } from 'src/app/features/messaging/chat.model';
-import { UtilityService } from 'src/app/services/utility.service';
+import { PeopleStateService } from 'src/app/features/people/people-state.service';
 
 @Component({
   selector: 'app-visited-me',
@@ -19,7 +19,7 @@ export class VisitedMeComponent implements OnInit {
   @Output() backToChats: EventEmitter<boolean> = new EventEmitter();
   constructor(
     private base: PeopleService,
-    private utilityService: UtilityService,
+    private utilityService: PeopleStateService,
   ) {}
 
   ngOnInit(): void {

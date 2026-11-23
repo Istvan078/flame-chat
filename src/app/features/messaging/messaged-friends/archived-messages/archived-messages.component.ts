@@ -3,7 +3,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Router } from '@angular/router';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { UserClass } from 'src/app/features/people/user.model';
-import { UtilityService } from 'src/app/services/utility.service';
+import { PeopleStateService } from 'src/app/features/people/people-state.service';
 
 @Component({
   selector: 'app-archived-messages',
@@ -22,7 +22,7 @@ export class ArchivedMessagesComponent implements OnInit {
   isMessMenu: boolean = false;
   constructor(
     private router: Router,
-    private utilServ: UtilityService,
+    private utilServ: PeopleStateService,
     private base: PeopleService,
   ) {}
 

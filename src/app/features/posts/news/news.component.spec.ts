@@ -11,14 +11,14 @@ import { BehaviorSubject, of, Subject } from 'rxjs';
 import { UserClass } from 'src/app/features/people/user.model';
 import { MessagesService } from 'src/app/features/messaging/messages.service';
 import { PostsService } from 'src/app/features/posts/posts.service';
-import { UtilityService } from 'src/app/services/utility.service';
+import { PeopleStateService } from 'src/app/features/people/people-state.service';
 import { NewsComponent } from './news.component';
 import { PushNotificationsService } from 'src/app/features/notifications/push-notifications.service';
 
 describe('NewsComponent', () => {
   let component: NewsComponent;
   let fixture: ComponentFixture<NewsComponent>;
-  let utilityService: jasmine.SpyObj<UtilityService>;
+  let utilityService: jasmine.SpyObj<PeopleStateService>;
   let userDetails: Subject<{
     userProfiles: UserClass[];
     userProfile: UserClass;
@@ -27,7 +27,7 @@ describe('NewsComponent', () => {
 
   beforeEach(async () => {
     userDetails = new Subject();
-    utilityService = jasmine.createSpyObj('UtilityService', [
+    utilityService = jasmine.createSpyObj('PeopleStateService', [
       'getUserProfiles',
     ]);
     utilityService.getUserProfiles.and.resolveTo(userDetails.asObservable());
@@ -37,7 +37,7 @@ describe('NewsComponent', () => {
       providers: [
         provideHttpClient(),
         provideNoopAnimations(),
-        { provide: UtilityService, useValue: utilityService },
+        { provide: PeopleStateService, useValue: utilityService },
         { provide: PushNotificationsService, useValue: {} },
         {
           provide: MessagesService,

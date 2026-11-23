@@ -4,7 +4,7 @@ import { inject, Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { AuthService } from 'src/app/core/session/auth.service';
-import { UtilityService } from 'src/app/services/utility.service';
+import { PeopleStateService } from 'src/app/features/people/people-state.service';
 
 @Component({
   selector: 'app-bottom-nav',
@@ -20,7 +20,7 @@ export class BottomNavComponent implements OnInit, OnDestroy {
   constructor(
     private router: Router,
     private base: PeopleService,
-    private util: UtilityService,
+    private util: PeopleStateService,
     private auth: AuthService,
   ) {}
 

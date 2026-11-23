@@ -11,13 +11,13 @@ import { BehaviorSubject, Observable, of, Subject } from 'rxjs';
 import { UserClass } from 'src/app/features/people/user.model';
 import { PeopleService } from 'src/app/features/people/people.service';
 import { PostsService } from 'src/app/features/posts/posts.service';
-import { UtilityService } from 'src/app/services/utility.service';
+import { PeopleStateService } from 'src/app/features/people/people-state.service';
 import { MyPostsComponent } from './my-posts.component';
 
 describe('MyPostsComponent initialization', () => {
   let component: MyPostsComponent;
   let fixture: ComponentFixture<MyPostsComponent>;
-  let utility: jasmine.SpyObj<UtilityService>;
+  let utility: jasmine.SpyObj<PeopleStateService>;
   let routeParams: BehaviorSubject<{}>;
   let postUpdates: Subject<{ isGetMyPosts: boolean }>;
   const user = Object.assign(new UserClass(), {
@@ -34,7 +34,7 @@ describe('MyPostsComponent initialization', () => {
   };
 
   beforeEach(async () => {
-    utility = jasmine.createSpyObj('UtilityService', ['getUserProfiles']);
+    utility = jasmine.createSpyObj('PeopleStateService', ['getUserProfiles']);
     utility.getUserProfiles.and.resolveTo(of(details));
     routeParams = new BehaviorSubject({});
     postUpdates = new Subject();
@@ -44,7 +44,7 @@ describe('MyPostsComponent initialization', () => {
       providers: [
         provideRouter([]),
         provideNoopAnimations(),
-        { provide: UtilityService, useValue: utility },
+        { provide: PeopleStateService, useValue: utility },
         { provide: PeopleService, useValue: {} },
         {
           provide: PostsService,

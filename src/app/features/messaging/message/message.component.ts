@@ -16,6 +16,7 @@ import {
 import { inject, Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { catchError, map, Observable, of, Subject, Subscription } from 'rxjs';
 import { Friends, UserClass } from 'src/app/features/people/user.model';
+import { PeopleStateService } from 'src/app/features/people/people-state.service';
 import { UtilityService } from 'src/app/services/utility.service';
 import { FilesModalComponent } from '../../../shared/ui/files-modal/files-modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -33,6 +34,7 @@ import { SnackbarComponent } from '../snackbar/snackbar.component';
 import { SharedModule } from '../../../shared/shared.module';
 import { DomSanitizer } from '@angular/platform-browser';
 import { ChatModalComponent } from '../chat-modal/chat-modal.component';
+import { setReactionsArr } from '../message-reactions';
 
 @Component({
   selector: 'app-message',
@@ -82,6 +84,7 @@ import { ChatModalComponent } from '../chat-modal/chat-modal.component';
   ],
 })
 export class MessageComponent implements OnInit, OnDestroy {
+  private utilityService = inject(UtilityService);
   private messageSuggestions = inject(MessageSuggestionsService);
   private peopleService = inject(PeopleService);
   private emailService = inject(EmailService);
@@ -159,7 +162,7 @@ export class MessageComponent implements OnInit, OnDestroy {
   messTransfSubscr: Subscription = Subscription.EMPTY;
 
   constructor(
-    private utilService: UtilityService,
+    private utilService: PeopleStateService,
     private base: MessagesService,
     private auth: AuthService,
     private firestore: MessagingFirestoreService,
@@ -277,7 +280,7 @@ export class MessageComponent implements OnInit, OnDestroy {
               }, 200);
               ///// GETTING FILES FOR CHAT END//////
             }
-            this.reactions = this.utilService.setReactionsArr();
+            this.reactions = setReactionsArr();
             this.msgThemes = this.messageSuggestions.getMsgThemes();
             this.setMsgTheme();
             this.getFriendOnlineState();
@@ -355,7 +358,7 @@ export class MessageComponent implements OnInit, OnDestroy {
   }
 
   getFriendOnlineState() {
-    this.selectedFriend.lastTimeOnline = this.utilService.calcMinutesPassed(
+    this.selectedFriend.lastTimeOnline = this.utilityService.calcMinutesPassed(
       this.selectedFriend.lastTimeOnline,
     );
   }
@@ -684,7 +687,7 @@ export class MessageComponent implements OnInit, OnDestroy {
         // metódus segítségével(formázva)) //
         this.visibleMessages = this.visibleMessages.map(mess => {
           if (mess.message.viewTimeStamp) {
-            mess.message.viewTimeStamp = this.utilService.calcMinutesPassed(
+            mess.message.viewTimeStamp = this.utilityService.calcMinutesPassed(
               mess.message.timeStamp,
             );
           }
@@ -809,7 +812,7 @@ export class MessageComponent implements OnInit, OnDestroy {
           .subscribe((msg: any) => {
             if (!msg) isMyMsg = true;
             if (msg) {
-              msg.message.viewTimeStamp = this.utilService.calcMinutesPassed(
+              msg.message.viewTimeStamp = this.utilityService.calcMinutesPassed(
                 msg.message.timeStamp,
               );
               if (!msg.message?.message.includes('https://'))
@@ -832,7 +835,7 @@ export class MessageComponent implements OnInit, OnDestroy {
             )
             .subscribe((msg: any) => {
               if (msg) {
-                msg.message.viewTimeStamp = this.utilService.calcMinutesPassed(
+                msg.message.viewTimeStamp = this.utilityService.calcMinutesPassed(
                   msg.message.timeStamp,
                 );
                 this.sortingMsgsArr.push(msg);
@@ -1101,7 +1104,7 @@ export class MessageComponent implements OnInit, OnDestroy {
           this.userProfile.key,
         );
       }
-      mess.message.viewTimeStamp = this.utilService.calcMinutesPassed(
+      mess.message.viewTimeStamp = this.utilityService.calcMinutesPassed(
         mess.message.timeStamp,
       );
       mess.message.timeStamp = new Date(mess.message.timeStamp).getTime();
@@ -1268,7 +1271,7 @@ export class MessageComponent implements OnInit, OnDestroy {
         }
 
         for (let msg of msgArr) {
-          msg.message.viewTimeStamp = this.utilService.calcMinutesPassed(
+          msg.message.viewTimeStamp = this.utilityService.calcMinutesPassed(
             new Date(msg.message.timeStamp),
           );
           if (

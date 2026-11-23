@@ -17,7 +17,7 @@ import { Friends, UserClass } from 'src/app/features/people/user.model';
 import { ModalComponent } from '../../../shared/ui/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { HttpClient } from '@angular/common/http';
-import { UtilityService } from 'src/app/services/utility.service';
+import { PeopleStateService } from 'src/app/features/people/people-state.service';
 import {
   animate,
   keyframes,
@@ -115,7 +115,7 @@ export class NewsComponent implements OnInit, AfterViewInit, OnDestroy {
   constructor(
     private firestoreService: PostsService,
     private base: MessagesService,
-    private utilityService: UtilityService,
+    private utilityService: PeopleStateService,
     private ngbModal: NgbModal,
     private http: HttpClient,
     private matDialog: MatDialog,

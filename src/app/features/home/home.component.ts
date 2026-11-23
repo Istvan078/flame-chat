@@ -13,7 +13,11 @@ import {
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { Observable, Subscription } from 'rxjs';
-import { ForUserSubject, Friends, UserClass } from 'src/app/features/people/user.model';
+import {
+  ForUserSubject,
+  Friends,
+  UserClass,
+} from 'src/app/features/people/user.model';
 import { AuthService } from 'src/app/core/session/auth.service';
 import { MatAccordion } from '@angular/material/expansion';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -28,12 +32,12 @@ import {
   transition,
   trigger,
 } from '@angular/animations';
-import { UtilityService } from 'src/app/services/utility.service';
+import { PeopleStateService } from 'src/app/features/people/people-state.service';
 
 @Component({
-  selector: 'app-chat',
-  templateUrl: './chat.component.html',
-  styleUrls: ['./chat.component.scss'],
+  selector: 'app-home',
+  templateUrl: './home.component.html',
+  styleUrls: ['./home.component.scss'],
   animations: [
     trigger('slide-in-out', [
       state(
@@ -96,7 +100,7 @@ import { UtilityService } from 'src/app/services/utility.service';
   ],
   standalone: false,
 })
-export class ChatComponent implements OnInit, AfterViewInit, OnDestroy {
+export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   private pushNotifications = inject(PushNotificationsService);
   private messagesService = inject(MessagesService);
 
@@ -199,7 +203,7 @@ export class ChatComponent implements OnInit, AfterViewInit, OnDestroy {
     private ngbModal: NgbModal,
     private firestore: PostsService,
     private toastService: ToastService,
-    private utilService: UtilityService,
+    private utilService: PeopleStateService,
   ) {}
   async ngOnInit() {
     this.auth.authNullSubject.subscribe(authNull => {
@@ -223,13 +227,12 @@ export class ChatComponent implements OnInit, AfterViewInit, OnDestroy {
       if (this.notConfirmedMeUsers.length || this.userNotFriends.length)
         this.friendsOn = true;
     });
-    this.getAllMessagesSubjectSub = this.messagesService.getAllMessagesSubject.subscribe(
-      obj => {
+    this.getAllMessagesSubjectSub =
+      this.messagesService.getAllMessagesSubject.subscribe(obj => {
         if (obj.haventSeenMessagesArr) {
           this.haventSeenMessagesArr = obj.haventSeenMessagesArr;
         }
-      },
-    );
+      });
 
     new Promise(res => {
       this.userLoggedInSubscription = this.auth

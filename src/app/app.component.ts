@@ -10,7 +10,7 @@ import {
 import { Subscription } from 'rxjs';
 import { SwUpdate } from '@angular/service-worker';
 import { MatDialog } from '@angular/material/dialog';
-import { UtilityService } from './services/utility.service';
+import { PeopleStateService } from './features/people/people-state.service';
 import { TranslateService } from '@ngx-translate/core';
 
 @Component({
@@ -33,7 +33,7 @@ export class AppComponent implements OnInit, OnDestroy {
   private matDialog = inject(MatDialog);
   private onDestroyRef = inject(DestroyRef);
   private base = inject(MessagesService);
-  private utilService = inject(UtilityService);
+  private utilService = inject(PeopleStateService);
 
   constructor(
     private swUpdate: SwUpdate,

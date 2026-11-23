@@ -16,7 +16,7 @@ import { Subscription } from 'rxjs';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { UserClass } from 'src/app/features/people/user.model';
 import { Form } from 'src/app/features/posts/form.model';
-import { UtilityService } from 'src/app/services/utility.service';
+import { PeopleStateService } from 'src/app/features/people/people-state.service';
 
 @Component({
   selector: "'app-posts', 'form[appPosts]'",
@@ -33,7 +33,7 @@ export class PostsComponent implements OnInit, AfterContentInit {
   // @HostBinding('formGroup') formGroup: any;
   submitForm = output();
   AllFormData = signal<Form[]>([]);
-  utilService = inject(UtilityService);
+  utilService = inject(PeopleStateService);
   fBuilder = inject(FormBuilder);
   publishForm: FormGroup = this.fBuilder.group({
     name: [{ value: '', disabled: true }],

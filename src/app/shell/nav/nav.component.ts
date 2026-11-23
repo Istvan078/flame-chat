@@ -6,7 +6,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Subscription } from 'rxjs';
 import { UserClass } from 'src/app/features/people/user.model';
 import { AuthService } from 'src/app/core/session/auth.service';
-import { UtilityService } from 'src/app/services/utility.service';
+import { PeopleStateService } from 'src/app/features/people/people-state.service';
 
 @Component({
   selector: 'app-nav',
@@ -36,7 +36,7 @@ export class NavComponent implements OnInit, OnDestroy {
     private base: PeopleService,
     private modalRef: NgbModal,
     private fireStoreService: PushNotificationsService,
-    private utilService: UtilityService,
+    private utilService: PeopleStateService,
   ) {}
 
   ngOnInit(): void {

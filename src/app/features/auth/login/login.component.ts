@@ -7,7 +7,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { UserClass } from 'src/app/features/people/user.model';
 import { AuthService } from 'src/app/core/session/auth.service';
 import { ModalComponent } from '../../../shared/ui/modal/modal.component';
-import { UtilityService } from 'src/app/services/utility.service';
+import { PeopleStateService } from 'src/app/features/people/people-state.service';
 import { SharedModule } from '../../../shared/shared.module';
 import { IonicModule } from '../../../shared/ionic.module';
 import { SelectCustomEvent } from '@ionic/angular';
@@ -39,7 +39,7 @@ export class LoginComponent implements OnInit {
     private router: Router,
     private base: PeopleService,
     private modalRef: NgbModal,
-    private utilService: UtilityService,
+    private utilService: PeopleStateService,
     private translateService: TranslateService,
   ) {}
 

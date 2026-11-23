@@ -19,6 +19,7 @@ import {
 import { Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { Friends, UserClass } from 'src/app/features/people/user.model';
+import { PeopleStateService } from 'src/app/features/people/people-state.service';
 import { UtilityService } from 'src/app/services/utility.service';
 import { SharedModule } from '../../../shared/shared.module';
 
@@ -75,6 +76,7 @@ import { SharedModule } from '../../../shared/shared.module';
   ],
 })
 export class MessagedFriendsComponent implements OnInit, OnDestroy {
+  private utilityService = inject(UtilityService);
   private peopleService = inject(PeopleService);
 
   @ViewChild('messageCardCont') messageCardCont!: ElementRef;
@@ -119,7 +121,7 @@ export class MessagedFriendsComponent implements OnInit, OnDestroy {
 
   constructor(
     private base: MessagesService,
-    private utilService: UtilityService,
+    private utilService: PeopleStateService,
     private element: ElementRef,
     private router: Router
   ) {}
@@ -277,7 +279,7 @@ export class MessagedFriendsComponent implements OnInit, OnDestroy {
                 if (uP?.lastTimeOnline)
                   fr.online =
                     uP.lastTimeOnline < fiveMinsAgo ? false : uP.online;
-                fr.lastTimeOnline = this.utilService.calcMinutesPassed(
+                fr.lastTimeOnline = this.utilityService.calcMinutesPassed(
                   uP.lastTimeOnline
                 );
                 fr.visibility = true;
@@ -295,7 +297,7 @@ export class MessagedFriendsComponent implements OnInit, OnDestroy {
                   if (uP?.lastTimeOnline)
                     fr.online =
                       uP.lastTimeOnline < fiveMinsAgo ? false : uP.online;
-                  fr.lastTimeOnline = this.utilService.calcMinutesPassed(
+                  fr.lastTimeOnline = this.utilityService.calcMinutesPassed(
                     uP.lastTimeOnline
                   );
                   fr.visibility = true;
@@ -415,7 +417,7 @@ export class MessagedFriendsComponent implements OnInit, OnDestroy {
       // metódus segítségével(formázva)) //
       this.allChatsArray = this.allChatsArray.map(mess => {
         if (!mess.message.viewTimeStamp || mess.message.viewTimeStamp == '') {
-          mess.message.viewTimeStamp = this.utilService.calcMinutesPassed(
+          mess.message.viewTimeStamp = this.utilityService.calcMinutesPassed(
             mess.message.timeStamp
           );
         }

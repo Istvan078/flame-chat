@@ -30,13 +30,6 @@ import { FilterPipe } from 'src/app/shared/pipes/filter.pipe';
 import { ShortenPipe } from 'src/app/shared/pipes/shorten.pipe';
 import { SortPipe } from 'src/app/shared/pipes/sort.pipe';
 
-import { AngularFireModule } from '@angular/fire/compat';
-import { AngularFireDatabaseModule } from '@angular/fire/compat/database';
-import { AngularFireStorageModule } from '@angular/fire/compat/storage';
-import { AngularFirestoreModule } from '@angular/fire/compat/firestore';
-import { AngularFireAuthModule } from '@angular/fire/compat/auth';
-import { AngularFireMessagingModule } from '@angular/fire/compat/messaging';
-import { Environments } from 'src/app/environments';
 import { TranslateModule } from '@ngx-translate/core';
 import { register } from 'swiper/element/bundle';
 import { RouterModule } from '@angular/router';
@@ -76,13 +69,6 @@ register();
     MatSnackBarModule,
     MatMenuModule,
     NgbModalModule,
-
-    AngularFireModule.initializeApp(Environments.firebaseConfig),
-    AngularFireDatabaseModule,
-    AngularFireAuthModule,
-    AngularFirestoreModule.enablePersistence({ synchronizeTabs: true }),
-    AngularFireStorageModule,
-    AngularFireMessagingModule,
   ],
   exports: [
     NgbModule,

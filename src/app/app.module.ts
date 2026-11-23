@@ -19,6 +19,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { UsersComponent } from './features/admin/users/users.component';
 import { LoadingSpinnerComponent } from './shared/loading-spinner.component';
 
+import { FirebaseModule } from './core/firebase/firebase.module';
 import { SharedModule } from './shared/shared.module';
 import { ModalComponent } from './shared/ui/modal/modal.component';
 import { NotificationsComponent } from './features/notifications/notifications/notifications.component';
@@ -63,6 +64,7 @@ import { IonApp, IonRouterOutlet, provideIonicAngular } from '@ionic/angular';
     }),
     AppRoutingModule,
     BrowserAnimationsModule,
+    FirebaseModule,
     SharedModule,
     NgbTooltipModule,
     NgbModalModule,

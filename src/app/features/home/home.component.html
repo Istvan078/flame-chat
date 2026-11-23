@@ -8,6 +8,26 @@
     </span>
     <span class="spacer"></span>
 
+    <!-- SEARCH SECTION -->
+    <section class="search-section">
+      <button
+        (click)="searchField.hidden = !searchField.hidden"
+        class="btn search-section__search-btn"
+      >
+        <mat-icon class="u-align-middle">search</mat-icon>
+        {{ searchField.hidden ? 'Search By Name' : '' }}
+      </button>
+      <input
+        hidden="true"
+        class="search-section__search-field"
+        placeholder="{{ 'mainPage.searchByName' | translate }}"
+        #searchField
+        type="text"
+        [(ngModel)]="userSearched"
+        (keyup)="searchUser()"
+      />
+    </section>
+
     <mat-slide-toggle
       #slideToggle
       (click)="
@@ -32,26 +52,6 @@
       />
     </button>
   </mat-toolbar>
-
-  <!-- SEARCH SECTION -->
-  <section class="search-section">
-    <button
-      (click)="searchField.hidden = !searchField.hidden"
-      class="btn search-section__search-btn"
-    >
-      <mat-icon class="u-align-middle">search</mat-icon>
-      {{ searchField.hidden ? 'Search By Name' : '' }}
-    </button>
-    <input
-      hidden="true"
-      class="search-section__search-field"
-      placeholder="{{ 'mainPage.searchByName' | translate }}"
-      #searchField
-      type="text"
-      [(ngModel)]="userSearched"
-      (keyup)="searchUser()"
-    />
-  </section>
 
   <!-- SEARCH RESULTS BLOCK -->
   <section class="search-results u-flex">

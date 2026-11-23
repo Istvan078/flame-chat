@@ -15,7 +15,7 @@ import { FirebaseUser } from 'src/app/core/session/firebase-user.model';
 import { UserClass } from 'src/app/features/people/user.model';
 import { AuthService } from 'src/app/core/session/auth.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { UtilityService } from 'src/app/services/utility.service';
+import { PeopleStateService } from 'src/app/features/people/people-state.service';
 import { FilesModalComponent } from '../../../shared/ui/files-modal/files-modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { SharedModule } from '../../../shared/shared.module';
@@ -73,7 +73,7 @@ export class UserProfileComponent implements AfterViewInit, OnInit, OnDestroy {
     private auth: AuthService,
     private base: PeopleService,
     private route: Router,
-    private utilityService: UtilityService,
+    private utilityService: PeopleStateService,
     private modalRef: NgbModal,
     private translate: TranslateService,
   ) {}

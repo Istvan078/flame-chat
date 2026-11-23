@@ -1,10 +1,10 @@
 import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
-import { ChatComponent } from '../../features/home/chat.component';
+import { HomeComponent } from './home.component';
 import { SharedModule } from '../../shared/shared.module';
 import { RouterModule } from '@angular/router';
 import { ToastComponent } from '../../shared/ui/toast/toast.component';
 import { MainMenuModalComponent } from '../../shell/main-menu-modal/main-menu-modal.component';
-import { chatRoutes } from '../../signed-in.routes';
+import { signedInRoutes } from '../../signed-in.routes';
 
 // HA NINCS DISPLAYNAME A USERNEK NEM LÉPHET BE A CHAT ÚTVONALRA //
 // Visszanavigálom profillétrehozó felületre
@@ -18,9 +18,9 @@ import { chatRoutes } from '../../signed-in.routes';
 // };
 
 @NgModule({
-  declarations: [ChatComponent, ToastComponent, MainMenuModalComponent],
+  declarations: [HomeComponent, ToastComponent, MainMenuModalComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  imports: [SharedModule, RouterModule.forChild(chatRoutes)],
+  imports: [SharedModule, RouterModule.forChild(signedInRoutes)],
   exports: [],
 })
 export class ChatModule {}

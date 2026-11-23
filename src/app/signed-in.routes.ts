@@ -1,8 +1,8 @@
 import { Routes } from '@angular/router';
-import { ChatComponent } from './features/home/chat.component';
+import { HomeComponent } from './features/home/home.component';
 
-export const chatRoutes: Routes = [
-  { path: 'chat', component: ChatComponent },
+export const signedInRoutes: Routes = [
+  { path: 'chat', component: HomeComponent },
   {
     path: 'message',
     loadComponent: () =>
@@ -20,12 +20,16 @@ export const chatRoutes: Routes = [
   {
     path: 'my-posts',
     loadComponent: () =>
-      import('./features/posts/my-posts/my-posts.component').then(mod => mod.MyPostsComponent),
+      import('./features/posts/my-posts/my-posts.component').then(
+        mod => mod.MyPostsComponent,
+      ),
   },
   {
     path: 'album/:uid',
     loadComponent: () =>
-      import('./features/people/album/album.component').then(mod => mod.AlbumComponent),
+      import('./features/people/album/album.component').then(
+        mod => mod.AlbumComponent,
+      ),
   },
   {
     path: ':uid/friend-profile',
@@ -44,7 +48,9 @@ export const chatRoutes: Routes = [
   {
     path: 'feeds',
     loadComponent: () =>
-      import('./features/posts/news/news.component').then(mod => mod.NewsComponent),
+      import('./features/posts/news/news.component').then(
+        mod => mod.NewsComponent,
+      ),
   },
   { path: '**', redirectTo: '' },
 ];

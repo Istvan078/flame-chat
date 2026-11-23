@@ -6,7 +6,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { UserClass } from 'src/app/features/people/user.model';
 import { ToastService } from 'src/app/shared/ui/toast.service';
-import { UtilityService } from 'src/app/services/utility.service';
+import { PeopleStateService } from 'src/app/features/people/people-state.service';
 import { SharedModule } from '../../../shared/shared.module';
 
 @Component({
@@ -37,7 +37,7 @@ export class FriendProfileComponent implements OnInit, OnDestroy {
   constructor(
     private actRoute: ActivatedRoute,
     private base: PeopleService,
-    private utilService: UtilityService,
+    private utilService: PeopleStateService,
 
     // paginator opciói
     private pag: MatPaginatorIntl,

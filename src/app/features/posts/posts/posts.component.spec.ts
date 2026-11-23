@@ -8,14 +8,14 @@ import {
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { Observable, of } from 'rxjs';
 import { UserClass } from 'src/app/features/people/user.model';
-import { UtilityService } from 'src/app/services/utility.service';
+import { PeopleStateService } from 'src/app/features/people/people-state.service';
 import { PostFormService } from '../post-form.service';
 import { PostsComponent } from './posts.component';
 
 describe('PostsComponent', () => {
   let component: PostsComponent;
   let fixture: ComponentFixture<PostsComponent>;
-  let utilityService: jasmine.SpyObj<UtilityService>;
+  let utilityService: jasmine.SpyObj<PeopleStateService>;
   const user = Object.assign(new UserClass(), {
     uid: 'test-user',
     displayName: 'Test User',
@@ -23,7 +23,7 @@ describe('PostsComponent', () => {
   const userIds = [user.uid, 'friend-a', 'friend-b'];
 
   beforeEach(async () => {
-    utilityService = jasmine.createSpyObj('UtilityService', [
+    utilityService = jasmine.createSpyObj('PeopleStateService', [
       'getUserProfiles',
     ]);
     utilityService.getUserProfiles.and.resolveTo(
@@ -39,7 +39,7 @@ describe('PostsComponent', () => {
       imports: [PostsComponent],
       providers: [
         provideNoopAnimations(),
-        { provide: UtilityService, useValue: utilityService },
+        { provide: PeopleStateService, useValue: utilityService },
         { provide: PostFormService, useValue: { getFormDataForPosts: () => [] } },
       ],
     }).compileComponents();

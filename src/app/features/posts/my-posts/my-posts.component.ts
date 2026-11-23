@@ -9,7 +9,7 @@ import { Friends, UserClass } from 'src/app/features/people/user.model';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Observable, Subscription, take } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
-import { UtilityService } from 'src/app/services/utility.service';
+import { PeopleStateService } from 'src/app/features/people/people-state.service';
 import { MatDialog } from '@angular/material/dialog';
 import { MatModalComponent } from '../../../shared/ui/mat-modal/mat-modal.component';
 import { SharedModule } from '../../../shared/shared.module';
@@ -69,7 +69,7 @@ export class MyPostsComponent {
     private base: PeopleService,
     private ngbModal: NgbModal,
     private route: ActivatedRoute,
-    private utilService: UtilityService,
+    private utilService: PeopleStateService,
     private matDialog: MatDialog,
   ) {}
 

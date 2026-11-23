@@ -2,7 +2,7 @@ import { PeopleService } from 'src/app/features/people/people.service';
 import { Component, OnInit } from '@angular/core';
 import { MatDialogRef } from '@angular/material/dialog';
 import { UserClass } from 'src/app/features/people/user.model';
-import { UtilityService } from 'src/app/services/utility.service';
+import { PeopleStateService } from 'src/app/features/people/people-state.service';
 
 @Component({
   selector: 'app-main-menu-modal',
@@ -17,7 +17,7 @@ export class MainMenuModalComponent implements OnInit {
   userProfile: UserClass = new UserClass();
   constructor(
     public dialogRef: MatDialogRef<MainMenuModalComponent>,
-    private util: UtilityService,
+    private util: PeopleStateService,
     private base: PeopleService
   ) {}
 
