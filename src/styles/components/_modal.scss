@@ -1,0 +1,14 @@
+ion-modal.confirmation-modal {
+  --height: auto;
+  --width: min(100%, 480px);
+  --border-radius: 2.8rem 2.8rem 0 0;
+  --background: #f8f2fd;
+  --backdrop-opacity: 0.4;
+  --box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.12);
+
+  &::part(handle) {
+    background: #b6aabb;
+    width: 4.8rem;
+    height: 0.5rem;
+  }
+}

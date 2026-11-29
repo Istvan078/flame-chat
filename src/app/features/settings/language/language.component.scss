@@ -1,0 +1,16 @@
+@use 'src/styles/_styles.scss' as *;
+
+.content {
+  --background: transparent;
+}
+
+.settings-card {
+  background: $color-card;
+}
+
+.icon-wrapper {
+  &__icon {
+    --icon-radius: 0.7rem;
+    width: 3.6rem;
+  }
+}

@@ -1,0 +1,87 @@
+@use 'src/styles/abstracts/_variables.scss' as *;
+
+.page-intro {
+  display: grid;
+  padding: 2rem;
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-image: url('/assets/pics/header-wave.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: top right;
+    width: 55%;
+    max-width: 35rem;
+    aspect-ratio: 3/1;
+    z-index: -1;
+    pointer-events: none;
+  }
+  &__logo {
+    width: 40%;
+    margin-bottom: 1rem;
+  }
+  &__header {
+    display: grid;
+    justify-items: flex-start;
+    row-gap: 0.5rem;
+  }
+
+  &__title {
+  }
+
+  &__main {
+    display: grid;
+    justify-items: center;
+  }
+
+  &__illustration {
+    position: relative;
+    isolation: isolate;
+
+    display: grid;
+    place-items: center;
+
+    width: 16rem;
+    height: 10rem;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      background: rgba($color-primary, 0.1);
+    }
+
+    &::before {
+      width: 13rem;
+      height: 9rem;
+      border-radius: 45% 55% 60% 40%;
+      transform: rotate(-15deg);
+    }
+
+    &::after {
+      width: 16rem;
+      height: 7rem;
+      border-radius: 60% 40% 50% 50%;
+      transform: rotate(12deg);
+    }
+
+    ion-icon {
+      font-size: 7rem;
+      color: $color-primary;
+    }
+  }
+
+  &__description {
+    font-size: 1.5rem;
+    line-height: 1.6;
+    max-width: 34rem;
+    margin: 0;
+    text-align: center;
+  }
+}

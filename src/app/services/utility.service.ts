@@ -28,6 +28,9 @@ export class UtilityService {
     const lang = localStorage.getItem('lang');
     const newDate = new Date().getTime();
     sentMessDate = new Date(sentMessDate).getTime();
+    if (!Number.isFinite(sentMessDate)) {
+      return;
+    }
     // A különbség milliszekundumokban
     const diffMilliseconds = newDate - sentMessDate;
     // A különbség percekben
@@ -35,7 +38,7 @@ export class UtilityService {
     if (Math.sign(diffMilliseconds) === -1) passedMinsSMessSent = 0;
     else passedMinsSMessSent = Math.floor(diffMilliseconds / 1000 / 60);
     let hours: number = 0;
-    for (let i = 60; i < passedMinsSMessSent && i <= 1440; i += 60) {
+    for (let i = 60; i <= passedMinsSMessSent && i <= 1440; i += 60) {
       hours += 1;
     }
 

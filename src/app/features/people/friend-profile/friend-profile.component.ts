@@ -5,7 +5,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { UserClass } from 'src/app/features/people/user.model';
-import { ToastService } from 'src/app/shared/ui/toast.service';
+import { ToastService } from 'src/app/shared/services/toast.service';
 import { PeopleStateService } from 'src/app/features/people/people-state.service';
 import { SharedModule } from '../../../shared/shared.module';
 

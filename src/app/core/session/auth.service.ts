@@ -13,6 +13,7 @@ import { Router } from '@angular/router';
 import { AdminUsersService } from 'src/app/features/admin/admin-users.service';
 import { PushNotificationsService } from 'src/app/features/notifications/push-notifications.service';
 import { SessionStateService } from './session-state.service';
+import { NavController } from '@ionic/angular';
 
 // import  {NotificationsScript}  from '../utils/notifications';
 
@@ -64,6 +65,7 @@ export class AuthService {
     private router: Router,
     private sessionState: SessionStateService,
     private adminUsers: AdminUsersService,
+    private navCtrl: NavController,
   ) {
     this.isLoggedIn().subscribe((user: any) => {
       if (user) {
@@ -188,7 +190,10 @@ export class AuthService {
   async signOut() {
     this.isUserReadySubj.next(false);
     await this.aFireAuth.signOut();
-    this.router.navigate(['/login']);
+    await this.navCtrl.navigateRoot('/auth/login', {
+      animated: false,
+      replaceUrl: true,
+    });
   }
 
   signInWithGoogle() {

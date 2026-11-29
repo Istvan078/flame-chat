@@ -1,6 +1,6 @@
 import { Component, inject, input, output } from '@angular/core';
 import { NgbToast } from '@ng-bootstrap/ng-bootstrap';
-import { ToastService } from 'src/app/shared/ui/toast.service';
+import { ToastService } from 'src/app/shared/services/toast.service';
 
 @Component({
   selector: 'app-toast',

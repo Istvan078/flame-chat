@@ -22,7 +22,7 @@ import { AuthService } from 'src/app/core/session/auth.service';
 import { MatAccordion } from '@angular/material/expansion';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ModalComponent } from '../../shared/ui/modal/modal.component';
-import { ToastService } from 'src/app/shared/ui/toast.service';
+import { ToastService } from 'src/app/shared/services/toast.service';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
 import {
   animate,
@@ -531,13 +531,13 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
       this.notConfirmedMeUsers = this.notConfirmedMeUsers.filter(uP => uP);
       if (this.notConfirmedMeUsers.length)
         this.notConfirmedMeUsers.map(uP => {
-          this.toastService.addToast(
-            uP.displayName ? uP.displayName : uP.email!,
-            'Ismerősnek jelölt téged',
-            {
-              autohide: false,
-            },
-          );
+          // this.toastService.addToast(
+          //   uP.displayName ? uP.displayName : uP.email!,
+          //   'Ismerősnek jelölt téged',
+          //   {
+          //     autohide: false,
+          //   },
+          // );
         });
       this.utilService.forUserSubject.notConfirmedMeUsers =
         this.notConfirmedMeUsers;

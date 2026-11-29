@@ -1,0 +1,34 @@
+.radio {
+  appearance: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 0.2rem solid #a59ab5;
+  border-radius: 50%;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  transition: border-color 0.2s ease;
+
+  &::before {
+    content: '';
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 50%;
+    background: #920ac5;
+    transform: scale(0);
+    transition: transform 0.2s ease;
+  }
+
+  &:checked {
+    border-color: #920ac5;
+    &::before {
+      transform: scale(1);
+    }
+  }
+
+  &:focus-visible {
+    outline: 0.2rem solid #920ac5;
+    outline-offset: 0.3rem;
+  }
+}

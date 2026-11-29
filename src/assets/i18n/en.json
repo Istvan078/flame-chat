@@ -2,6 +2,11 @@
   "lang": "Language",
   "en": "English",
   "hu": "Hungarian",
+  "language": {
+    "description": "Choose the language you want to use in the app.",
+    "iconAlt": "Language Icon",
+    "changed": "Language changed successfully!"
+  },
   "auth": {
     "signup": "Create Account",
     "login": "Login",
@@ -57,6 +62,7 @@
     "suggestedFriends": "Suggested Friends"
   },
   "mainPage": {
+    "home": "Home",
     "messages": "Messages",
     "feeds": "Posts",
     "albums": "My Album",
@@ -67,17 +73,82 @@
     "publicPosts": "Public Posts",
     "yourConvs": "Your Conversations",
     "yourFriends": "Your Contacts",
-    "profAndSett": "Profilepicture and settings",
-    "searchByName": "Search by name"
+    "profAndSett": "Profile picture and settings",
+    "searchByName": "Search by name",
+    "search": "Search",
+    "viewAll": "View all",
+    "onlineFriends": "Online friends",
+    "profileLabel": "Profile",
+    "removeFriend": "Remove",
+    "loadingFriends": "Loading friends...",
+    "composer": {
+      "newPost": "New post",
+      "prompt": "What's on your mind?",
+      "photo": "Photo",
+      "takePhoto": "Take photo",
+      "mood": "Mood",
+      "publish": "Post"
+    },
+    "feed": {
+      "samplePost": "It was a great weekend at Lake Balaton! I'm already looking forward to our next trip together!",
+      "postPhoto": "Post photo",
+      "hoursAgo": "{{count}} hours ago",
+      "reactions": "You and {{count}} others",
+      "commentCount": "{{count}} comments",
+      "like": "Like",
+      "comment": "Comment",
+      "share": "Share"
+    },
+    "friendSuggestions": {
+      "oneMutualFriend": "1 mutual friend",
+      "mutualFriends": "{{count}} mutual friends"
+    },
+    "friendRequests": {
+      "received": "Sent you a friend request",
+      "confirm": "Confirm",
+      "unknownPerson": "I don't know them"
+    },
+    "notifications": {
+      "postLiked": "likes your post.",
+      "friendRequest": "wants to add you as a friend.",
+      "minutesAgo": "{{count}} minutes ago"
+    }
+  },
+  "messagedFriends": {
+    "all": "All",
+    "unread": "Unread",
+    "favourites": "Favourites",
+    "newMessage": "New message"
   },
   "menu": {
     "online": "Online",
     "offline": "Offline",
-    "changeVis": "Change Visibility"
+    "changeVis": "Change Visibility",
+    "accountAndVisibility": "Account and visibility",
+    "visibility": "Visibility",
+    "visibilityAvailable": "Currently: Available",
+    "visibilityHidden": "Currently: Hidden",
+    "blockedUsers": "Blocked users",
+    "archive": "Archive",
+    "settings": "Settings",
+    "notifications": "Notifications",
+    "appearance": "Appearance",
+    "other": "Other",
+    "helpAndFeedback": "Help and feedback",
+    "privacy": "Privacy",
+    "signOut": "Sign out",
+    "visibilityDialog": {
+      "title": "Hide your availability?",
+      "description": "Other users will no longer see your availability.",
+      "confirm": "Hide",
+      "cancel": "Cancel"
+    },
+    "visibilityUpdated": "Visibility updated",
+    "visibilityUpdateFailed": "Couldn't update visibility"
   },
   "bottom-nav": {
     "messages": "Messages",
-    "mainPage": "Main",
+    "mainPage": "Home",
     "menu": "Menu"
   },
   "directions": {

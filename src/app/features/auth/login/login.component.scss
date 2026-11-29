@@ -1,24 +1,4 @@
-// .main-container {
-//   display: flex;
-//   justify-content: center;
-//   align-items: center;
-//   height: 90vh;
-//   padding: 0 20px;
-//   background-color: rgb(74, 74, 207, 0.5);
-// }
-
-// form {
-//   display: grid;
-// }
-
-// .no-padding {
-//   padding-left: 0;
-//   padding-right: 0;
-// }
-
-// .span-div {
-//   width: fit-content;
-// }
+@use 'src/styles/_styles.scss' as *;
 
 .header {
 }
@@ -164,6 +144,13 @@ a {
 ion-card {
   border-radius: 1.3rem;
   width: 70%;
+  @include respond(phone) {
+    width: 95%;
+  }
+}
+
+ion-card-header {
+  padding: 1rem;
 }
 
 ion-card-content {

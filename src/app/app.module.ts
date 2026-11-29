@@ -28,11 +28,12 @@ import { FilesModalComponent } from './shared/ui/files-modal/files-modal.compone
 import { ServiceWorkerModule } from '@angular/service-worker';
 import { MatModalComponent } from './shared/ui/mat-modal/mat-modal.component';
 import { LocationComponent } from './features/admin/location/location.component';
-import { BottomNavComponent } from './shell/bottom-nav/bottom-nav.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { MainMenuComponent } from './shell/main-menu/main-menu.component';
 import { IonApp, IonRouterOutlet, provideIonicAngular } from '@ionic/angular';
+import { IonicModule } from './shared/ionic.module';
+import { DividerComponent } from 'src/app/shared/components/divider/divider.component';
 
 @NgModule({
   declarations: [
@@ -47,7 +48,6 @@ import { IonApp, IonRouterOutlet, provideIonicAngular } from '@ionic/angular';
     VisitedMeComponent,
     FilesModalComponent,
     MatModalComponent,
-    BottomNavComponent,
     MainMenuComponent,
   ],
   bootstrap: [AppComponent], // melyik komponenssel inditsa az appot
@@ -66,6 +66,7 @@ import { IonApp, IonRouterOutlet, provideIonicAngular } from '@ionic/angular';
     BrowserAnimationsModule,
     FirebaseModule,
     SharedModule,
+    IonicModule,
     NgbTooltipModule,
     NgbModalModule,
     ServiceWorkerModule.register('ngsw-worker.js', {
@@ -74,6 +75,7 @@ import { IonApp, IonRouterOutlet, provideIonicAngular } from '@ionic/angular';
       // or after 30 seconds (whichever comes first).
       registrationStrategy: 'registerWhenStable:10000',
     }),
+    DividerComponent,
   ],
   providers: [
     NgbTooltipConfig,

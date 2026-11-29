@@ -1,0 +1,202 @@
+<!-- <div class="messages-page">
+  <mat-toolbar color="primary" class="appbar" role="heading" aria-level="1">
+    <span class="title">Üzenetek</span>
+
+    <span class="spacer"></span>
+
+    <button
+      mat-icon-button
+      (click)="openNotifications?.()"
+      [attr.aria-label]="'Értesítések: ' + (haventSeenMessagesArr?.length || 0)"
+    >
+      <mat-icon
+        aria-hidden="false"
+        [attr.aria-label]="
+          'Értesítések: ' + (haventSeenMessagesArr?.length || 0)
+        "
+        [ngClass]="haventSeenMessagesArr?.length ? 'text-primary' : ''"
+        [matBadge]="haventSeenMessagesArr?.length"
+        [matBadgeColor]="haventSeenMessagesArr?.length ? 'warn' : 'primary'"
+        >notifications</mat-icon
+      >
+    </button>
+  </mat-toolbar>
+
+  @if (messagedFriends.length) {
+    <div class="text-center mb-0 mt-2 mess-search-cont">
+      <mat-form-field appearance="outline" class="friend-search-field">
+        <mat-label>Keresés</mat-label>
+        <input
+          (keyup)="searchMessage()"
+          matInput
+          [(ngModel)]="friendSearch"
+          placeholder="Ismerős neve"
+        />
+        @if (friendSearch) {
+          <button
+            matSuffix
+            mat-icon-button
+            (click)="friendSearch = ''; searchMessage()"
+            aria-label="Keresőmező törlése"
+          >
+            <mat-icon>close</mat-icon>
+          </button>
+        }
+      </mat-form-field>
+    </div>
+  }
+  <div class="top-actions">
+    <button
+      mat-button
+      class="top-action"
+      (click)="showFriendsToChoose = !showFriendsToChoose"
+    >
+      <mat-icon>note_add</mat-icon>
+      <span>Új üzenet</span>
+    </button>
+  </div>
+
+  @if (showFriendsToChoose) {
+    <section class="friend-search">
+      <mat-form-field appearance="outline" class="friend-search-field">
+        <mat-label>Keresés ismerősre</mat-label>
+        <input matInput [(ngModel)]="friendSearch" placeholder="Ismerős neve" />
+        @if (friendSearch) {
+          <button
+            matSuffix
+            mat-icon-button
+            (click)="friendSearch = ''"
+            aria-label="Keresőmező törlése"
+          >
+            <mat-icon>close</mat-icon>
+          </button>
+        }
+      </mat-form-field>
+      @for (friend of showFriendsMess | filter: friendSearch; track friend) {
+        <div>
+          @if (friendSearch && !friend.messaging) {
+            <div class="search-result-item">
+              <img
+                [src]="friend.profilePicture"
+                [alt]="friend.displayName + ' profilképe'"
+                class="avatar-small"
+              />
+              <span class="friend-name">{{ friend.displayName }}</span>
+              <button
+                mat-stroked-button
+                color="primary"
+                class="start-chat-btn"
+                (click)="firstMessageToFriend(friend)"
+              >
+                <mat-icon class="align-middle">message</mat-icon>
+                Üzenet írása
+              </button>
+            </div>
+          }
+        </div>
+      }
+    </section>
+  }
+
+  @if (showAllFriends) {
+    <section class="show-all-friends">
+      @for (friend of showFriendsMess; track friend) {
+        <div class="friend-tile">
+          <img
+            [src]="friend.profilePicture"
+            [alt]="friend.displayName + ' profilképe'"
+            class="avatar-small"
+          />
+          <div class="name">{{ friend.displayName }}</div>
+          <button
+            mat-raised-button
+            color="primary"
+            (click)="firstMessageToFriend(friend); showAllFriends = false"
+          >
+            Új üzenet
+          </button>
+        </div>
+      }
+    </section>
+  }
+
+  <section class="chat-list">
+    @for (friend of showFriendsMess; track friend; let i = $index) {
+      @if (friend.messaging || friend.seen === false) {
+        <mat-card class="conversation-card" (click)="getMessageUser(friend)">
+          <div class="left">
+            <div class="avatar-container">
+              <img
+                [src]="friend.profilePicture"
+                [alt]="friend.displayName + ' profilképe'"
+                class="avatar"
+              />
+              @if (friend.online && friend.visibility) {
+                <span class="online-dot"></span>
+              }
+            </div>
+          </div>
+          <div class="center">
+            <div class="name">{{ friend.displayName }}</div>
+            <div class="last-msg" [class.unread]="friend.newMessageNumber">
+              @if (lastMsgsWithFriends) {
+                @for (lastMsgWithFr of lastMsgsWithFriends; track $index) {
+                  @if (
+                    lastMsgWithFr?.message.senderId === friend.friendId ||
+                    lastMsgWithFr?.participants[1] === friend.friendId
+                  ) {
+                    <span>
+                      {{
+                        lastMsgWithFr?.replyMessage
+                          ? lastMsgWithFr.replyMessage.message
+                          : lastMsgWithFr?.message.message
+                      }}
+                    </span>
+                  }
+                }
+              }
+            </div>
+
+          </div>
+          <div class="right">
+            <button
+              mat-icon-button
+              [matMenuTriggerFor]="menu"
+              (click)="$event.stopPropagation()"
+              aria-label="Műveletek"
+            >
+              <mat-icon>more_vert</mat-icon>
+            </button>
+            @if (friend.newMessageNumber) {
+              <div class="unread-badge">
+                {{ friend.newMessageNumber }}
+              </div>
+            }
+          </div>
+        </mat-card>
+        <mat-menu #menu="matMenu">
+          <button
+            mat-menu-item
+            (click)="archiveFriend(friend, userProfile.key, i)"
+          >
+            <mat-icon>archive</mat-icon>
+            <span>Archíválás</span>
+          </button>
+          <button
+            mat-menu-item
+            (click)="deleteAllMsgsWithFriend(friend.friendKey)"
+          >
+            <mat-icon>delete</mat-icon>
+            <span>Törlés</span>
+          </button>
+        </mat-menu>
+      }
+    }
+
+    @if (showFriendsMess.length === 0) {
+      <div class="no-friends-msg">
+        Válassz ki egy ismerőst új üzenet írásához!
+      </div>
+    }
+  </section>
+</div> -->

@@ -23,21 +23,21 @@ export const loggedInRedirectGuard: CanMatchFn = (route, segments) => {
           const returnUrl = requestedUrl
             ? `/${requestedUrl}`
             : isRootMatch
-              ? '/chat'
+              ? '/home'
               : routePath
                 ? `/${routePath}`
                 : '/';
 
           if (isRootMatch && isLoggedIn) {
-            return router.createUrlTree(['/chat']);
+            return router.createUrlTree(['/home']);
           }
 
           if (isAuthRoute && isLoggedIn) {
-            return router.createUrlTree(['/chat']);
+            return router.createUrlTree(['/home']);
           }
 
           if (!isLoggedIn && requiresAuthentication) {
-            return router.createUrlTree(['/login'], {
+            return router.createUrlTree(['/auth/login'], {
               queryParams: { returnUrl },
             });
           }

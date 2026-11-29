@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 220 160"
+     preserveAspectRatio="none">
+
+  <defs>
+    <linearGradient id="wave1" x1="0%" y1="0%"
+                    x2="100%" y2="80%">
+      <stop offset="0%" stop-color="#79288d"/>
+      <stop offset="100%" stop-color="#ff8662"/>
+    </linearGradient>
+
+    <linearGradient id="wave2" x1="0%" y1="0%"
+                    x2="100%" y2="70%">
+      <stop offset="0%" stop-color="#a23283"/>
+      <stop offset="100%" stop-color="#ff7953"/>
+    </linearGradient>
+  </defs>
+
+  <path
+    d="M0 0 C55 14 62 80 125 83
+       C175 84 200 94 220 118
+       L220 160 H0Z"
+    fill="url(#wave1)"/>
+
+  <path
+    d="M0 45 C50 63 85 93 133 110
+       C170 125 185 142 190 160 H0Z"
+    fill="url(#wave2)"/>
+
+  <path
+    d="M0 70 C45 85 63 135 100 160 H0Z"
+    fill="#a33f96"
+    opacity="0.24"/>
+
+</svg>

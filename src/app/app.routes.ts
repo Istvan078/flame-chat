@@ -2,24 +2,42 @@ import { Routes } from '@angular/router';
 import { UsersComponent } from './features/admin/users/users.component';
 import { isAdminGuard } from './features/admin/is-admin.guard';
 import { loggedInRedirectGuard } from './guards/logged-in-redirect.guard';
-import { MainMenuComponent } from './shell/main-menu/main-menu.component';
 
 export const routes: Routes = [
   {
-    path: 'signup',
-    canMatch: [loggedInRedirectGuard],
-    loadComponent: () =>
-      import('./features/auth/signup/signup.component').then(
-        mod => mod.SignupComponent,
-      ),
+    path: '',
+    redirectTo: 'auth/login',
+    pathMatch: 'full',
   },
   {
-    path: 'login',
-    canMatch: [loggedInRedirectGuard],
+    path: 'auth',
     loadComponent: () =>
-      import('./features/auth/login/login.component').then(
-        mod => mod.LoginComponent,
+      import('./shell/guest-tabs/guest-tabs.component').then(
+        mod => mod.GuestTabsComponent,
       ),
+    children: [
+      {
+        path: '',
+        redirectTo: 'login',
+        pathMatch: 'full',
+      },
+      {
+        path: 'signup',
+        canMatch: [loggedInRedirectGuard],
+        loadComponent: () =>
+          import('./features/auth/signup/signup.component').then(
+            mod => mod.SignupComponent,
+          ),
+      },
+      {
+        path: 'login',
+        canMatch: [loggedInRedirectGuard],
+        loadComponent: () =>
+          import('./features/auth/login/login.component').then(
+            mod => mod.LoginComponent,
+          ),
+      },
+    ],
   },
   { path: 'users', component: UsersComponent, canActivate: [isAdminGuard] },
   {
@@ -38,12 +56,11 @@ export const routes: Routes = [
       ),
     canActivate: [isAdminGuard],
   },
-  { path: 'main-menu', component: MainMenuComponent },
   {
     path: '',
     canMatch: [loggedInRedirectGuard],
     loadChildren: () =>
-      import('./features/home/chat.module').then(m => m.ChatModule),
+      import('./features/home/signed-in.module').then(m => m.ChatModule),
   },
   {
     path: '**',

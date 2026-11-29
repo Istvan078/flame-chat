@@ -1,0 +1,16 @@
+@use 'src/styles/components/_divider.scss' as *;
+
+:host {
+  width: 100%;
+  align-self: flex-end;
+  transform: translateY(0.4rem);
+}
+
+.divider {
+  height: var(--divider-height, 0.2rem);
+  background-color: var(--divider-color, #e1d3eb);
+  margin-top: var(--divider-margin-top, 0);
+  margin-bottom: var(--divider-margin-bottom, 0);
+  margin-left: var(--divider-margin-left, 0);
+  margin-right: var(--divider-margin-right, 0);
+}

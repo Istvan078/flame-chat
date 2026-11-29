@@ -1,4 +1,4 @@
-@if(userProfile.uid) {
+<!-- @if(userProfile.uid) {
 <div>
   <div class="modal-body main-menu-modal">
     <div class="d-flex align-items-center m-2">
@@ -64,4 +64,197 @@
     Admin
   </button>
 </div>
-}
+} -->
+
+<ion-content class="content">
+  <!-- MENU -->
+  <div class="menu">
+    <!-- MENU HEADER -->
+    <header class="menu__header">
+      <div class="menu__logo">
+        <img
+          class="img--logo"
+          src="assets/icons/flame-chat-logo.svg"
+          alt="Flame Chat"
+        />
+      </div>
+      <h2 class="heading-secondary menu__heading">
+        {{ 'bottom-nav.menu' | translate }}
+      </h2>
+      <div class="menu__modify-user">
+        <div class="img-wrapper--rounded">
+          <img
+            [src]="userProfile.profilePicture"
+            [alt]="'user.profilePic' | translate"
+            class="img-wrapper__img"
+          />
+        </div>
+        <div class="user-details">
+          <h3 class="heading-tertiary username">
+            {{ userProfile.displayName }}
+          </h3>
+          <span class="text-muted">{{ 'user.online.lastTimeOnline' | translate }}</span>
+        </div>
+        <button class="icon-wrapper icon--primary" type="button">
+          <ion-icon
+            class="icon-wrapper__icon menu__modify-user--icon"
+            name="pencil-outline"
+          ></ion-icon>
+        </button>
+      </div>
+    </header>
+    <!-- MENU ACCOUNT -->
+    <div class="menu__account">
+      <h4 class="heading-tertiary menu__heading--4">
+        {{ 'menu.accountAndVisibility' | translate }}
+      </h4>
+      <div class="account menu-card">
+        <div class="icon-wrapper icon--1 icon--primary-dark icon--rounded">
+          <ion-icon name="eye-outline" class="icon-wrapper__icon"></ion-icon>
+        </div>
+        <div class="icon-wrapper icon--2 icon--primary-light icon--rounded">
+          <ion-icon name="ban-outline" class="icon-wrapper__icon"></ion-icon>
+        </div>
+        <div class="icon-wrapper icon--3 icon--rounded icon--primary-light">
+          <ion-icon
+            name="archive-outline"
+            class="icon-wrapper__icon"
+          ></ion-icon>
+        </div>
+        <div class="account__visibility body--1">
+          <p class="paragraph">{{ 'menu.visibility' | translate }}</p>
+          <span class="text-muted">
+            {{
+              (userProfile.visibility
+                ? 'menu.visibilityAvailable'
+                : 'menu.visibilityHidden'
+              ) | translate
+            }}
+          </span>
+        </div>
+        <app-divider class="divider--1"></app-divider>
+
+        <p
+          routerLink="/main-menu/blocked-users"
+          class="paragraph account__blocked-people body--2"
+        >
+          {{ 'menu.blockedUsers' | translate }}
+        </p>
+        <app-divider class="divider--2"></app-divider>
+
+        <p
+          routerLink="/main-menu/archive"
+          class="paragraph account__archived body--3"
+        >
+          {{ 'menu.archive' | translate }}
+        </p>
+        <ion-toggle
+          (ionChange)="changeVisibility($event.detail, userVisibility)"
+          #userVisibility
+          [checked]="userProfile.visibility"
+          class="end--1"
+        ></ion-toggle>
+        <div class="icon-wrapper end--2">
+          <ion-icon name="chevron-forward-outline" class="icon"></ion-icon>
+        </div>
+        <div class="icon-wrapper end--3">
+          <ion-icon name="chevron-forward-outline" class="icon"></ion-icon>
+        </div>
+      </div>
+    </div>
+    <!-- MENU SETTINGS -->
+    <div class="menu__settings">
+      <h4 class="heading-tertiary menu__heading--4">
+        {{ 'menu.settings' | translate }}
+      </h4>
+      <div class="account menu-card">
+        <div class="icon-wrapper icon--1 icon--primary-dark icon--rounded">
+          <ion-icon name="globe-outline" class="icon-wrapper__icon"></ion-icon>
+        </div>
+        <div class="icon-wrapper icon--2 icon--primary-light icon--rounded">
+          <ion-icon
+            name="notifications-outline"
+            class="icon-wrapper__icon"
+          ></ion-icon>
+        </div>
+        <div class="icon-wrapper icon--3 icon--primary-light icon--rounded">
+          <ion-icon
+            name="color-palette-outline"
+            class="icon-wrapper__icon"
+          ></ion-icon>
+        </div>
+        <div
+          routerLink="/main-menu/language"
+          class="account__visibility body--1"
+        >
+          <p class="paragraph">{{ 'lang' | translate }}</p>
+          <span class="text-muted">{{ lang | translate }}</span>
+        </div>
+        <app-divider class="divider--3"></app-divider>
+
+        <p class="paragraph account__blocked-people body--2">
+          {{ 'menu.notifications' | translate }}
+        </p>
+        <app-divider class="divider--4"></app-divider>
+
+        <p class="paragraph account__archived body--3">
+          {{ 'menu.appearance' | translate }}
+        </p>
+        <div class="icon-wrapper end--1">
+          <ion-icon name="chevron-forward-outline" class="icon"></ion-icon>
+        </div>
+        <div class="icon-wrapper end--2">
+          <ion-icon name="chevron-forward-outline" class="icon"></ion-icon>
+        </div>
+        <div class="icon-wrapper end--3">
+          <ion-icon name="chevron-forward-outline" class="icon"></ion-icon>
+        </div>
+      </div>
+    </div>
+    <!-- MENU OTHER -->
+    <div class="menu__other">
+      <h4 class="heading-tertiary menu__heading--4">{{ 'menu.other' | translate }}</h4>
+      <div class="other menu-card">
+        <div class="icon-wrapper icon--1 icon--primary-light icon--rounded">
+          <ion-icon
+            name="information-circle-outline"
+            class="icon-wrapper__icon"
+          ></ion-icon>
+        </div>
+        <div class="icon-wrapper icon--2 icon--primary-light icon--rounded">
+          <ion-icon name="shield-outline" class="icon-wrapper__icon"></ion-icon>
+        </div>
+        <div class="icon-wrapper icon--3 icon--rounded icon-logout">
+          <ion-icon
+            name="log-out-outline"
+            class="icon-wrapper__icon"
+          ></ion-icon>
+        </div>
+        <div class="account__visibility body--1">
+          <p class="paragraph">{{ 'menu.helpAndFeedback' | translate }}</p>
+        </div>
+        <app-divider class="divider--5"></app-divider>
+
+        <p class="paragraph account__blocked-people body--2">
+          {{ 'menu.privacy' | translate }}
+        </p>
+        <app-divider class="divider--6"></app-divider>
+
+        <p (click)="signOut()" class="paragraph other__logout body--3">
+          {{ 'menu.signOut' | translate }}
+        </p>
+        <div class="icon-wrapper end--1">
+          <ion-icon name="chevron-forward-outline" class="icon"></ion-icon>
+        </div>
+        <div class="icon-wrapper end--2">
+          <ion-icon name="chevron-forward-outline" class="icon"></ion-icon>
+        </div>
+      </div>
+    </div>
+    <!-- MENU FOOTER -->
+    <footer class="menu__footer">
+      <ion-icon name="flame-outline"></ion-icon>
+      <span class="text-muted"> Flame Chat v1.0.0</span>
+    </footer>
+  </div>
+</ion-content>

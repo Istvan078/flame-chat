@@ -1,0 +1,115 @@
+@use '../abstracts/variables' as *;
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  color: $color-text;
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 1.4;
+  gap: 0.6rem;
+  padding: 0.5rem 2rem;
+  font-family: $font-primary;
+  border-radius: 10rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+
+  &:hover {
+    filter: brightness(0.95);
+    box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.25);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    filter: none;
+    transform: none;
+  }
+
+  &--primary {
+    background: linear-gradient(135deg, #c94425 0%, #cc343b 50%, #bd2949 100%);
+    color: $color-card;
+    border-radius: 10rem;
+    padding: 1.2rem 2.5rem;
+    font-weight: 600;
+    border: none;
+    box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.25);
+  }
+
+  &--secondary {
+    background-color: $color-nav-active;
+    color: $color-primary;
+    font-weight: 600;
+    border: none;
+    padding: 1.2rem 2.5rem;
+  }
+
+  &--outline {
+    background: transparent;
+    color: $color-primary;
+    border: 1px solid $color-primary;
+
+    &:hover {
+      background-color: $color-nav-hover;
+    }
+  }
+
+  &--active {
+    background-color: $color-primary;
+    color: $color-card;
+    font-weight: 600;
+  }
+
+  &--ghost {
+    background: transparent;
+    color: $color-text;
+
+    &:hover {
+      background-color: $color-nav-hover;
+    }
+  }
+
+  &--small {
+    font-size: 1.3rem;
+    padding: 0.8rem 1rem;
+    gap: 0.4rem;
+    white-space: nowrap;
+
+    ion-icon {
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+  }
+
+  &--medium {
+    font-size: 1.5rem;
+    padding: 0.9rem 1rem;
+    gap: 0.4rem;
+    white-space: nowrap;
+
+    ion-icon {
+      font-size: 1.8rem;
+      flex-shrink: 0;
+    }
+  }
+
+  &--notification {
+    position: relative;
+  }
+
+  &-icon {
+    border-radius: 50%;
+    width: 4rem;
+    height: 4rem;
+    &--message {
+      border: 1px solid rgba($color-dark-gray, 0.2);
+      background: rgba($color-dark-gray, 0.2);
+    }
+  }
+}

@@ -22,13 +22,15 @@ import { Friends, UserClass } from 'src/app/features/people/user.model';
 import { PeopleStateService } from 'src/app/features/people/people-state.service';
 import { UtilityService } from 'src/app/services/utility.service';
 import { SharedModule } from '../../../shared/shared.module';
+import { IonContent, IonInput, IonIcon } from '@ionic/angular';
+import { NotificationComponent } from 'src/app/shared/components/notification/notification.component';
 
 @Component({
   selector: 'app-messaged-friends',
   templateUrl: './messaged-friends.component.html',
   styleUrl: './messaged-friends.component.scss',
   standalone: true,
-  imports: [SharedModule],
+  imports: [IonIcon, IonInput, IonContent, SharedModule, NotificationComponent],
   animations: [
     trigger('slide-in-keyframed', [
       state(
@@ -36,14 +38,14 @@ import { SharedModule } from '../../../shared/shared.module';
         style({
           transform: 'translateX(0) scale(0)',
           opacity: 0,
-        })
+        }),
       ),
       state(
         'in-2',
         style({
           transform: 'translateX(0) scale(1)',
           opacity: 1,
-        })
+        }),
       ),
       transition('normal => in-2', [
         animate(
@@ -69,7 +71,7 @@ import { SharedModule } from '../../../shared/shared.module';
               opacity: 1,
               offset: 1,
             }),
-          ])
+          ]),
         ),
       ]),
     ]),
@@ -123,8 +125,16 @@ export class MessagedFriendsComponent implements OnInit, OnDestroy {
     private base: MessagesService,
     private utilService: PeopleStateService,
     private element: ElementRef,
-    private router: Router
+    private router: Router,
   ) {}
+
+  formatMessageTime(timeStamp?: number | string | null): string {
+    if (!timeStamp) {
+      return '';
+    }
+    return this.utilityService.calcMinutesPassed(timeStamp) ?? '';
+  }
+
   async ngOnInit() {
     const AllUserDtlsRes = await this.utilService.getUserProfiles();
     this.userProfilesSub = AllUserDtlsRes.subscribe(async AllUserDtls => {
@@ -141,7 +151,7 @@ export class MessagedFriendsComponent implements OnInit, OnDestroy {
           this.utilService.forUserSubject.userNotFriends;
         this.utilService.subjectValueTransfer(
           this.utilService.forUserSubject,
-          this.utilService.userSubject
+          this.utilService.userSubject,
         );
         this.getNewMessages();
         this.userFriends.map(fr => {
@@ -151,12 +161,12 @@ export class MessagedFriendsComponent implements OnInit, OnDestroy {
               fr.friendId,
               this.userProfile.key,
               fr.friendKey!,
-              true
+              true,
             );
             msgsObs.subscribe(async pr => {
               const lastMsgsArr = await pr;
               lastMsgsArr.sort(
-                (a, b) => a?.message.timeStamp - b?.message.timeStamp
+                (a, b) => a?.message.timeStamp - b?.message.timeStamp,
               );
               const lastMsgObj = lastMsgsArr[1];
               this.lastMsgsWithFriends.push(lastMsgObj);
@@ -165,11 +175,12 @@ export class MessagedFriendsComponent implements OnInit, OnDestroy {
         });
         await this.areFriendsOnline();
         this.messagedFriends = this.showFriendsMess.filter(
-          fr => fr.messaging && !fr.archived
+          fr => fr.messaging && !fr.archived,
         );
         this.archivedFriends = this.utilService.archivedFriends;
         this.onAnimate();
       }
+      console.log(this.messagedFriends);
       this.userProfilesSub.unsubscribe();
     });
     this.getAllMessagesSubjectSub = this.base.getAllMessagesSubject.subscribe(
@@ -181,16 +192,16 @@ export class MessagedFriendsComponent implements OnInit, OnDestroy {
             console.log(`SHOWF LEFUTITT SUBJECTNÉL`);
             this.showFriendsMess = this.utilService.filterShowFriendsMessArr(
               this.haventSeenMessagesArr!,
-              this.showFriendsMess
+              this.showFriendsMess,
             );
           }, 1000);
         }
-      }
+      },
     );
     this.haventSeenMsgsArrSubjSub = this.base.haventSeenMsgsArr.subscribe(
       hsmArr => {
         this.haventSeenMessagesArr = hsmArr;
-      }
+      },
     );
   }
 
@@ -209,17 +220,17 @@ export class MessagedFriendsComponent implements OnInit, OnDestroy {
     await this.peopleService.updateFriend(friend.friendKey, body, userKey);
     if (this.archiveHelperCounter === 1) {
       this.showFriendsMess = this.showFriendsMess.filter(
-        fr => friend.friendKey !== fr.friendKey
+        fr => friend.friendKey !== fr.friendKey,
       );
       this.showFriendsMess = this.showFriendsMess.filter(
-        fr => friend.friendKey !== fr.friendKey
+        fr => friend.friendKey !== fr.friendKey,
       );
     }
     this.showFriendsMess = this.showFriendsMess.filter(
-      fr => friend.friendKey !== fr.friendKey
+      fr => friend.friendKey !== fr.friendKey,
     );
     this.messagedFriends = this.showFriendsMess.filter(
-      fr => fr.messaging && !fr.archived
+      fr => fr.messaging && !fr.archived,
     );
     this.archiveHelperCounter++;
   }
@@ -232,7 +243,7 @@ export class MessagedFriendsComponent implements OnInit, OnDestroy {
       this.showFriendsMessCopy = this.showFriendsMess;
     if (this.friendSearch)
       return (this.showFriendsMess = this.showFriendsMess.filter(fr =>
-        fr.displayName.toLowerCase().includes(this.friendSearch)
+        fr.displayName.toLowerCase().includes(this.friendSearch),
       ));
     if (!this.friendSearch)
       return (this.showFriendsMess = this.showFriendsMessCopy);
@@ -241,13 +252,13 @@ export class MessagedFriendsComponent implements OnInit, OnDestroy {
   async deleteAllMsgsWithFriend(selectedFriendKey: string) {
     await this.base.deleteAllMsgsWithFriend(
       this.userProfile.key,
-      selectedFriendKey
+      selectedFriendKey,
     );
     this.isRemoveFrFromShowFriendsMess = true;
     await this.peopleService.updateFriend(
       selectedFriendKey,
       { messaging: false, archived: false } as any,
-      this.userProfile.key
+      this.userProfile.key,
     );
     await this.peopleService.updateFriendsFriend(
       selectedFriendKey,
@@ -255,10 +266,10 @@ export class MessagedFriendsComponent implements OnInit, OnDestroy {
       {
         messaging: false,
         archived: false,
-      }
+      },
     );
     const deletedFriend = this.showFriendsMess.find(
-      fr => fr.friendKey === selectedFriendKey
+      fr => fr.friendKey === selectedFriendKey,
     );
     deletedFriend.messaging = false;
     this.isRemoveFrFromShowFriendsMess = false;
@@ -280,7 +291,7 @@ export class MessagedFriendsComponent implements OnInit, OnDestroy {
                   fr.online =
                     uP.lastTimeOnline < fiveMinsAgo ? false : uP.online;
                 fr.lastTimeOnline = this.utilityService.calcMinutesPassed(
-                  uP.lastTimeOnline
+                  uP.lastTimeOnline,
                 );
                 fr.visibility = true;
               }
@@ -298,7 +309,7 @@ export class MessagedFriendsComponent implements OnInit, OnDestroy {
                     fr.online =
                       uP.lastTimeOnline < fiveMinsAgo ? false : uP.online;
                   fr.lastTimeOnline = this.utilityService.calcMinutesPassed(
-                    uP.lastTimeOnline
+                    uP.lastTimeOnline,
                   );
                   fr.visibility = true;
                 }
@@ -322,17 +333,17 @@ export class MessagedFriendsComponent implements OnInit, OnDestroy {
     await this.peopleService.updateFriend(
       mess.friendKey as string,
       startMessaging as any,
-      this.userProfile.key
+      this.userProfile.key,
     );
     this.showFriendsToChoose = false;
     const selFriend = this.showFriendsMess.find(
-      fr => fr.friendKey === mess.friendKey
+      fr => fr.friendKey === mess.friendKey,
     );
     selFriend.messaging = true;
     this.messagedFriends.push(selFriend);
     setTimeout(() => {
       const messageCardElements = this.element.nativeElement.querySelectorAll(
-        '.messageCardCont div h2'
+        '.messageCardCont div h2',
       );
 
       messageCardElements.forEach((el: any) => {
@@ -340,7 +351,7 @@ export class MessagedFriendsComponent implements OnInit, OnDestroy {
           const container = el.parentNode.parentNode;
           window.scrollTo(
             el.getBoundingClientRect().x,
-            el.getBoundingClientRect().y
+            el.getBoundingClientRect().y,
           );
           if (mess.messaging) {
             container.classList.add('hidden');
@@ -361,7 +372,7 @@ export class MessagedFriendsComponent implements OnInit, OnDestroy {
     this.utilService.forUserSubject.userFriends = this.userFriends!;
     this.utilService.subjectValueTransfer(
       this.utilService.forUserSubject,
-      this.utilService.userSubject
+      this.utilService.userSubject,
     );
     this.router.navigate(['/chat']);
   }
@@ -374,7 +385,7 @@ export class MessagedFriendsComponent implements OnInit, OnDestroy {
     if (user?.newMessageNumber) {
       let forNewMessNotiSub: any[] = this.base.newMessageNotiSubject.value;
       forNewMessNotiSub = forNewMessNotiSub.filter(
-        msg => msg.friendId !== user.friendId
+        msg => msg.friendId !== user.friendId,
       );
       this.base.newMessageNotiSubject.next(forNewMessNotiSub);
     }
@@ -398,7 +409,7 @@ export class MessagedFriendsComponent implements OnInit, OnDestroy {
               .updateFriend(
                 user.friendKey,
                 startMessaging as any,
-                this.userProfile.key
+                this.userProfile.key,
               )
               .then(() => {
                 for (const usr of this.showFriendsMess) {
@@ -418,7 +429,7 @@ export class MessagedFriendsComponent implements OnInit, OnDestroy {
       this.allChatsArray = this.allChatsArray.map(mess => {
         if (!mess.message.viewTimeStamp || mess.message.viewTimeStamp == '') {
           mess.message.viewTimeStamp = this.utilityService.calcMinutesPassed(
-            mess.message.timeStamp
+            mess.message.timeStamp,
           );
         }
         // az iteráció végén visszaad minden üzenetet(módosítva)
@@ -443,10 +454,14 @@ export class MessagedFriendsComponent implements OnInit, OnDestroy {
             fr.displayName = frProf?.displayName;
             fr.profilePicture = frProf?.profilePicture;
             this.utilService.userFriends = this.utilService.userFriends.filter(
-              friend => friend.friendId !== fr.friendId
+              friend => friend.friendId !== fr.friendId,
             );
             this.utilService.userFriends.unshift(fr);
-            this.peopleService.updateFriend(fr.friendKey!, body, this.userProfile.key);
+            this.peopleService.updateFriend(
+              fr.friendKey!,
+              body,
+              this.userProfile.key,
+            );
           }
           forNewMessNotiSub.push({
             friendId: fr.friendId,
@@ -475,12 +490,12 @@ export class MessagedFriendsComponent implements OnInit, OnDestroy {
               fr.friendId,
               this.userProfile.key,
               fr.friendKey!,
-              true
+              true,
             );
             const sub = msgsObs.subscribe(async pr => {
               const lastMsgsArr = await pr;
               lastMsgsArr.sort(
-                (a, b) => a?.message?.timeStamp - b?.message?.timeStamp
+                (a, b) => a?.message?.timeStamp - b?.message?.timeStamp,
               );
               const lastMsgObj = lastMsgsArr[1];
               const sentMessAlreadyArr: any[] = [];
@@ -494,11 +509,11 @@ export class MessagedFriendsComponent implements OnInit, OnDestroy {
               if (this.lastMsgsWithFriends?.length) {
                 const dsg = this.lastMsgsWithFriends?.find(
                   lstMsg =>
-                    lastMsgObj?.message?.senderId === lstMsg?.message?.senderId
+                    lastMsgObj?.message?.senderId === lstMsg?.message?.senderId,
                 );
                 if (dsg)
                   this.lastMsgsWithFriends = this.lastMsgsWithFriends?.filter(
-                    lstMsg => dsg?.key !== lstMsg?.key
+                    lstMsg => dsg?.key !== lstMsg?.key,
                   );
                 this.lastMsgsWithFriends.push(lastMsgObj);
               }
@@ -510,7 +525,7 @@ export class MessagedFriendsComponent implements OnInit, OnDestroy {
         if (!this.isRemoveFrFromShowFriendsMess)
           this.showFriendsMess = this.utilService.filterShowFriendsMessArr(
             this.haventSeenMessagesArr!,
-            this.showFriendsMess
+            this.showFriendsMess,
           );
       });
   }

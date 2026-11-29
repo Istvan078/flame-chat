@@ -1,0 +1,15 @@
+.vertical-divider {
+  background-color: black;
+  width: 1px;
+  height: 4rem;
+}
+.divider {
+  margin-top: 0.3rem;
+  display: flex;
+  justify-content: center;
+  &__line {
+    background-color: rgba(198, 177, 177, 0.4);
+    height: 1px;
+    width: 96%;
+  }
+}

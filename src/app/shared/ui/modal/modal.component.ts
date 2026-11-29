@@ -7,7 +7,7 @@ import { Environments } from 'src/app/environments';
 import { MyPost, Post } from 'src/app/features/posts/post.model';
 import { Friends, UserClass } from 'src/app/features/people/user.model';
 import { AuthService } from 'src/app/core/session/auth.service';
-import { ToastService } from 'src/app/shared/ui/toast.service';
+import { ToastService } from 'src/app/shared/services/toast.service';
 
 @Component({
   selector: 'app-modal',
@@ -189,10 +189,10 @@ export class ModalComponent implements OnInit {
 
     this.firestoreService.sharedPostIdSubject.next(this.post.id);
     this.baseService.selectedFriendSubject.next(this.selectedFriend);
-    this.toastService.addToast(
-      'Sikeres megosztás',
-      this.selectedFriend?.displayName + ' nevű felhasználóval',
-    );
+    // this.toastService.addToast(
+    //   'Sikeres megosztás',
+    //   this.selectedFriend?.displayName + ' nevű felhasználóval',
+    // );
     this.activeModal.close();
   }
 
@@ -220,7 +220,7 @@ export class ModalComponent implements OnInit {
         : [forSharingPostPublicly],
     });
     this.post.sharedPublicly?.push(forSharingPostPublicly);
-    this.toastService.addToast('', 'Sikeres megosztás');
+    // this.toastService.addToast('', 'Sikeres megosztás');
     this.activeModal.close(actualTime);
   }
 

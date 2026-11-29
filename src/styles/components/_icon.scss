@@ -1,0 +1,52 @@
+@use '../abstracts/variables' as *;
+.icons-wrapper {
+  display: flex;
+  align-items: start;
+  justify-content: center;
+  &__icon {
+    display: block;
+    width: 1.1em;
+    height: 1.1em;
+    flex-shrink: 0;
+    padding: 0.5rem;
+  }
+}
+
+.icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--icon-padding, 1rem);
+  color: var(--icon-color, inherit);
+  background: var(--icon-background, transparent);
+  border-radius: var(--icon-radius, 50%);
+
+  &__icon {
+    object-fit: cover;
+    height: var(--icon-height, 3rem);
+    width: var(--icon-width, 3rem);
+    border-radius: var(--icon-radius, 50%);
+  }
+}
+
+.icon {
+  &--primary-light {
+    --icon-color: #{$color-primary};
+    --icon-background: #{rgba($color-primary, 0.1)};
+  }
+  &--primary {
+    --icon-color: #{$color-primary};
+    --icon-background: #{rgba($color-primary, 0.2)};
+  }
+  &--primary-dark {
+    --icon-color: #{$color-primary};
+    --icon-background: #{rgba($color-primary, 0.3)};
+  }
+  &--secondary {
+    --icon-color: #{$color-secondary};
+    --icon-background: #{rgba($color-secondary, 0.2)};
+  }
+  &--rounded {
+    --icon-radius: 1.2rem;
+  }
+}

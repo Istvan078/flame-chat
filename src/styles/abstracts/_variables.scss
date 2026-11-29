@@ -1,6 +1,18 @@
-// COLOR VARIABLES
-$color-primary: #721385;
-$color-secondary: #af4ca2;
+// MAIN COLOR VARIABLES FOR FLAME CHAT PALETTE
+$color-primary: #790b83;
+$color-secondary: #ff6547;
+
+$color-background-light: #f5f2fa;
+$color-background-medium: #efedf5;
+$color-background-dark: #e9e5f1;
+
+$color-card: #ffffff;
+
+$color-text: #30213e;
+
+$color-border: #ded8e9;
+
+// MAIN COLOR VARIABLES FOR FLAME CHAT PALETTE END
 
 $color-light: #f3f4f6;
 $color-dark: #1f2937;
@@ -18,3 +30,17 @@ $color-dark-orange: #b45309;
 
 $color-light-blue: #3b82f6;
 $color-dark-blue: #062563;
+
+// SIDEBAR COLORS
+$color-sidebar-light: #f7f4fb;
+$color-sidebar-medium: #f5f1f8;
+$color-sidebar-dark: #eee5f3;
+
+// NAVIGATION COLORS
+$color-nav-active: #ead9f1;
+$color-nav-text: #30213e;
+$color-nav-hover: #efe5f5;
+
+// FONT FAMILIES
+$font-primary: 'Inter Variable', sans-serif;
+$font-heading: $font-primary;

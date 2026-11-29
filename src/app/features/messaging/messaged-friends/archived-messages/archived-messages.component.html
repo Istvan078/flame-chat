@@ -1,3 +1,9 @@
+<app-page-intro
+  title="Archívum"
+  icon="archive-outline"
+  description="Itt találod az archivált beszélgetéseidet. Bármikor visszaállíthatod őket."
+>
+</app-page-intro>
 <div class="row">
   @for (mess of archivedFriendsMess; track $index; let i = $index) {
     @if (mess.messaging || mess.seen === false) {

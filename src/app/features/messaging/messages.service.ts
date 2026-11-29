@@ -1,5 +1,16 @@
-import { EnvironmentInjector, inject, Injectable, runInInjectionContext } from '@angular/core';
-import { AngularFireDatabase, AngularFireList, AngularFireObject, PathReference, QueryFn } from '@angular/fire/compat/database';
+import {
+  EnvironmentInjector,
+  inject,
+  Injectable,
+  runInInjectionContext,
+} from '@angular/core';
+import {
+  AngularFireDatabase,
+  AngularFireList,
+  AngularFireObject,
+  PathReference,
+  QueryFn,
+} from '@angular/fire/compat/database';
 import { BehaviorSubject, Observable, map, of } from 'rxjs';
 import type firebase from 'firebase/compat/app';
 import { Chat } from 'src/app/features/messaging/chat.model';

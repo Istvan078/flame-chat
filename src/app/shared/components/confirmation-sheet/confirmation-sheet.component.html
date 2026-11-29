@@ -1,0 +1,23 @@
+<div class="confirmation-sheet">
+  <div class="confirmation-sheet__icon">
+    <ion-icon [name]="icon"></ion-icon>
+  </div>
+
+  <h2 class="confirmation-sheet__title">
+    {{ title }}
+  </h2>
+
+  <p class="confirmation-sheet__description">
+    {{ description }}
+  </p>
+
+  <div class="confirmation-sheet__actions">
+    <button class="btn btn--secondary" (click)="cancel()">
+      {{ cancelText }}
+    </button>
+
+    <button class="btn btn--primary" (click)="confirm()">
+      {{ confirmText }}
+    </button>
+  </div>
+</div>

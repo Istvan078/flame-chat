@@ -1,0 +1,20 @@
+<ion-tabs>
+  <ion-tab-bar id="main-tab-bar" slot="bottom">
+    @if (userLoggedIn) {
+      <ion-tab-button tab="home">
+        <ion-icon name="home"></ion-icon>
+        <ion-label>{{ 'bottom-nav.mainPage' | translate }}</ion-label>
+      </ion-tab-button>
+
+      <ion-tab-button tab="messages">
+        <ion-icon name="chatbubble-outline"></ion-icon>
+        <ion-label>{{ 'bottom-nav.messages' | translate }}</ion-label>
+      </ion-tab-button>
+
+      <ion-tab-button tab="main-menu">
+        <ion-icon name="menu-outline"></ion-icon>
+        <ion-label>{{ 'bottom-nav.menu' | translate }}</ion-label>
+      </ion-tab-button>
+    }
+  </ion-tab-bar>
+</ion-tabs>

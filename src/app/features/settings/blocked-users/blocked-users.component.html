@@ -1,0 +1,35 @@
+<ion-content class="content">
+  <div class="blocked-people">
+    <app-page-intro
+      title="Letiltott emberek"
+      icon="shield-outline"
+      description="A letiltott felhasználók nem tudnak neked üzenetet küldeni, nem látják a profilodat, és nem jelennek meg a keresésben."
+    >
+    </app-page-intro>
+    <div class="settings-card">
+      @for (user of blockedUsers; track user.uid; let i = $index) {
+        <div class="blocked-people settings-card__row">
+          <div class="img-wrapper--rounded">
+            <img
+              class="blocked-people__avatar img-wrapper__img"
+              [src]="user.profilePicture"
+              alt=""
+            />
+          </div>
+          <div class="blocked-people__body">
+            <h4 class="heading-quaternary">{{ user.displayName }}</h4>
+            <span class="text-muted">Felhasználó letiltva</span>
+          </div>
+
+          <button (click)="unblockUser(user.uid)" class="btn btn--outline">
+            Feloldás
+          </button>
+        </div>
+      } @empty {
+        <p class="paragraph spacing-1 u-center-text blocked-people__empty">
+          Nincsenek letiltott felhasználók.
+        </p>
+      }
+    </div>
+  </div>
+</ion-content>

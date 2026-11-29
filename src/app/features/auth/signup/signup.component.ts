@@ -96,7 +96,7 @@ export class SignupComponent implements OnInit {
             if (!prof?.birthDate) {
               this.router.navigate(['/profile/' + prof?.uid]);
             } else {
-              this.router.navigate(['/chat']);
+              this.router.navigate(['/home']);
             }
           });
       }
@@ -116,7 +116,7 @@ export class SignupComponent implements OnInit {
         actModal.componentInstance.userEmail = fbUser?.email;
         await this.authService.signOut();
         this.authService.userLoggedInSubject.next(new UserClass());
-        return this.router.navigate(['/login']);
+        return this.router.navigate(['/auth/login']);
       }
     } catch (err: any) {
       console.log(err.message);

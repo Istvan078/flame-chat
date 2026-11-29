@@ -4,13 +4,14 @@ import { Router } from '@angular/router';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { UserClass } from 'src/app/features/people/user.model';
 import { PeopleStateService } from 'src/app/features/people/people-state.service';
+import { PageIntroComponent } from 'src/app/shared/components/page-intro/page-intro.component';
 
 @Component({
   selector: 'app-archived-messages',
   templateUrl: './archived-messages.component.html',
   styleUrl: './archived-messages.component.scss',
   standalone: true,
-  imports: [SharedModule],
+  imports: [SharedModule, PageIntroComponent],
 })
 export class ArchivedMessagesComponent implements OnInit {
   archivedFriendsMess: any[] = [];

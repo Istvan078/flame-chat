@@ -2,7 +2,6 @@ import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { HomeComponent } from './home.component';
 import { SharedModule } from '../../shared/shared.module';
 import { RouterModule } from '@angular/router';
-import { ToastComponent } from '../../shared/ui/toast/toast.component';
 import { MainMenuModalComponent } from '../../shell/main-menu-modal/main-menu-modal.component';
 import { signedInRoutes } from '../../signed-in.routes';
 
@@ -18,7 +17,7 @@ import { signedInRoutes } from '../../signed-in.routes';
 // };
 
 @NgModule({
-  declarations: [HomeComponent, ToastComponent, MainMenuModalComponent],
+  declarations: [HomeComponent, MainMenuModalComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   imports: [SharedModule, RouterModule.forChild(signedInRoutes)],
   exports: [],

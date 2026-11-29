@@ -1,12 +1,5 @@
-import {
-  Component,
-  Inject,
-  Input,
-  input,
-  InputSignal,
-  ViewChild,
-} from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { Component, Input } from '@angular/core';
+import { MatDialogRef } from '@angular/material/dialog';
 import { Chat, ReplyMessage } from 'src/app/features/messaging/chat.model';
 
 @Component({

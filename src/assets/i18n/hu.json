@@ -2,6 +2,11 @@
   "lang": "Nyelv",
   "en": "Angol",
   "hu": "Magyar",
+  "language": {
+    "description": "Válaszd ki, milyen nyelven szeretnéd használni az alkalmazást.",
+    "iconAlt": "Nyelvi ikon",
+    "changed": "Sikeres nyelvváltoztatás!"
+  },
   "auth": {
     "signup": "Regisztráció",
     "login": "Bejelentkezés",
@@ -53,27 +58,93 @@
     "ready": "Kesz",
     "modified": "Sikeres modositas, kattints a mentes gombra a folytatashoz",
     "created": "Minden keszen all. Kattints a mentes gombra es megkezdheted az app hasznalatat.",
-    "signAsFriend": "Jeloles",
-    "suggestedFriends": "Ajanlott ismerosok"
+    "signAsFriend": "Jelölés",
+    "suggestedFriends": "Ismerős-javaslatok"
   },
   "mainPage": {
-    "messages": "Uzenetek",
-    "feeds": "Kezdolap",
-    "albums": "Fenykepeim",
-    "friends": "Ismerosok",
+    "home": "Kezdőlap",
+    "messages": "Üzenetek",
+    "feeds": "Kezdőlap",
+    "albums": "Fényképeim",
+    "friends": "Ismerősök",
     "profile": "Profilom",
     "searchUser": "Felhasznalo keresese",
-    "myFeeds": "Sajat bejegyzesek",
-    "publicPosts": "Nyilvanos bejegyzesek",
-    "yourConvs": "Beszelgeteseid",
+    "myFeeds": "Saját bejegyzések",
+    "publicPosts": "Nyilvános bejegyzések",
+    "yourConvs": "Beszélgetéseid",
     "yourFriends": "Kapcsolataid",
-    "profAndSett": "Profilkep es beallitasok",
-    "searchByName": "Kereses nev alapjan"
+    "profAndSett": "Profilkép és beállítások",
+    "searchByName": "Keresés név alapján",
+    "search": "Keresés",
+    "viewAll": "Mind",
+    "onlineFriends": "Online ismerősök",
+    "profileLabel": "Profil",
+    "removeFriend": "Törlés",
+    "loadingFriends": "Ismerősök listája töltődik...",
+    "composer": {
+      "newPost": "Új bejegyzés",
+      "prompt": "Mi jár a fejedben?",
+      "photo": "Fénykép",
+      "takePhoto": "Fotó",
+      "mood": "Hangulat",
+      "publish": "Bejegyzés"
+    },
+    "feed": {
+      "samplePost": "Szuper hétvége volt a Balatonnál! Már most várom a következő közös kiruccanást!",
+      "postPhoto": "Bejegyzés képe",
+      "hoursAgo": "{{count}} órája",
+      "reactions": "Te és további {{count}} ember",
+      "commentCount": "{{count}} hozzászólás",
+      "like": "Tetszik",
+      "comment": "Hozzászólás",
+      "share": "Megosztás"
+    },
+    "friendSuggestions": {
+      "oneMutualFriend": "1 közös ismerős",
+      "mutualFriends": "{{count}} közös ismerős"
+    },
+    "friendRequests": {
+      "received": "Ismerősnek jelölt",
+      "confirm": "Megerősítés",
+      "unknownPerson": "Nem ismerem"
+    },
+    "notifications": {
+      "postLiked": "kedveli a bejegyzésedet.",
+      "friendRequest": "jelölni szeretne az ismerősei közé.",
+      "minutesAgo": "{{count}} perce"
+    }
+  },
+  "messagedFriends": {
+    "all": "Összes",
+    "unread": "Olvasatlan",
+    "favourites": "Kedvencek",
+    "newMessage": "Új üzenet"
   },
   "menu": {
     "online": "Elerhető",
     "offline": "Nem látható",
-    "changeVis": "Láthatóság megváltoztatása"
+    "changeVis": "Láthatóság megváltoztatása",
+    "accountAndVisibility": "Fiók és láthatóság",
+    "visibility": "Láthatóság",
+    "visibilityAvailable": "Jelenleg: Elérhető",
+    "visibilityHidden": "Jelenleg: Elrejtve",
+    "blockedUsers": "Letiltott emberek",
+    "archive": "Archívum",
+    "settings": "Beállítások",
+    "notifications": "Értesítések",
+    "appearance": "Megjelenés",
+    "other": "Egyéb",
+    "helpAndFeedback": "Súgó és visszajelzés",
+    "privacy": "Adatvédelem",
+    "signOut": "Kijelentkezés",
+    "visibilityDialog": {
+      "title": "Elrejted a láthatóságodat?",
+      "description": "Az elérhető állapotod a többi felhasználó számára nem lesz látható.",
+      "confirm": "Elrejtés",
+      "cancel": "Mégse"
+    },
+    "visibilityUpdated": "Láthatóság frissítve",
+    "visibilityUpdateFailed": "Nem sikerült frissíteni a láthatóságot"
   },
   "bottom-nav": {
     "messages": "Üzenetek",

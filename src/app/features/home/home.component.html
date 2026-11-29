@@ -1,384 +1,898 @@
-<!-- HOME PAGE BLOCK (MAIN CONTAINER) -->
-<div class="home-page">
-  <!-- Home page bar / Header -->
-  <mat-toolbar class="appbar">
-    <span class="title">
-      <mat-icon class="fire">local_fire_department</mat-icon>
-      Flame Chat
-    </span>
-    <span class="spacer"></span>
+<ion-content class="home-content">
+  <!-- HOME PAGE (MAIN GRID CONTAINER) -->
+  <div class="home-page">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar__logo">
+        <img src="assets/icons/flame-chat-logo.svg" alt="Flame Chat" />
+      </div>
+      <nav class="sidebar__nav">
+        <a
+          class="sidebar__link"
+          routerLink="/home"
+          routerLinkActive="sidebar__link--active"
+        >
+          <ion-icon class="sidebar__icon" name="home-outline"></ion-icon>
+          <span class="sidebar__text">{{ 'mainPage.home' | translate }}</span>
+        </a>
+        <a
+          class="sidebar__link"
+          routerLink="/messages"
+          routerLinkActive="sidebar__link--active"
+        >
+          <ion-icon class="sidebar__icon" name="chatbubble-outline"></ion-icon>
+          <span class="sidebar__text">{{ 'mainPage.messages' | translate }}</span>
+          <span class="sidebar__notification-signal"></span>
+        </a>
 
-    <!-- SEARCH SECTION -->
-    <section class="search-section">
-      <button
-        (click)="searchField.hidden = !searchField.hidden"
-        class="btn search-section__search-btn"
+        <a
+          class="sidebar__link"
+          routerLink="/friends"
+          routerLinkActive="sidebar__link--active"
+        >
+          <ion-icon class="sidebar__icon" name="people-outline"></ion-icon>
+          <span class="sidebar__text">{{ 'mainPage.friends' | translate }}</span>
+        </a>
+        <a
+          class="sidebar__link"
+          [routerLink]="['/album', userProfile?.uid]"
+          routerLinkActive="sidebar__link--active"
+        >
+          <ion-icon class="sidebar__icon" name="albums-outline"></ion-icon>
+          <span class="sidebar__text">{{ 'mainPage.albums' | translate }}</span>
+        </a>
+        <a
+          class="sidebar__link"
+          routerLink="/profile"
+          routerLinkActive="sidebar__link--active"
+        >
+          <ion-icon class="sidebar__icon" name="person-outline"></ion-icon>
+          <span class="sidebar__text">{{ 'mainPage.profile' | translate }}</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- SEARCHBAR -->
+    <section class="searchbar">
+      <ion-input
+        class="searchbar__input"
+        [placeholder]="'mainPage.search' | translate"
       >
-        <mat-icon class="u-align-middle">search</mat-icon>
-        {{ searchField.hidden ? 'Search By Name' : '' }}
-      </button>
-      <input
-        hidden="true"
-        class="search-section__search-field"
-        placeholder="{{ 'mainPage.searchByName' | translate }}"
-        #searchField
-        type="text"
-        [(ngModel)]="userSearched"
-        (keyup)="searchUser()"
-      />
+        <ion-icon slot="start" name="search-outline"></ion-icon>
+      </ion-input>
     </section>
 
-    <mat-slide-toggle
-      #slideToggle
-      (click)="
-        updateUserNotifications({ checked: !subscribedForNotifications })
-      "
-      [checked]="subscribedForNotifications"
-    ></mat-slide-toggle>
-    <button mat-icon-button aria-label="Értesítések">
-      <mat-icon>{{
-        slideToggle.checked ? 'notifications_active' : 'notifications_none'
-      }}</mat-icon>
-    </button>
+    <!-- POST FEED SECTION -->
+    <section class="post-feed">
+      <div class="post-feed__header">
+        <div class="post-feed__img-wrapper">
+          <img
+            class="post-feed__profile-pic"
+            [src]="userProfile.profilePicture"
+            [alt]="'user.profilePic' | translate"
+          />
+        </div>
+        <ion-input
+          [attr.aria-label]="'mainPage.composer.newPost' | translate"
+          class="post-feed__input"
+          [placeholder]="'mainPage.composer.prompt' | translate"
+        >
+        </ion-input>
+      </div>
+      <div class="post-feed__footer">
+        <button
+          type="button"
+          class="btn post-feed__btn post-feed__btn--picture"
+        >
+          <ion-icon
+            class="u-icon-medium"
+            slot="start"
+            name="image-outline"
+          ></ion-icon
+          ><span class="btn__text">
+            {{ 'mainPage.composer.photo' | translate }}
+          </span>
+        </button>
+        <button type="button" class="btn post-feed__btn post-feed__btn--camera">
+          <ion-icon
+            class="u-icon-medium"
+            slot="start"
+            name="camera-outline"
+          ></ion-icon
+          ><span class="btn__text">
+            {{ 'mainPage.composer.takePhoto' | translate }}
+          </span>
+        </button>
+        <button type="button" class="btn post-feed__btn post-feed__btn--mood">
+          <ion-icon
+            class="u-icon-medium"
+            slot="start"
+            name="happy-outline"
+          ></ion-icon
+          ><span class="btn__text">
+            {{ 'mainPage.composer.mood' | translate }}
+          </span>
+        </button>
+        <button type="submit" class="btn btn--primary post-feed__btn--submit">
+          {{ 'mainPage.composer.publish' | translate }}
+        </button>
+      </div>
+    </section>
 
-    <button mat-icon-button (click)="openProfileOptions()" aria-label="Profil">
-      <!-- <mat-icon class="account-settings">account_circle</mat-icon> -->
-      <img
-        [src]="userProfile.profilePicture"
-        alt="Profilkép"
-        class="rounded-circle"
-        width="50px"
-        height="50px"
-      />
-    </button>
-  </mat-toolbar>
+    <!-- FEEDS SECTION -->
+    <section class="feeds-section">
+      <div class="feed">
+        <div class="feeds-section__header">
+          <div class="user-icon-wrapper feeds-section__img-wrapper">
+            <img
+              class="user-icon feeds-section__user-pic"
+              [src]="userProfile.profilePicture"
+              [alt]="'user.profilePic' | translate"
+            />
+          </div>
+          <div class="feeds-section__poster-details">
+            <h3 class="heading-tertiary">Kovács Dóra</h3>
+            <span class="text-muted u-align-middle u-margin-right-small">
+              {{ 'mainPage.feed.hoursAgo' | translate: { count: 2 } }}
+            </span>
+            <ion-icon
+              class="u-icon-small u-align-middle"
+              name="people-outline"
+            ></ion-icon>
+          </div>
+          <div class="feeds-section__menu">
+            <span>...</span>
+          </div>
+        </div>
+        <p class="feeds-section__text paragraph">
+          {{ 'mainPage.feed.samplePost' | translate }}
+        </p>
+        <div class="img-wrapper img-wrapper--panoramic">
+          <img
+            src="/assets/pics/post-test.jpg"
+            [alt]="'mainPage.feed.postPhoto' | translate"
+            class="img-wrapper__img post-img"
+          />
+        </div>
+        <div class="post-reactions">
+          <div class="reaction-icons icons-wrapper">
+            <ion-icon class="icons-wrapper__icon" name="heart"></ion-icon>
+            <ion-icon class="icons-wrapper__icon" name="thumbs-up"></ion-icon>
+          </div>
+          <div class="reaction-text text-muted">
+            {{ 'mainPage.feed.reactions' | translate: { count: 12 } }}
+          </div>
+          <div class="post-comments text-muted">
+            {{ 'mainPage.feed.commentCount' | translate: { count: 4 } }}
+          </div>
+        </div>
+        <div class="divider">
+          <div class="divider__line"></div>
+        </div>
+        <div class="feeds-section__footer">
+          <button class="btn btn--react">
+            <ion-icon name="thumbs-up"></ion-icon>
+            {{ 'mainPage.feed.like' | translate }}
+          </button>
+          <button class="btn btn--comment">
+            <ion-icon name="chatbubble-outline"></ion-icon>
+            {{ 'mainPage.feed.comment' | translate }}
+          </button>
+          <button class="btn btn--share">
+            <ion-icon name="arrow-redo-outline"></ion-icon>
+            {{ 'mainPage.feed.share' | translate }}
+          </button>
+        </div>
+      </div>
 
-  <!-- SEARCH RESULTS BLOCK -->
-  <section class="search-results u-flex">
-    @for (user of userSearchedProfiles; track $index; let i = $index) {
-      @if (user.uid !== 'NR8BsiJ2DtUy32bGgVnEijzBZ9F2') {
-        <div class="search-results__box u-grid">
-          <!-- BACK ARROW -->
-          <!-- @if(i===0) {
+      <div class="feed">
+        <div class="feeds-section__header">
+          <div class="user-icon-wrapper feeds-section__img-wrapper">
+            <img
+              class="user-icon feeds-section__user-pic"
+              [src]="userProfile.profilePicture"
+              [alt]="'user.profilePic' | translate"
+            />
+          </div>
+          <div class="feeds-section__poster-details">
+            <h3 class="heading-tertiary">Kovács Dóra</h3>
+            <span class="text-muted u-align-middle u-margin-right-small">
+              {{ 'mainPage.feed.hoursAgo' | translate: { count: 2 } }}
+            </span>
+            <ion-icon
+              class="u-icon-small u-align-middle"
+              name="people-outline"
+            ></ion-icon>
+          </div>
+          <div class="feeds-section__menu">
+            <span>...</span>
+          </div>
+        </div>
+        <p class="feeds-section__text paragraph">
+          {{ 'mainPage.feed.samplePost' | translate }}
+        </p>
+        <div class="img-wrapper img-wrapper--panoramic">
+          <img
+            src="/assets/pics/post-test.jpg"
+            [alt]="'mainPage.feed.postPhoto' | translate"
+            class="img-wrapper__img post-img"
+          />
+        </div>
+        <div class="post-reactions">
+          <div class="reaction-icons icons-wrapper">
+            <ion-icon name="heart" class="icons-wrapper__icon"></ion-icon>
+            <ion-icon name="thumbs-up" class="icons-wrapper__icon"></ion-icon>
+          </div>
+          <div class="reaction-text text-muted">
+            {{ 'mainPage.feed.reactions' | translate: { count: 12 } }}
+          </div>
+          <div class="post-comments text-muted">
+            {{ 'mainPage.feed.commentCount' | translate: { count: 4 } }}
+          </div>
+        </div>
+        <div class="divider">
+          <div class="divider__line"></div>
+        </div>
+        <div class="feeds-section__footer">
+          <button class="btn btn--react">
+            {{ 'mainPage.feed.like' | translate }}
+          </button>
+          <button class="btn btn--comment">
+            {{ 'mainPage.feed.comment' | translate }}
+          </button>
+          <button class="btn btn--share">
+            {{ 'mainPage.feed.share' | translate }}
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTIFICATIONS HEADER SECTION -->
+    <section class="notifications-header-section">
+      <button class="btn btn--notification">
+        <span class="notification__icon">
+          <ion-icon
+            class="u-icon-medium"
+            name="notifications-outline"
+          ></ion-icon>
+          <span class="notifications-header__dot"></span>
+        </span>
+        <span class="notification__text">
+          {{ 'menu.notifications' | translate }}
+        </span>
+      </button>
+      <div class="vertical-divider"></div>
+    </section>
+
+    <!-- PROFILE SECTION -->
+    <section class="profile-section">
+      <div class="img-wrapper img-wrapper--rounded">
+        <img
+          class="img-wrapper__img"
+          [src]="userProfile.profilePicture"
+          [alt]="'user.profilePic' | translate"
+        />
+        <span class="profile-section__dot"></span>
+      </div>
+      <h4 class="heading-quaternary">Nagy Anna</h4>
+      <ion-icon name="chevron-down-outline"></ion-icon>
+    </section>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="right-sidebar">
+      <!-- ONLINE FRIENDS SECTION -->
+      <section class="online-friends-section">
+        <div class="online-friends-section__header">
+          <span class="dot--green"></span>
+          <h3 class="heading-tertiary">
+            {{ 'mainPage.onlineFriends' | translate }}
+          </h3>
+          <button class="btn btn--show-all-online u-margin-left-auto">
+            <span class="text--show-all">{{ 'mainPage.viewAll' | translate }}</span>
+            <ion-icon slot="end" name="chevron-forward-outline"></ion-icon>
+          </button>
+        </div>
+        <div class="online-friends-section__content">
+          <div class="online-friend">
+            <div class="img-wrapper img-wrapper--rounded online-friend__avatar">
+              <img
+                class="img-wrapper__img"
+                [src]="userProfile.profilePicture"
+                [alt]="'user.profilePic' | translate"
+              />
+            </div>
+            <div>
+              <h4 class="heading-quaternary">Szabó Máté</h4>
+              <div class="online-friend__status">
+                <span class="dot--green"></span>
+                <span>{{ 'user.online.lastTimeOnline' | translate }}</span>
+              </div>
+            </div>
+            <button class="btn-icon btn-icon--message">
+              <ion-icon
+                class="u-icon-medium"
+                slot="start"
+                name="chatbubble-outline"
+              ></ion-icon>
+            </button>
+          </div>
+
+          <div class="online-friend">
+            <div class="img-wrapper img-wrapper--rounded online-friend__avatar">
+              <img
+                class="img-wrapper__img"
+                [src]="userProfile.profilePicture"
+                [alt]="'user.profilePic' | translate"
+              />
+            </div>
+            <div>
+              <h4 class="heading-quaternary">Varga Lilla</h4>
+              <div class="online-friend__status">
+                <span class="dot--green"></span>
+                <span>{{ 'user.online.lastTimeOnline' | translate }}</span>
+              </div>
+            </div>
+            <button class="btn-icon btn-icon--message">
+              <ion-icon
+                class="u-icon-medium"
+                slot="start"
+                name="chatbubble-outline"
+              ></ion-icon>
+            </button>
+          </div>
+
+          <div class="online-friend">
+            <div class="img-wrapper img-wrapper--rounded online-friend__avatar">
+              <img
+                class="img-wrapper__img"
+                [src]="userProfile.profilePicture"
+                [alt]="'user.profilePic' | translate"
+              />
+            </div>
+            <div>
+              <h4 class="heading-quaternary">Németh Bence</h4>
+              <div class="online-friend__status">
+                <span class="dot--green"></span>
+                <span>{{ 'user.online.lastTimeOnline' | translate }}</span>
+              </div>
+            </div>
+            <button class="btn-icon btn-icon--message">
+              <ion-icon
+                class="u-icon-medium"
+                slot="start"
+                name="chatbubble-outline"
+              ></ion-icon>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- FRIEND SUGGESTIONS SECTION -->
+      <section class="friend-suggestions-section">
+        <div class="friend-suggestions-section__header">
+          <ion-icon
+            name="person-outline"
+            class="u-icon-medium u-color-primary"
+          ></ion-icon>
+          <h3 class="heading-tertiary">
+            {{ 'user.suggestedFriends' | translate }}
+          </h3>
+          <button class="btn btn--show-all-online u-margin-left-auto">
+            {{ 'mainPage.viewAll' | translate }}
+            <ion-icon slot="end" name="chevron-forward-outline"></ion-icon>
+          </button>
+        </div>
+        <div class="friend-suggestions-section__content">
+          <div class="img-wrapper img-wrapper--rounded">
+            <img
+              class="img-wrapper__img"
+              [src]="userProfile.profilePicture"
+              [alt]="'user.profilePic' | translate"
+            />
+          </div>
+          <div>
+            <h4 class="heading-quaternary">Szabó Máté</h4>
+            <span class="text-muted">
+              {{ 'mainPage.friendSuggestions.oneMutualFriend' | translate }}
+            </span>
+          </div>
+          <button type="button" class="btn btn--sign-friend">
+            <ion-icon
+              class="u-icon-medium"
+              slot="start"
+              name="add-outline"
+            ></ion-icon>
+            {{ 'user.signAsFriend' | translate }}
+          </button>
+
+          <div class="img-wrapper img-wrapper--rounded">
+            <img
+              class="img-wrapper__img"
+              [src]="userProfile.profilePicture"
+              [alt]="'user.profilePic' | translate"
+            />
+          </div>
+          <div>
+            <h4 class="heading-quaternary">Varga Lilla</h4>
+            <span class="text-muted">
+              {{
+                'mainPage.friendSuggestions.mutualFriends'
+                  | translate: { count: 2 }
+              }}
+            </span>
+          </div>
+          <button type="button" class="btn btn--sign-friend">
+            <ion-icon
+              class="u-icon-medium"
+              slot="start"
+              name="add-outline"
+            ></ion-icon>
+            {{ 'user.signAsFriend' | translate }}
+          </button>
+        </div>
+      </section>
+
+      <!-- NOTIFICATIONS SECTION -->
+      <section class="notifications-section">
+        <div class="notifications-section__header">
+          <ion-icon
+            name="notifications-outline"
+            class="u-icon-medium u-color-primary"
+          ></ion-icon>
+          <h3 class="heading-tertiary">{{ 'menu.notifications' | translate }}</h3>
+          <button class="btn btn--show-all-online u-margin-left-auto">
+            {{ 'mainPage.viewAll' | translate }}
+            <ion-icon slot="end" name="chevron-forward-outline"></ion-icon>
+          </button>
+        </div>
+        <div class="notifications-section__content">
+          <div class="icon-wrapper icon--primary">
+            <ion-icon name="thumbs-up" class="icon-wrapper__icon"></ion-icon>
+          </div>
+          <div>
+            <h4 class="heading-quaternary">
+              Szabó Máté
+              <span class="paragraph">
+                {{ 'mainPage.notifications.postLiked' | translate }}
+              </span>
+            </h4>
+            <span class="text-muted">
+              {{ 'mainPage.notifications.minutesAgo' | translate: { count: 12 } }}
+            </span>
+          </div>
+          <div></div>
+
+          <div class="notifications-section__divider">
+            <div class="notifications-section__divider-line"></div>
+          </div>
+
+          <div class="icon-wrapper icon--secondary">
+            <ion-icon
+              name="person-outline"
+              class="icon-wrapper__icon"
+            ></ion-icon>
+          </div>
+          <div>
+            <h4 class="heading-quaternary">
+              Varga Lilla
+              <span class="paragraph">
+                {{ 'mainPage.notifications.friendRequest' | translate }}
+              </span>
+            </h4>
+            <span class="text-muted">
+              {{ 'mainPage.notifications.minutesAgo' | translate: { count: 14 } }}
+            </span>
+          </div>
+          <div></div>
+        </div>
+      </section>
+    </aside>
+
+    @if (!userFriends?.length) {
+      <!-- Home page bar / Header -->
+      <mat-toolbar class="appbar">
+        <span class="title">
+          <mat-icon class="fire">local_fire_department</mat-icon>
+          Flame Chat
+        </span>
+        <span class="spacer"></span>
+
+        <!-- SEARCH SECTION -->
+        <section class="search-section">
+          <button
+            (click)="searchField.hidden = !searchField.hidden"
+            class="btn search-section__search-btn"
+          >
+            <mat-icon class="u-align-middle">search</mat-icon>
+            {{ searchField.hidden ? ('mainPage.searchByName' | translate) : '' }}
+          </button>
+          <input
+            hidden="true"
+            class="search-section__search-field"
+            placeholder="{{ 'mainPage.searchByName' | translate }}"
+            #searchField
+            type="text"
+            [(ngModel)]="userSearched"
+            (keyup)="searchUser()"
+          />
+        </section>
+
+        <mat-slide-toggle
+          #slideToggle
+          (click)="
+            updateUserNotifications({ checked: !subscribedForNotifications })
+          "
+          [checked]="subscribedForNotifications"
+        ></mat-slide-toggle>
+        <button
+          mat-icon-button
+          [attr.aria-label]="'menu.notifications' | translate"
+        >
+          <mat-icon>{{
+            slideToggle.checked ? 'notifications_active' : 'notifications_none'
+          }}</mat-icon>
+        </button>
+
+        <button
+          mat-icon-button
+          (click)="openProfileOptions()"
+          [attr.aria-label]="'mainPage.profileLabel' | translate"
+        >
+          <!-- <mat-icon class="account-settings">account_circle</mat-icon> -->
+          <img
+            [src]="userProfile.profilePicture"
+            [alt]="'user.profilePic' | translate"
+            class="rounded-circle"
+            width="50px"
+            height="50px"
+          />
+        </button>
+      </mat-toolbar>
+
+      <!-- SEARCH RESULTS BLOCK -->
+      <section class="search-results u-flex">
+        @for (user of userSearchedProfiles; track $index; let i = $index) {
+          @if (user.uid !== 'NR8BsiJ2DtUy32bGgVnEijzBZ9F2') {
+            <div class="search-results__box u-grid">
+              <!-- BACK ARROW -->
+              <!-- @if(i===0) {
               <mat-icon>arrow_back_ios</mat-icon>
               } -->
-          <button
-            class="btn search-results__btn"
-            (click)="toFriendProfile(user)"
-          >
-            <img [src]="user.profilePicture" alt="profilkép" class="avatar" />
-            <div class="name">{{ user.displayName }}</div>
-          </button>
-          @for (notFriend of userNotFriends; track $index) {
-            @if (notFriend.friendId === user.uid) {
               <button
-                class="btn btn-add-friend"
-                (click)="signAsAFriend(notFriend)"
+                class="btn search-results__btn"
+                (click)="toFriendProfile(user)"
               >
-                <mat-icon class="u-align-middle">person_add</mat-icon>
-                {{ 'user.signAsFriend' | translate }}
+                <img
+                  [src]="user.profilePicture"
+                  [alt]="'user.profilePic' | translate"
+                  class="avatar"
+                />
+                <div class="name">{{ user.displayName }}</div>
               </button>
-            }
-          }
-          <!-- FORWARD ARROW -->
-          <!-- @if(i===3) {
+              @for (notFriend of userNotFriends; track $index) {
+                @if (notFriend.friendId === user.uid) {
+                  <button
+                    class="btn btn-add-friend"
+                    (click)="signAsAFriend(notFriend)"
+                  >
+                    <mat-icon class="u-align-middle">person_add</mat-icon>
+                    {{ 'user.signAsFriend' | translate }}
+                  </button>
+                }
+              }
+              <!-- FORWARD ARROW -->
+              <!-- @if(i===3) {
               <mat-icon>arrow_forward_ios</mat-icon>
               } -->
-        </div>
-      }
-    } @empty {
-      @for (user of userNotFriends; track $index; let i = $index) {
-        @if (user.friendId !== 'NR8BsiJ2DtUy32bGgVnEijzBZ9F2') {
-          <div class="search-results__box u-grid">
-            <!-- BACK ARROW -->
-            <!-- @if(i===0) {
+            </div>
+          }
+        } @empty {
+          @for (user of userNotFriends; track $index; let i = $index) {
+            @if (user.friendId !== 'NR8BsiJ2DtUy32bGgVnEijzBZ9F2') {
+              <div class="search-results__box u-grid">
+                <!-- BACK ARROW -->
+                <!-- @if(i===0) {
                 <mat-icon>arrow_back_ios</mat-icon>
                 } -->
-            <button
-              class="btn search-results__btn"
-              (click)="toFriendProfile(user)"
-            >
-              <img [src]="user.profilePicture" alt="profilkép" class="avatar" />
-              <div class="name">{{ user.displayName }}</div>
-            </button>
-            @for (notFriend of userNotFriends; track $index) {
-              @if (notFriend.friendId === user.friendId) {
                 <button
-                  class="btn btn-add-friend"
-                  (click)="signAsAFriend(notFriend)"
+                  class="btn search-results__btn"
+                  (click)="toFriendProfile(user)"
                 >
-                  <mat-icon class="u-align-middle">person_add</mat-icon>
-                  {{ 'user.signAsFriend' | translate }}
+                  <img
+                    [src]="user.profilePicture"
+                    [alt]="'user.profilePic' | translate"
+                    class="avatar"
+                  />
+                  <div class="name">{{ user.displayName }}</div>
                 </button>
-              }
-            }
-            <!-- FORWARD ARROW -->
-            <!-- @if(i===3) {
+                @for (notFriend of userNotFriends; track $index) {
+                  @if (notFriend.friendId === user.friendId) {
+                    <button
+                      class="btn btn-add-friend"
+                      (click)="signAsAFriend(notFriend)"
+                    >
+                      <mat-icon class="u-align-middle">person_add</mat-icon>
+                      {{ 'user.signAsFriend' | translate }}
+                    </button>
+                  }
+                }
+                <!-- FORWARD ARROW -->
+                <!-- @if(i===3) {
                 <mat-icon>arrow_forward_ios</mat-icon>
                 } -->
-          </div>
-        }
-      }
-    }
-  </section>
-  <!-- SEARCH RESULTS AND SUGGESTED FRIENDS BLOCK END -->
-
-  <!-- FRIEND CONFIRMATION SECTION -->
-  @if (notConfirmedMeUsers.length) {
-    <section class="signed-me-section u-flex">
-      @for (user of notConfirmedMeUsers; track $index) {
-        <div class="signed-me-section__box u-grid">
-          <h4 class="friend-name">{{ user.displayName }}</h4>
-          <p class="friend-signed-text">Ismerősnek jelölt</p>
-          <img
-            [src]="user.profilePicture"
-            alt="Profilkép"
-            class="avatar"
-            (click)="toFriendProfile(user.uid)"
-          />
-          <button
-            (click)="confirmedFriend(user)"
-            class="btn btn-confirm-friend"
-          >
-            Megerosites</button
-          ><button
-            (click)="notConfirmFriend(user)"
-            class="btn btn-not-confirm-friend"
-          >
-            Nem ismerem
-          </button>
-        </div>
-      }
-    </section>
-  }
-  <!-- FRIEND CONFIRMATION SECTION END-->
-
-  <!-- Menücsempék / gyors műveletek -->
-  <section class="menu-grid">
-    <!-- Saját posztok -->
-    <button
-      class="menu-card"
-      routerLink="/my-posts"
-      (click)="
-        getMyPosts();
-        isMyPostsOpen = true;
-        isFeedOpen = false;
-        isFriendsOpen = false;
-        isUserProfileOn = false;
-        scrollToContentArea()
-      "
-    >
-      <div class="icon-wrap">
-        <img
-          [src]="userProfile.profilePicture"
-          alt="Profilkép"
-          class="mini-avatar"
-        />
-      </div>
-      <div class="text">
-        <div class="label">{{ userProfile.displayName || 'Profilom' }}</div>
-        <div class="sub">{{ 'mainPage.myFeeds' | translate }}</div>
-      </div>
-      <mat-icon
-        aria-hidden="false"
-        [attr.aria-label]="
-          ('mainPage.myFeeds' | translate) +
-          ': ' +
-          (myPostsNotificationNumber || 0)
-        "
-        [matBadgeDisabled]="!myPostsNotificationNumber"
-        [matBadge]="myPostsNotificationNumber"
-        matBadgeColor="primary"
-        >article</mat-icon
-      >
-    </button>
-
-    <!-- Kezdőlap / Feed -->
-    <button
-      class="menu-card"
-      routerLink="/feeds"
-      (click)="
-        getSharedPosts();
-        isFeedOpen = true;
-        isMyPostsOpen = false;
-        isFriendsOpen = false;
-        isUserProfileOn = false;
-        scrollToContentArea()
-      "
-    >
-      <div class="icon-wrap">
-        <mat-icon>feed</mat-icon>
-      </div>
-      <div class="text">
-        <div class="label">{{ 'mainPage.feeds' | translate }}</div>
-        <div class="sub">{{ 'mainPage.publicPosts' | translate }}</div>
-      </div>
-      <mat-icon
-        aria-hidden="false"
-        [attr.aria-label]="
-          ('mainPage.feeds' | translate) + ': ' + (postsNotificationNumber || 0)
-        "
-        [matBadgeDisabled]="!postsNotificationNumber"
-        [matBadge]="postsNotificationNumber"
-        matBadgeColor="primary"
-        >notifications</mat-icon
-      >
-    </button>
-
-    <!-- Üzenetek -->
-    <button class="menu-card" routerLink="/message">
-      <div class="icon-wrap">
-        <mat-icon>chat</mat-icon>
-      </div>
-      <div class="text">
-        <div class="label">{{ 'mainPage.messages' | translate }}</div>
-        <div class="sub">{{ 'mainPage.yourConvs' | translate }}</div>
-      </div>
-      <mat-icon
-        aria-hidden="false"
-        [attr.aria-label]="
-          ('mainPage.messages' | translate) + ': ' + (newMessageNumber || 0)
-        "
-        [matBadgeDisabled]="!newMessageNumber"
-        [matBadge]="newMessageNumber"
-        matBadgeColor="primary"
-        >mark_chat_unread</mat-icon
-      >
-    </button>
-
-    <!-- Fényképeim -->
-    <button
-      class="menu-card"
-      (click)="
-        toAlbum();
-        isMyPostsOpen = false;
-        isFeedOpen = false;
-        isFriendsOpen = false;
-        isUserProfileOn = false
-      "
-    >
-      <div class="icon-wrap">
-        <mat-icon>photos</mat-icon>
-      </div>
-      <div class="text">
-        <div class="label">{{ 'mainPage.albums' | translate }}</div>
-        <!-- <div class="sub">Albumok és képek</div> -->
-      </div>
-      <mat-icon>chevron_right</mat-icon>
-    </button>
-
-    <!-- Ismerősök -->
-    <button
-      class="menu-card"
-      (click)="
-        isFriendsOpen = true;
-        isFeedOpen = false;
-        isMyPostsOpen = false;
-        isUserProfileOn = false;
-        scrollToContentArea()
-      "
-    >
-      <div class="icon-wrap">
-        <mat-icon>groups</mat-icon>
-      </div>
-      <div class="text">
-        <div class="label">{{ 'mainPage.friends' | translate }}</div>
-        <div class="sub">{{ 'mainPage.yourFriends' | translate }}</div>
-      </div>
-      <mat-icon
-        aria-hidden="false"
-        [attr.aria-label]="
-          ('mainPage.friends' | translate) + ': ' + (userFriends?.length || 0)
-        "
-        [matBadgeDisabled]="!userFriends?.length"
-        [matBadge]="userFriends?.length"
-        matBadgeColor="primary"
-        >diversity_3</mat-icon
-      >
-    </button>
-
-    <!-- Profilom -->
-    <button
-      class="menu-card"
-      (click)="
-        toUserProfile();
-        isUserProfileOn = true;
-        isFeedOpen = false;
-        isMyPostsOpen = false;
-        isFriendsOpen = false
-      "
-    >
-      <div class="icon-wrap">
-        <mat-icon>person</mat-icon>
-      </div>
-      <div class="text">
-        <div class="label">{{ 'mainPage.profile' | translate }}</div>
-        <div class="sub">{{ 'mainPage.profAndSett' | translate }}</div>
-      </div>
-      <mat-icon>chevron_right</mat-icon>
-    </button>
-  </section>
-
-  <!-- Tartalmi szekciók (panelek helyett) -->
-  @if (isMyPostsOpen) {
-    <section class="content scroll-to-content">
-      <app-my-posts></app-my-posts>
-    </section>
-  }
-
-  @if (isFeedOpen) {
-    <section class="content scroll-to-content">
-      <app-news [userFriends]="this.userFriends"></app-news>
-    </section>
-  }
-
-  @if (isFriendsOpen) {
-    <section class="content scroll-to-content">
-      <div class="friends-grid">
-        @for (friend of userFriends; let i = $index; track $index) {
-          @defer (on
-                          viewport) {
-            <mat-card class="friend-card">
-              <img
-                [src]="friend.profilePicture"
-                width="56"
-                height="56"
-                class="avatar"
-                alt=""
-                (click)="showProfPics(friend)"
-              />
-              <div class="fname">{{ friend.displayName }}</div>
-              <div class="femail">{{ friend.email }}</div>
-              <div class="actions">
-                <button
-                  mat-stroked-button
-                  color="primary"
-                  (click)="toFriendProfile(friend)"
-                >
-                  <mat-icon>person</mat-icon>
-                  Profil
-                </button>
-                <button
-                  mat-stroked-button
-                  color="warn"
-                  (click)="removeFriend(friend)"
-                >
-                  <mat-icon>person_remove</mat-icon>
-                  Törlés
-                </button>
               </div>
-            </mat-card>
-          } @placeholder {
-            <p>Ismerosok listaja toltodik...</p>
+            }
           }
         }
-      </div>
-    </section>
-  }
+      </section>
+      <!-- SEARCH RESULTS AND SUGGESTED FRIENDS BLOCK END -->
 
-  @if (isUserProfileOn && userProfile.uid) {
-    <section class="content">
-      <app-user-profile></app-user-profile>
-    </section>
-  }
-</div>
+      <!-- FRIEND CONFIRMATION SECTION -->
+      @if (notConfirmedMeUsers.length) {
+        <section class="signed-me-section u-flex">
+          @for (user of notConfirmedMeUsers; track $index) {
+            <div class="signed-me-section__box u-grid">
+              <h4 class="friend-name">{{ user.displayName }}</h4>
+              <p class="friend-signed-text">
+                {{ 'mainPage.friendRequests.received' | translate }}
+              </p>
+              <img
+                [src]="user.profilePicture"
+                [alt]="'user.profilePic' | translate"
+                class="avatar"
+                (click)="toFriendProfile(user.uid)"
+              />
+              <button
+                (click)="confirmedFriend(user)"
+                class="btn btn-confirm-friend"
+              >
+                {{ 'mainPage.friendRequests.confirm' | translate }}</button
+              ><button
+                (click)="notConfirmFriend(user)"
+                class="btn btn-not-confirm-friend"
+              >
+                {{ 'mainPage.friendRequests.unknownPerson' | translate }}
+              </button>
+            </div>
+          }
+        </section>
+      }
+      <!-- FRIEND CONFIRMATION SECTION END-->
+
+      <!-- Menücsempék / gyors műveletek -->
+      <section class="menu-grid">
+        <!-- Saját posztok -->
+        <button
+          class="menu-card"
+          routerLink="/my-posts"
+          (click)="
+            getMyPosts();
+            isMyPostsOpen = true;
+            isFeedOpen = false;
+            isFriendsOpen = false;
+            isUserProfileOn = false;
+            scrollToContentArea()
+          "
+        >
+          <div class="icon-wrap">
+            <img
+              [src]="userProfile.profilePicture"
+              [alt]="'user.profilePic' | translate"
+              class="mini-avatar"
+            />
+          </div>
+          <div class="text">
+            <div class="label">
+              {{ userProfile.displayName || ('mainPage.profile' | translate) }}
+            </div>
+            <div class="sub">{{ 'mainPage.myFeeds' | translate }}</div>
+          </div>
+          <mat-icon
+            aria-hidden="false"
+            [attr.aria-label]="
+              ('mainPage.myFeeds' | translate) +
+              ': ' +
+              (myPostsNotificationNumber || 0)
+            "
+            [matBadgeDisabled]="!myPostsNotificationNumber"
+            [matBadge]="myPostsNotificationNumber"
+            matBadgeColor="primary"
+            >article</mat-icon
+          >
+        </button>
+
+        <!-- Kezdőlap / Feed -->
+        <button
+          class="menu-card"
+          routerLink="/feeds"
+          (click)="
+            getSharedPosts();
+            isFeedOpen = true;
+            isMyPostsOpen = false;
+            isFriendsOpen = false;
+            isUserProfileOn = false;
+            scrollToContentArea()
+          "
+        >
+          <div class="icon-wrap">
+            <mat-icon>feed</mat-icon>
+          </div>
+          <div class="text">
+            <div class="label">{{ 'mainPage.feeds' | translate }}</div>
+            <div class="sub">{{ 'mainPage.publicPosts' | translate }}</div>
+          </div>
+          <mat-icon
+            aria-hidden="false"
+            [attr.aria-label]="
+              ('mainPage.feeds' | translate) +
+              ': ' +
+              (postsNotificationNumber || 0)
+            "
+            [matBadgeDisabled]="!postsNotificationNumber"
+            [matBadge]="postsNotificationNumber"
+            matBadgeColor="primary"
+            >notifications</mat-icon
+          >
+        </button>
+
+        <!-- Üzenetek -->
+        <button class="menu-card" routerLink="/message">
+          <div class="icon-wrap">
+            <mat-icon>chat</mat-icon>
+          </div>
+          <div class="text">
+            <div class="label">{{ 'mainPage.messages' | translate }}</div>
+            <div class="sub">{{ 'mainPage.yourConvs' | translate }}</div>
+          </div>
+          <mat-icon
+            aria-hidden="false"
+            [attr.aria-label]="
+              ('mainPage.messages' | translate) + ': ' + (newMessageNumber || 0)
+            "
+            [matBadgeDisabled]="!newMessageNumber"
+            [matBadge]="newMessageNumber"
+            matBadgeColor="primary"
+            >mark_chat_unread</mat-icon
+          >
+        </button>
+
+        <!-- Fényképeim -->
+        <button
+          class="menu-card"
+          (click)="
+            toAlbum();
+            isMyPostsOpen = false;
+            isFeedOpen = false;
+            isFriendsOpen = false;
+            isUserProfileOn = false
+          "
+        >
+          <div class="icon-wrap">
+            <mat-icon>photos</mat-icon>
+          </div>
+          <div class="text">
+            <div class="label">{{ 'mainPage.albums' | translate }}</div>
+            <!-- <div class="sub">Albumok és képek</div> -->
+          </div>
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+
+        <!-- Ismerősök -->
+        <button
+          class="menu-card"
+          (click)="
+            isFriendsOpen = true;
+            isFeedOpen = false;
+            isMyPostsOpen = false;
+            isUserProfileOn = false;
+            scrollToContentArea()
+          "
+        >
+          <div class="icon-wrap">
+            <mat-icon>groups</mat-icon>
+          </div>
+          <div class="text">
+            <div class="label">{{ 'mainPage.friends' | translate }}</div>
+            <div class="sub">{{ 'mainPage.yourFriends' | translate }}</div>
+          </div>
+          <mat-icon
+            aria-hidden="false"
+            [attr.aria-label]="
+              ('mainPage.friends' | translate) +
+              ': ' +
+              (userFriends?.length || 0)
+            "
+            [matBadgeDisabled]="!userFriends?.length"
+            [matBadge]="userFriends?.length"
+            matBadgeColor="primary"
+            >diversity_3</mat-icon
+          >
+        </button>
+
+        <!-- Profilom -->
+        <button
+          class="menu-card"
+          (click)="
+            toUserProfile();
+            isUserProfileOn = true;
+            isFeedOpen = false;
+            isMyPostsOpen = false;
+            isFriendsOpen = false
+          "
+        >
+          <div class="icon-wrap">
+            <mat-icon>person</mat-icon>
+          </div>
+          <div class="text">
+            <div class="label">{{ 'mainPage.profile' | translate }}</div>
+            <div class="sub">{{ 'mainPage.profAndSett' | translate }}</div>
+          </div>
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+      </section>
+
+      <!-- Tartalmi szekciók (panelek helyett) -->
+      @if (isMyPostsOpen) {
+        <section class="content scroll-to-content">
+          <app-my-posts></app-my-posts>
+        </section>
+      }
+
+      @if (isFeedOpen) {
+        <section class="content scroll-to-content">
+          <app-news [userFriends]="this.userFriends"></app-news>
+        </section>
+      }
+
+      @if (isFriendsOpen) {
+        <section class="content scroll-to-content">
+          <div class="friends-grid">
+            @for (friend of userFriends; let i = $index; track $index) {
+              @defer (on
+                          viewport) {
+                <mat-card class="friend-card">
+                  <img
+                    [src]="friend.profilePicture"
+                    width="56"
+                    height="56"
+                    class="avatar"
+                    alt=""
+                    (click)="showProfPics(friend)"
+                  />
+                  <div class="fname">{{ friend.displayName }}</div>
+                  <div class="femail">{{ friend.email }}</div>
+                  <div class="actions">
+                    <button
+                      mat-stroked-button
+                      color="primary"
+                      (click)="toFriendProfile(friend)"
+                    >
+                      <mat-icon>person</mat-icon>
+                      {{ 'mainPage.profileLabel' | translate }}
+                    </button>
+                    <button
+                      mat-stroked-button
+                      color="warn"
+                      (click)="removeFriend(friend)"
+                    >
+                      <mat-icon>person_remove</mat-icon>
+                      {{ 'mainPage.removeFriend' | translate }}
+                    </button>
+                  </div>
+                </mat-card>
+              } @placeholder {
+                <p>{{ 'mainPage.loadingFriends' | translate }}</p>
+              }
+            }
+          </div>
+        </section>
+      }
+
+      @if (isUserProfileOn && userProfile.uid) {
+        <section class="content">
+          <app-user-profile></app-user-profile>
+        </section>
+      }
+    }
+  </div>
+</ion-content>

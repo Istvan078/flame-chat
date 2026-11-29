@@ -835,9 +835,8 @@ export class MessageComponent implements OnInit, OnDestroy {
             )
             .subscribe((msg: any) => {
               if (msg) {
-                msg.message.viewTimeStamp = this.utilityService.calcMinutesPassed(
-                  msg.message.timeStamp,
-                );
+                msg.message.viewTimeStamp =
+                  this.utilityService.calcMinutesPassed(msg.message.timeStamp);
                 this.sortingMsgsArr.push(msg);
                 // Leszűröm a csak szöveget tartalmazó üzeneteket és elmentem egy tömbbe
                 if (!msg.message?.message.includes('https://'))
@@ -1318,7 +1317,7 @@ export class MessageComponent implements OnInit, OnDestroy {
       showFriendsMess: this.showFriendsMess,
     });
     this.base.haventSeenMsgsArr.next(this.haventSeenMessagesArr);
-    this.router.navigate(['/message']);
+    this.router.navigate(['/messages']);
   }
 
   fileModalOpen(picturesArr: [], i: number) {

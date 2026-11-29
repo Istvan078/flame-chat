@@ -1,3 +1,6 @@
+@use '../abstracts/mixins' as *;
+@use '../abstracts/variables' as *;
+
 // DISPLAY UTILITIES
 .u-grid {
   display: grid !important;
@@ -45,4 +48,35 @@
 
 .u-margin-top-huge {
   margin-top: 10rem !important;
+}
+
+.u-margin-right-small {
+  margin-right: 1.5rem !important;
+}
+
+.u-margin-left-auto {
+  margin-left: auto;
+}
+
+.u-icon-small {
+  font-size: 1.7rem;
+}
+
+.u-icon-medium {
+  font-size: 2rem;
+}
+
+.u-color-primary {
+  color: $color-primary;
+}
+
+.user-icon-wrapper {
+  height: 5rem;
+  width: 5rem;
+}
+.user-icon {
+  object-fit: cover;
+  height: 100%;
+  width: 100%;
+  border-radius: 50%;
 }

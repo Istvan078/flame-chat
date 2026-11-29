@@ -1,0 +1,19 @@
+@use '../abstracts/variables' as *;
+
+.settings-card {
+  padding: var(--padding, 0.5rem);
+  display: grid;
+  gap: 1rem;
+  margin: 1rem;
+  border-radius: 1.5rem;
+
+  &__row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    background: $color-card;
+    border-radius: 1.5rem;
+    gap: 1rem;
+    padding: 1rem;
+  }
+}

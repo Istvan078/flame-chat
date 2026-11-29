@@ -1,0 +1,39 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 300 100">
+
+  <defs>
+    <linearGradient id="gradient"
+                    x1="0%" y1="0%"
+                    x2="100%" y2="60%">
+      <stop offset="0%" stop-color="#8716a8"/>
+      <stop offset="55%" stop-color="#dd439c"/>
+      <stop offset="100%" stop-color="#ff795d"/>
+    </linearGradient>
+  </defs>
+
+  <path
+    d="M0 0 H300 V90
+       C220 45 185 40 125 64
+       C70 86 28 40 0 0Z"
+    fill="#b34bce"
+    opacity="0.23"
+  />
+
+  <path
+    d="M75 0 H300 V95
+       C245 68 200 65 155 48
+       C115 34 95 18 75 0Z"
+    fill="url(#gradient)"
+  />
+
+  <path
+    d="M140 43
+       C210 5 260 30 300 78
+       V95
+       C245 68 195 64 140 43Z"
+    fill="#ffb28e"
+    opacity="0.4"
+  />
+
+</svg>

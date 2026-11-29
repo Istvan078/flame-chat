@@ -1,0 +1,27 @@
+<div class="page-intro">
+  <header class="page-intro__header">
+    <div class="page-intro__logo">
+      <img
+        class="img--logo"
+        src="assets/icons/flame-chat-logo.svg"
+        alt="Flame Chat"
+      />
+    </div>
+    <ion-back-button
+      defaultHref="/main-menu"
+      text=""
+      icon="chevron-back-outline"
+    >
+    </ion-back-button>
+    <h2 class="page-intro__title heading-secondary">{{ title }}</h2>
+  </header>
+  <main class="page-intro__main">
+    <div class="page-intro__illustration">
+      <ion-icon [name]="icon"></ion-icon>
+    </div>
+
+    <p class="paragraph page-intro__description">
+      {{ description }}
+    </p>
+  </main>
+</div>

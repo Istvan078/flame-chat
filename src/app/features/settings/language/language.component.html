@@ -1,0 +1,52 @@
+<ion-content class="content">
+  <app-page-intro
+    [title]="translateService.instant('lang')"
+    icon="globe-outline"
+    [description]="translateService.instant('language.description')"
+  >
+  </app-page-intro>
+
+  <div class="languages settings-card">
+    <div class="languages__language settings-card__row">
+      <div class="icon-wrapper">
+        <img
+          src="assets/icons/hungary-flag-icon.svg"
+          [alt]="translateService.instant('language.iconAlt')"
+          class="icon-wrapper__icon"
+        />
+      </div>
+      <div class="body">
+        <h4 class="heading-quaternary">{{ translateService.instant('hu') }}</h4>
+      </div>
+      <input
+        type="radio"
+        name="language"
+        value="hu"
+        class="radio"
+        [checked]="currentLang === 'hu'"
+        (change)="changeLang('hu')"
+      />
+    </div>
+    <app-divider></app-divider>
+    <div class="languages__language settings-card__row">
+      <div class="icon-wrapper">
+        <img
+          src="assets/icons/english-uk-flag-icon.svg"
+          [alt]="translateService.instant('language.iconAlt')"
+          class="icon-wrapper__icon"
+        />
+      </div>
+      <div class="body">
+        <h4 class="heading-quaternary">{{ translateService.instant('en') }}</h4>
+      </div>
+      <input
+        type="radio"
+        name="language"
+        value="en"
+        class="radio"
+        [checked]="currentLang === 'en'"
+        (change)="changeLang('en')"
+      />
+    </div>
+  </div>
+</ion-content>

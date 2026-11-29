@@ -108,7 +108,7 @@ export class LoginComponent implements OnInit {
               user?.emailVerified === true
             ) {
               this.authService.userLoggedInSubject.next(user);
-              this.router.navigate(['/chat']);
+              this.router.navigate(['/home']);
             }
           }
         });
@@ -157,7 +157,7 @@ export class LoginComponent implements OnInit {
           if (!userProfile?.birthDate) {
             this.router.navigate(['/profile/' + user.uid]);
           } else {
-            this.router.navigate(['/chat']);
+            this.router.navigate(['/home']);
           }
         });
       }
@@ -195,7 +195,7 @@ export class LoginComponent implements OnInit {
           if (!userProfile['birthDate']) {
             this.router.navigate(['/profile/' + user.uid]);
           } else {
-            this.router.navigate(['/chat']);
+            this.router.navigate(['/home']);
           }
         });
       });
