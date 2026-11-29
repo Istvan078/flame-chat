@@ -1,4 +1,11 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { IonicModule } from 'src/app/shared/ionic.module';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { PostsStateService } from '../posts-state.service';
@@ -9,6 +16,7 @@ import { UserClass } from '../../people/user.model';
   imports: [IonicModule, SharedModule],
   templateUrl: './post-composer.component.html',
   styleUrl: './post-composer.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PostComposerComponent {
   private readonly postsState = inject(PostsStateService);

@@ -1,0 +1,49 @@
+<div class="reaction-picker" (keydown.escape)="isOpen.set(false)">
+  @if (isOpen()) {
+    <div class="reaction-picker__panel">
+      @for (reaction of visibleReactions(); track reaction) {
+        <button
+          type="button"
+          class="reaction-picker__emoji"
+          [class.reaction-picker__emoji--selected]="
+            selectedReaction() === reaction
+          "
+          [attr.aria-label]="reaction"
+          [disabled]="disabled()"
+          (click)="selectReaction(reaction)"
+        >
+          {{ reaction }}
+        </button>
+      }
+
+      <button
+        type="button"
+        class="reaction-picker__emoji"
+        aria-label="More reactions"
+        (click)="expanded.update(value => !value)"
+      >
+        {{ expanded() ? '−' : '+' }}
+      </button>
+    </div>
+  }
+
+  <button
+    type="button"
+    class="btn btn--react"
+    [class.btn--reacted]="selectedReaction()"
+    [attr.aria-expanded]="isOpen()"
+    [disabled]="disabled()"
+    (click)="isOpen.update(value => !value)"
+  >
+    @if (selectedReaction()) {
+      <span class="u-icon-medium">{{ selectedReaction() }}</span>
+    } @else {
+      <ion-icon
+        class="u-icon-medium"
+        name="happy-outline"
+        aria-hidden="true"
+      ></ion-icon>
+    }
+    {{ selectedReaction() ? 'Reacted' : 'React' }}
+  </button>
+</div>

@@ -1,3 +1,4 @@
+import { PostReaction } from './post-reactions';
 interface Comment {
   uid: '';
   text: '';
@@ -37,6 +38,7 @@ export class Post {
   timeString?: string;
   sharedPubliclyNewestTimeStamp?: number; // nyilvános újramegosztásokhoz
   isShared: string;
+  reactions?: Record<string, PostReaction>;
   private: {
     isPrivate: boolean;
     sharedByKey?: string;

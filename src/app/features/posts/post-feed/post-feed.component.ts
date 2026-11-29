@@ -1,4 +1,9 @@
-import { Component, inject, OnInit } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  OnInit,
+} from '@angular/core';
 import { PostsStateService } from '../posts-state.service';
 import { PostCardComponent } from '../post-card/post-card.component';
 
@@ -7,6 +12,7 @@ import { PostCardComponent } from '../post-card/post-card.component';
   imports: [PostCardComponent],
   templateUrl: './post-feed.component.html',
   styleUrl: './post-feed.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PostFeedComponent implements OnInit {
   readonly postsState = inject(PostsStateService);

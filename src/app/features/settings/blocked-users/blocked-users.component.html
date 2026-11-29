@@ -6,9 +6,9 @@
       description="A letiltott felhasználók nem tudnak neked üzenetet küldeni, nem látják a profilodat, és nem jelennek meg a keresésben."
     >
     </app-page-intro>
-    <div class="settings-card">
+    <div class="card">
       @for (user of blockedUsers; track user.uid; let i = $index) {
-        <div class="blocked-people settings-card__row">
+        <div class="blocked-people card__row">
           <div class="img-wrapper--rounded">
             <img
               class="blocked-people__avatar img-wrapper__img"

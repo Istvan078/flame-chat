@@ -19,6 +19,7 @@ import {
   Subject,
 } from 'rxjs';
 import { MyPost, Post } from './post.model';
+import { getPostReactions, PostReaction } from './post-reactions';
 
 @Injectable({
   providedIn: 'root',
@@ -68,6 +69,49 @@ export class PostsService {
     await this.document(this.sharedPostRef, id).set(newPost);
 
     return newPost;
+  }
+
+  async toggleReaction(
+    postId: string,
+    uid: string,
+    reaction: PostReaction,
+  ): Promise<Partial<Post>> {
+    const docRef = this.document(this.sharedPostRef, postId).ref;
+
+    return runInInjectionContext(this.injector, () =>
+      this.fireStore.firestore.runTransaction(async transaction => {
+        const snapshot = await transaction.get(docRef);
+        if (!snapshot.exists) {
+          throw new Error('Post not found');
+        }
+        const post = snapshot.data() as Post;
+        const reactions = { ...getPostReactions(post) };
+        const currentReaction = reactions[uid];
+
+        if (currentReaction === reaction) {
+          delete reactions[uid];
+        } else {
+          reactions[uid] = reaction;
+        }
+
+        const liked = Object.keys(reactions).filter(
+          uid => reactions[uid] === '👍',
+        );
+
+        const otherReactions = Object.fromEntries(
+          Object.entries(reactions).filter(([, emoji]) => emoji !== '👍'),
+        );
+
+        const changes: Partial<Post> = {
+          liked,
+          reactions: otherReactions,
+        };
+
+        transaction.update(docRef, changes);
+
+        return changes;
+      }),
+    );
   }
 
   async getPosts(isItOnMyProfile: boolean, userKey?: string) {

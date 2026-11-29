@@ -1,6 +1,6 @@
 @use '../abstracts/variables' as *;
 
-.settings-card {
+.card {
   padding: var(--padding, 0.5rem);
   display: grid;
   gap: 1rem;

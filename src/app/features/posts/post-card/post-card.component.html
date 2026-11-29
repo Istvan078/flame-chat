@@ -62,19 +62,20 @@
     </div>
   }
   <div class="post-reactions">
-    <div class="reaction-icons icons-wrapper">
-      <ion-icon class="icons-wrapper__icon" name="heart"></ion-icon>
-      <ion-icon class="icons-wrapper__icon" name="thumbs-up"></ion-icon>
-    </div>
-    <div class="reaction-text text-muted">
-      {{
-        'mainPage.feed.reactions' | translate: { count: post().liked?.length }
-      }}
-    </div>
+    @if (reactionCount() > 0) {
+      <div class="reaction-icons icons-wrapper">
+        @for (reac of topReactions(); track reac) {
+          <span class="">{{ reac }}</span>
+        }
+      </div>
+      <div class="reaction-text text-muted">
+        {{ reactionCount() }} reactions
+      </div>
+    }
     <div class="post-comments text-muted">
       {{
         'mainPage.feed.commentCount'
-          | translate: { count: post().comments?.length }
+          | translate: { count: post().comments?.length ?? 0 }
       }}
     </div>
   </div>
@@ -82,16 +83,17 @@
     <div class="divider__line"></div>
   </div>
   <div class="post-card__footer">
-    <button class="btn btn--react">
-      <ion-icon name="thumbs-up"></ion-icon>
-      {{ 'mainPage.feed.like' | translate }}
-    </button>
+    <app-reaction-picker
+      [selectedReaction]="myReaction()"
+      [disabled]="reacting()"
+      (reactionSelected)="onReactionSelected($event)"
+    ></app-reaction-picker>
     <button class="btn btn--comment">
-      <ion-icon name="chatbubble-outline"></ion-icon>
+      <ion-icon class="u-icon-medium" name="chatbubble-outline"></ion-icon>
       {{ 'mainPage.feed.comment' | translate }}
     </button>
     <button class="btn btn--share">
-      <ion-icon name="arrow-redo-outline"></ion-icon>
+      <ion-icon class="u-icon-medium" name="arrow-redo-outline"></ion-icon>
       {{ 'mainPage.feed.share' | translate }}
     </button>
   </div>

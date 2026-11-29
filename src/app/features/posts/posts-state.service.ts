@@ -3,6 +3,10 @@ import { PostsService } from './posts.service';
 import { Post } from './post.model';
 import { UserClass } from '../people/user.model';
 import { UtilityService } from 'src/app/services/utility.service';
+import { PostReaction } from './post-reactions';
+import { AuthService } from 'src/app/core/session/auth.service';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { map } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -10,6 +14,14 @@ import { UtilityService } from 'src/app/services/utility.service';
 export class PostsStateService {
   private postsService = inject(PostsService);
   private utilityService = inject(UtilityService);
+  private readonly auth = inject(AuthService);
+
+  readonly currentUserUid = toSignal(
+    this.auth.isLoggedIn().pipe(map(u => u?.uid ?? null)),
+    {
+      initialValue: null,
+    },
+  );
 
   private readonly _posts = signal<Post[]>([]);
   readonly posts = this._posts.asReadonly();
@@ -82,6 +94,20 @@ export class PostsStateService {
 
   removePost(id: string) {
     this._posts.update(posts => posts.filter(p => p.id !== id));
+  }
+
+  async toggleReaction(postId: string, reaction: PostReaction) {
+    const uid = this.currentUserUid();
+    if (!uid) {
+      throw new Error('User is not logged in');
+    }
+    const changes = await this.postsService.toggleReaction(
+      postId,
+      uid,
+      reaction,
+    );
+
+    this.updatePost(postId, changes);
   }
 
   createTimeString() {
