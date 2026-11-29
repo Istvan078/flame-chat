@@ -1,0 +1,98 @@
+<div class="post-card">
+  <div class="post-card__header">
+    <div class="user-icon-wrapper post-card__img-wrapper">
+      <img
+        class="user-icon post-card__user-pic"
+        [src]="author()?.profilePicture"
+        [alt]="'user.profilePic' | translate"
+      />
+    </div>
+    <div class="post-card__poster-details">
+      <h3 class="heading-tertiary">{{ post().displayName }}</h3>
+      <span class="text-muted u-align-middle u-margin-right-small">
+        {{ post().timeString }}
+      </span>
+      <ion-icon
+        class="u-icon-small u-align-middle"
+        name="people-outline"
+      ></ion-icon>
+    </div>
+    <div class="post-card__menu">
+      <span>...</span>
+    </div>
+  </div>
+  <p class="post-card__text paragraph">
+    {{ post().message }}
+  </p>
+  @if (post().iFrame) {
+    <div style="height: 50vh; width: 100%" class="mb-2">
+      <iframe
+        class="mb-2 rounded iFrames-for-shared-post"
+        [src]="iframeUrl()"
+        width="100%"
+        height="100%"
+        title="Shared Video"
+        frameborder="0"
+        allow="
+          accelerometer;
+          autoplay;
+          clipboard-write;
+          encrypted-media;
+          gyroscope;
+          picture-in-picture;
+          web-share;
+        "
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+        loading="lazy"
+      ></iframe>
+    </div>
+  }
+  @for (pic of post().pictures ?? []; track pic.url) {
+    <div
+      [style.--post-image]="'url(' + pic.url + ')'"
+      class="img-wrapper img-wrapper--post"
+    >
+      <img
+        [src]="pic.url"
+        [alt]="pic.name"
+        class="img-wrapper__img post-img"
+        loading="lazy"
+      />
+    </div>
+  }
+  <div class="post-reactions">
+    <div class="reaction-icons icons-wrapper">
+      <ion-icon class="icons-wrapper__icon" name="heart"></ion-icon>
+      <ion-icon class="icons-wrapper__icon" name="thumbs-up"></ion-icon>
+    </div>
+    <div class="reaction-text text-muted">
+      {{
+        'mainPage.feed.reactions' | translate: { count: post().liked?.length }
+      }}
+    </div>
+    <div class="post-comments text-muted">
+      {{
+        'mainPage.feed.commentCount'
+          | translate: { count: post().comments?.length }
+      }}
+    </div>
+  </div>
+  <div class="divider">
+    <div class="divider__line"></div>
+  </div>
+  <div class="post-card__footer">
+    <button class="btn btn--react">
+      <ion-icon name="thumbs-up"></ion-icon>
+      {{ 'mainPage.feed.like' | translate }}
+    </button>
+    <button class="btn btn--comment">
+      <ion-icon name="chatbubble-outline"></ion-icon>
+      {{ 'mainPage.feed.comment' | translate }}
+    </button>
+    <button class="btn btn--share">
+      <ion-icon name="arrow-redo-outline"></ion-icon>
+      {{ 'mainPage.feed.share' | translate }}
+    </button>
+  </div>
+</div>

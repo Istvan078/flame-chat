@@ -1,0 +1,60 @@
+<section class="post-feed">
+  <div class="post-feed__header">
+    <div class="post-feed__img-wrapper">
+      <img
+        class="post-feed__profile-pic"
+        [src]="userProf().profilePicture"
+        [alt]="'user.profilePic' | translate"
+      />
+    </div>
+    <ion-input
+      [attr.aria-label]="'mainPage.composer.newPost' | translate"
+      [value]="message()"
+      class="post-feed__input"
+      [readonly]="publishing()"
+      [placeholder]="'mainPage.composer.prompt' | translate"
+      (ionInput)="message.set($event.detail.value ?? '')"
+    >
+    </ion-input>
+  </div>
+  <div class="post-feed__footer">
+    <button type="button" class="btn post-feed__btn post-feed__btn--picture">
+      <ion-icon
+        class="u-icon-medium"
+        slot="start"
+        name="image-outline"
+      ></ion-icon
+      ><span class="btn__text">
+        {{ 'mainPage.composer.photo' | translate }}
+      </span>
+    </button>
+    <button type="button" class="btn post-feed__btn post-feed__btn--camera">
+      <ion-icon
+        class="u-icon-medium"
+        slot="start"
+        name="camera-outline"
+      ></ion-icon
+      ><span class="btn__text">
+        {{ 'mainPage.composer.takePhoto' | translate }}
+      </span>
+    </button>
+    <button type="button" class="btn post-feed__btn post-feed__btn--mood">
+      <ion-icon
+        class="u-icon-medium"
+        slot="start"
+        name="happy-outline"
+      ></ion-icon
+      ><span class="btn__text">
+        {{ 'mainPage.composer.mood' | translate }}
+      </span>
+    </button>
+    <button
+      type="button"
+      [disabled]="!canPublish()"
+      (click)="publishPost()"
+      class="btn btn--primary post-feed__btn--submit"
+    >
+      {{ 'mainPage.composer.publish' | translate }}
+    </button>
+  </div>
+</section>

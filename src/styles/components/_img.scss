@@ -10,6 +10,18 @@
     height: 100%;
   }
 
+  &--post {
+    display: flex;
+    justify-content: center;
+
+    .img-wrapper__img {
+      width: 100%;
+      height: auto;
+      max-height: min(50rem, 65vh);
+      object-fit: contain;
+    }
+  }
+
   &--landscape {
     aspect-ratio: 16 / 9;
   }

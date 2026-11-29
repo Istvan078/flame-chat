@@ -29,7 +29,7 @@ export class PostsService {
   postsNotiSubject: Subject<any> = new Subject();
   private myPostsNotiSubject: Subject<any> = new Subject();
   private getMyPostsSubject: Subject<any> = new Subject();
-  private sharedPostRef = this.collection(`users/posts/shared`);
+  sharedPostRef = this.collection(`users/posts/shared`);
   private myPostsRef = 'users/posts/my-posts';
   sharedPostIdSubject: Subject<any> = new Subject();
   picturesSubject: Subject<any> = new Subject();
@@ -55,6 +55,20 @@ export class PostsService {
     private fireStore: AngularFirestore,
     private fireStorage: AngularFireStorage,
   ) {}
+
+  async createPostWithId(post: Omit<Post, 'id'>): Promise<Post> {
+    const id = runInInjectionContext(this.injector, () =>
+      this.fireStore.createId(),
+    );
+    const newPost: Post = {
+      ...post,
+      id,
+    };
+
+    await this.document(this.sharedPostRef, id).set(newPost);
+
+    return newPost;
+  }
 
   async getPosts(isItOnMyProfile: boolean, userKey?: string) {
     if (!isItOnMyProfile)

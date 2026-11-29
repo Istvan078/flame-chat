@@ -18,7 +18,10 @@ export class MyPost {
   id?: string;
   liked?: string[];
   comments?: Comment[];
-  constructor(public fromPostId?: string, public seen?: boolean) {}
+  constructor(
+    public fromPostId?: string,
+    public seen?: boolean,
+  ) {}
 }
 
 export class Post {
@@ -31,6 +34,7 @@ export class Post {
   message?: string;
   timeStamp: number;
   newestTimeStamp?: number;
+  timeString?: string;
   sharedPubliclyNewestTimeStamp?: number; // nyilvános újramegosztásokhoz
   isShared: string;
   private: {

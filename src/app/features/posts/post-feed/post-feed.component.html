@@ -1,0 +1,11 @@
+@if (postsState.loading()) {
+  <p>Loading posts...</p>
+} @else if (postsState.error()) {
+  <p>{{ postsState.error() }}</p>
+} @else {
+  @for (post of postsState.posts(); track post.id) {
+    <app-post-card [post]="post"></app-post-card>
+  } @empty {
+    <p>No posts yet.</p>
+  }
+}

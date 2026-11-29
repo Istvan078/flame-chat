@@ -1,0 +1,97 @@
+import { inject, Injectable, signal } from '@angular/core';
+import { PostsService } from './posts.service';
+import { Post } from './post.model';
+import { UserClass } from '../people/user.model';
+import { UtilityService } from 'src/app/services/utility.service';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class PostsStateService {
+  private postsService = inject(PostsService);
+  private utilityService = inject(UtilityService);
+
+  private readonly _posts = signal<Post[]>([]);
+  readonly posts = this._posts.asReadonly();
+  readonly loading = signal(false);
+  readonly error = signal<string | null>(null);
+
+  async loadPosts() {
+    this.loading.set(true);
+    this.error.set(null);
+
+    try {
+      const posts = await this.postsService.getPosts(false);
+      const sortedPosts = [...(posts ?? [])].sort(
+        (a, b) =>
+          (b.sharedPubliclyNewestTimeStamp ?? b.timeStamp) -
+          (a.sharedPubliclyNewestTimeStamp ?? a.timeStamp),
+      );
+      this._posts.set(sortedPosts);
+      this.createTimeString();
+    } catch (err) {
+      this.error.set('Failed to load posts.');
+      console.error(err);
+    } finally {
+      this.loading.set(false);
+    }
+  }
+
+  addPost(post: Post) {
+    this._posts.update(posts => [post, ...posts]);
+  }
+
+  async publishPost(
+    message: string,
+    userProfile: UserClass,
+    userProfiles: UserClass[],
+  ): Promise<void> {
+    if (!userProfile.key || !userProfile.uid) {
+      throw new Error('User is not initialized');
+    }
+
+    const timeStamp = Date.now();
+    const post: Omit<Post, 'id'> = {
+      message: message.trim(),
+      userKey: userProfile.key,
+      displayName: userProfile.displayName ?? '',
+      timeStamp,
+      newestTimeStamp: timeStamp,
+      isShared: 'yes',
+      private: {
+        isPrivate: false,
+      },
+      pictures: [],
+      liked: [],
+      comments: [],
+      notSeen: userProfiles
+        .filter(user => user.uid !== userProfile.uid)
+        .map(user => user.uid),
+    };
+
+    const createdPost = await this.postsService.createPostWithId(post);
+
+    this._posts.update(posts => [createdPost, ...posts]);
+  }
+
+  updatePost(id: string, changes: Partial<Post>) {
+    this._posts.update(posts =>
+      posts.map(post => (post.id === id ? { ...post, ...changes } : post)),
+    );
+  }
+
+  removePost(id: string) {
+    this._posts.update(posts => posts.filter(p => p.id !== id));
+  }
+
+  createTimeString() {
+    this._posts.update(posts =>
+      posts.map(post => {
+        post.timeString = this.utilityService.calcMinutesPassed(
+          post.newestTimeStamp ?? post.timeStamp,
+        );
+        return post;
+      }),
+    );
+  }
+}

@@ -1,0 +1,108 @@
+@use 'src/styles/abstracts/_mixins.scss' as *;
+@use 'src/styles/abstracts/_variables.scss' as *;
+.post-card {
+  background: $color-card;
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  &__header {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  &__poster-details {
+    margin-left: 1.2rem;
+  }
+
+  &__menu {
+    width: fit-content;
+    height: fit-content;
+    position: absolute;
+    top: 0;
+    right: 2rem;
+    font-size: 3rem;
+  }
+
+  .post-reactions {
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    .reaction-icons {
+      & > :nth-child(1) {
+        margin-right: -0.5rem;
+        color: #fff;
+        background: red;
+        border-radius: 50%;
+        z-index: 2;
+      }
+
+      & > :nth-child(2) {
+        color: #fff;
+        background: blue;
+        border-radius: 50%;
+      }
+    }
+    & > * {
+      @include respond(phone) {
+        font-size: 1.2rem;
+      }
+    }
+  }
+
+  .post-comments {
+    margin-left: auto;
+  }
+
+  &__footer {
+    display: flex;
+    gap: 7rem;
+
+    @include respond(phone) {
+      margin-top: 0.5rem;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    & > button {
+      @include respond(phone) {
+        font-size: 1.4rem;
+        padding: 0;
+      }
+    }
+  }
+
+  &__text {
+    margin-top: 0.7rem;
+    padding-left: 0.6rem;
+  }
+}
+
+.img-wrapper--post {
+  position: relative;
+  isolation: isolate;
+  background: #f3f0f6;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -2rem;
+    background-image: var(--post-image);
+    background-size: cover;
+    background-position: center;
+    filter: blur(40px);
+    transform: scale(1.1);
+    opacity: 0.6;
+    z-index: -1;
+  }
+  img {
+    transition: transform 0.5s ease;
+    &:hover {
+      transform: scale(1.05);
+      cursor: pointer;
+    }
+  }
+}

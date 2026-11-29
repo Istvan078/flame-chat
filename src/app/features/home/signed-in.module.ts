@@ -4,6 +4,9 @@ import { SharedModule } from '../../shared/shared.module';
 import { RouterModule } from '@angular/router';
 import { MainMenuModalComponent } from '../../shell/main-menu-modal/main-menu-modal.component';
 import { signedInRoutes } from '../../signed-in.routes';
+import { PostCardComponent } from '../posts/post-card/post-card.component';
+import { PostFeedComponent } from '../posts/post-feed/post-feed.component';
+import { PostComposerComponent } from '../posts/post-composer/post-composer.component';
 
 // HA NINCS DISPLAYNAME A USERNEK NEM LÉPHET BE A CHAT ÚTVONALRA //
 // Visszanavigálom profillétrehozó felületre
@@ -19,7 +22,13 @@ import { signedInRoutes } from '../../signed-in.routes';
 @NgModule({
   declarations: [HomeComponent, MainMenuModalComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  imports: [SharedModule, RouterModule.forChild(signedInRoutes)],
+  imports: [
+    SharedModule,
+    RouterModule.forChild(signedInRoutes),
+    PostCardComponent,
+    PostFeedComponent,
+    PostComposerComponent,
+  ],
   exports: [],
 })
 export class ChatModule {}

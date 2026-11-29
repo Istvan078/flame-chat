@@ -1,0 +1,64 @@
+@use 'src/styles/_styles.scss' as *;
+.post-feed {
+  grid-column: center-start / col-end 7;
+  grid-row: 2 / 3;
+
+  &__header {
+    background: $color-card;
+    padding: 1rem;
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  &__footer {
+    background: $color-card;
+    padding: 1rem;
+    border-bottom-left-radius: 1rem;
+    border-bottom-right-radius: 1rem;
+
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    @include respond(phone) {
+      gap: 1rem;
+    }
+  }
+
+  &__btn {
+    @include respond(phone) {
+      padding: 0;
+    }
+  }
+
+  &__img-wrapper {
+    width: 5rem;
+    height: 5rem;
+  }
+  &__profile-pic {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+  }
+  &__input {
+    background: rgba($color-light-gray, 0.8);
+    border-radius: 5rem;
+    --padding-start: 1.5rem;
+    min-height: 3.5rem;
+  }
+  &__btn {
+    &--submit {
+      margin-left: auto;
+      @include respond(phone) {
+        padding: 0.5rem 2rem;
+      }
+    }
+  }
+
+  @include respond(phone) {
+    grid-area: post;
+  }
+}
