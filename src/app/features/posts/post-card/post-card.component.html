@@ -88,7 +88,13 @@
       [disabled]="reacting()"
       (reactionSelected)="onReactionSelected($event)"
     ></app-reaction-picker>
-    <button class="btn btn--comment">
+    <button
+      class="btn btn--comment"
+      type="button"
+      [attr.aria-expanded]="commentsOpen()"
+      (click)="toggleComments()"
+      [class.btn--comment-active]="commentsOpen()"
+    >
       <ion-icon class="u-icon-medium" name="chatbubble-outline"></ion-icon>
       {{ 'mainPage.feed.comment' | translate }}
     </button>
@@ -97,4 +103,7 @@
       {{ 'mainPage.feed.share' | translate }}
     </button>
   </div>
+  @if (commentsOpen()) {
+    <app-post-comments [postId]="post().id"></app-post-comments>
+  }
 </div>

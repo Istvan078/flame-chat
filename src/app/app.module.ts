@@ -21,7 +21,6 @@ import { LoadingSpinnerComponent } from './shared/loading-spinner.component';
 
 import { FirebaseModule } from './core/firebase/firebase.module';
 import { SharedModule } from './shared/shared.module';
-import { ModalComponent } from './shared/ui/modal/modal.component';
 import { NotificationsComponent } from './features/notifications/notifications/notifications.component';
 import { VisitedMeComponent } from './features/notifications/visited-me/visited-me.component';
 import { FilesModalComponent } from './shared/ui/files-modal/files-modal.component';
@@ -43,7 +42,6 @@ import { DividerComponent } from 'src/app/shared/components/divider/divider.comp
     UsersComponent,
     LocationComponent,
     LoadingSpinnerComponent,
-    ModalComponent,
     NotificationsComponent,
     VisitedMeComponent,
     FilesModalComponent,

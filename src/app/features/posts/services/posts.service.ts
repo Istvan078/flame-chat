@@ -18,8 +18,8 @@ import {
   map,
   Subject,
 } from 'rxjs';
-import { MyPost, Post } from './post.model';
-import { getPostReactions, PostReaction } from './post-reactions';
+import { MyPost, Post } from '../models/post.model';
+import { getPostReactions, PostReaction } from '../post-reactions';
 
 @Injectable({
   providedIn: 'root',

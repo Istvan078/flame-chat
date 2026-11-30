@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Form } from './form.model';
+import { Form } from './models/form.model';
 
 @Injectable({
   providedIn: 'root',

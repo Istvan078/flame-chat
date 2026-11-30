@@ -1,7 +1,6 @@
 import { PushNotificationsService } from 'src/app/features/notifications/push-notifications.service';
 import { PeopleService } from 'src/app/features/people/people.service';
 import { MessagesService } from 'src/app/features/messaging/messages.service';
-import { PostsService } from 'src/app/features/posts/posts.service';
 import {
   inject,
   AfterViewInit,
@@ -21,7 +20,6 @@ import {
 import { AuthService } from 'src/app/core/session/auth.service';
 import { MatAccordion } from '@angular/material/expansion';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { ModalComponent } from '../../shared/ui/modal/modal.component';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
 import {
@@ -33,6 +31,7 @@ import {
   trigger,
 } from '@angular/animations';
 import { PeopleStateService } from 'src/app/features/people/people-state.service';
+import { PostsService } from '../posts/services/posts.service';
 
 @Component({
   selector: 'app-home',
@@ -288,8 +287,9 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
         });
     }).then(res => {
       if (this.userProfile?.uid)
-        this.isSubscribedForNotSub = this.isSubscribedForNotifications();
-      if (this.isSubscribedForNotSub) this.isSubscribedForNotSub.unsubscribe();
+        if (this.isSubscribedForNotSub)
+          // this.isSubscribedForNotSub = this.isSubscribedForNotifications();
+          this.isSubscribedForNotSub.unsubscribe();
       // baratok listajanak lekerese
       if (!this.userProfile?.uid) return;
       if (this.userProfile?.uid) {
@@ -348,82 +348,82 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     });
   }
 
-  async updateUserNotifications(event: any) {
-    const isSubscribed = event.checked;
-    let wantsToUnsub = false;
-    if (!isSubscribed) {
-      const areUSureToUnsub = this.ngbModal.open(ModalComponent, {
-        animation: true,
-        fullscreen: true,
-      });
-      areUSureToUnsub.componentInstance.isWantToUnsub = true;
-      try {
-        const choiceResult = await areUSureToUnsub.result;
-        if (choiceResult === 'Igen') {
-          wantsToUnsub = true;
-          if (
-            !this.userProfile.pushNotificationsOn ||
-            this.userProfile.pushNotificationsOn === true
-          ) {
-            this.base.updateUserData(
-              { pushNotificationsOn: 'off' },
-              this.userProfile.key,
-            );
-          }
-        }
-      } catch (err) {
-        this.slideToggle.checked = true;
-      }
-    }
-    if (isSubscribed) {
-      if (Notification.permission === 'default')
-        await Notification.requestPermission();
-      if (Notification.permission === 'denied') {
-        alert(
-          'Az értesítések jelenleg le vannak tiltva. Kérjük, engedélyezze azokat a böngésző beállításaiban és próbálja újra.',
-        );
-        this.slideToggle.checked = false;
-        return;
-      }
-    }
-    if (this.myPushSubscription) {
-      let JSONed = this.myPushSubscription.toJSON();
-      this.pushNotifications
-        .getUserNotiSubscriptionReformed(this.userProfile.key, JSONed.endpoint!)
-        .then(docs => {
-          if (docs.empty && isSubscribed && !wantsToUnsub) {
-            this.base.updateUserData(
-              { pushNotificationsOn: true },
-              this.userProfile.key,
-            );
-            this.pushNotifications.saveUserNotiSubscription(
-              this.userProfile.key,
-              JSONed,
-            );
-          }
-          docs.forEach(async doc => {
-            if (doc.exists && !isSubscribed && wantsToUnsub) {
-              await this.pushNotifications.deleteUserNotificationSub(
-                this.userProfile.key,
-                doc.id,
-              );
-              this.myPushSubscription.unsubscribe();
-            }
+  // async updateUserNotifications(event: any) {
+  //   const isSubscribed = event.checked;
+  //   let wantsToUnsub = false;
+  //   if (!isSubscribed) {
+  //     const areUSureToUnsub = this.ngbModal.open(ModalComponent, {
+  //       animation: true,
+  //       fullscreen: true,
+  //     });
+  //     areUSureToUnsub.componentInstance.isWantToUnsub = true;
+  //     try {
+  //       const choiceResult = await areUSureToUnsub.result;
+  //       if (choiceResult === 'Igen') {
+  //         wantsToUnsub = true;
+  //         if (
+  //           !this.userProfile.pushNotificationsOn ||
+  //           this.userProfile.pushNotificationsOn === true
+  //         ) {
+  //           this.base.updateUserData(
+  //             { pushNotificationsOn: 'off' },
+  //             this.userProfile.key,
+  //           );
+  //         }
+  //       }
+  //     } catch (err) {
+  //       this.slideToggle.checked = true;
+  //     }
+  //   }
+  //   if (isSubscribed) {
+  //     if (Notification.permission === 'default')
+  //       await Notification.requestPermission();
+  //     if (Notification.permission === 'denied') {
+  //       alert(
+  //         'Az értesítések jelenleg le vannak tiltva. Kérjük, engedélyezze azokat a böngésző beállításaiban és próbálja újra.',
+  //       );
+  //       this.slideToggle.checked = false;
+  //       return;
+  //     }
+  //   }
+  //   if (this.myPushSubscription) {
+  //     let JSONed = this.myPushSubscription.toJSON();
+  //     this.pushNotifications
+  //       .getUserNotiSubscriptionReformed(this.userProfile.key, JSONed.endpoint!)
+  //       .then(docs => {
+  //         if (docs.empty && isSubscribed && !wantsToUnsub) {
+  //           this.base.updateUserData(
+  //             { pushNotificationsOn: true },
+  //             this.userProfile.key,
+  //           );
+  //           this.pushNotifications.saveUserNotiSubscription(
+  //             this.userProfile.key,
+  //             JSONed,
+  //           );
+  //         }
+  //         docs.forEach(async doc => {
+  //           if (doc.exists && !isSubscribed && wantsToUnsub) {
+  //             await this.pushNotifications.deleteUserNotificationSub(
+  //               this.userProfile.key,
+  //               doc.id,
+  //             );
+  //             this.myPushSubscription.unsubscribe();
+  //           }
 
-            if (!doc.exists && isSubscribed && !wantsToUnsub) {
-              this.base.updateUserData(
-                { pushNotificationsOn: true },
-                this.userProfile.key,
-              );
-              this.pushNotifications.saveUserNotiSubscription(
-                this.userProfile.key,
-                JSONed,
-              );
-            }
-          });
-        });
-    }
-  }
+  //           if (!doc.exists && isSubscribed && !wantsToUnsub) {
+  //             this.base.updateUserData(
+  //               { pushNotificationsOn: true },
+  //               this.userProfile.key,
+  //             );
+  //             this.pushNotifications.saveUserNotiSubscription(
+  //               this.userProfile.key,
+  //               JSONed,
+  //             );
+  //           }
+  //         });
+  //       });
+  //   }
+  // }
 
   ngAfterViewInit() {
     setTimeout(() => this.updateSuggNav());
@@ -434,43 +434,43 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     this.base.showProfPics(friend.email);
   }
 
-  signAsAFriend(user: Friends) {
-    console.log(user);
-    const friend: {} = {
-      friendId: user.friendId,
-      friendKey: user.friendKey,
-      confirmed: false,
-    };
-    this.base
-      .addFriends(friend, user.friendKey!, this.userProfile.key)
-      ?.then(() => {
-        const modalRef = this.ngbModal.open(ModalComponent, {
-          centered: true,
-          animation: true,
-        });
-        modalRef.componentInstance.friendName = user.displayName;
-        this.toastVal = user;
-        modalRef.componentInstance.name = 'Ismerősnek jelölve.';
-        this.userNotFriends = this.userNotFriends.filter(
-          nFr => nFr.friendKey !== user.friendKey,
-        );
-        this.utilService.forUserSubject.userNotFriends = this.userNotFriends;
-        this.utilService.subjectValueTransfer(
-          this.utilService.forUserSubject,
-          this.utilService.userSubject,
-        );
-      });
-    const forSignedInFriendsProf = {
-      friendId: this.userProfile.uid,
-      friendKey: this.userProfile.key,
-      areFriends: false,
-    };
-    this.base.updateFriendsFriend(
-      user.friendKey!,
-      this.userProfile.key,
-      forSignedInFriendsProf,
-    );
-  }
+  // signAsAFriend(user: Friends) {
+  //   console.log(user);
+  //   const friend: {} = {
+  //     friendId: user.friendId,
+  //     friendKey: user.friendKey,
+  //     confirmed: false,
+  //   };
+  //   this.base
+  //     .addFriends(friend, user.friendKey!, this.userProfile.key)
+  //     ?.then(() => {
+  //       const modalRef = this.ngbModal.open(ModalComponent, {
+  //         centered: true,
+  //         animation: true,
+  //       });
+  //       modalRef.componentInstance.friendName = user.displayName;
+  //       this.toastVal = user;
+  //       modalRef.componentInstance.name = 'Ismerősnek jelölve.';
+  //       this.userNotFriends = this.userNotFriends.filter(
+  //         nFr => nFr.friendKey !== user.friendKey,
+  //       );
+  //       this.utilService.forUserSubject.userNotFriends = this.userNotFriends;
+  //       this.utilService.subjectValueTransfer(
+  //         this.utilService.forUserSubject,
+  //         this.utilService.userSubject,
+  //       );
+  //     });
+  //   const forSignedInFriendsProf = {
+  //     friendId: this.userProfile.uid,
+  //     friendKey: this.userProfile.key,
+  //     areFriends: false,
+  //   };
+  //   this.base.updateFriendsFriend(
+  //     user.friendKey!,
+  //     this.userProfile.key,
+  //     forSignedInFriendsProf,
+  //   );
+  // }
 
   async confirmedFriend(friend: UserClass) {
     console.log(friend);
@@ -551,22 +551,22 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     });
   }
 
-  async removeFriend(friend: any) {
-    await this.base.removeFriendsFriend(friend.friendKey, this.userProfile.key);
-    await this.base.removeFriend(friend.friendKey, this.userProfile.key);
-    const modalRef = this.ngbModal.open(ModalComponent, {
-      ariaLabelledBy: 'modal-basic-title',
-      centered: true,
-    });
-    modalRef.componentInstance.name = 'Törölve az ismerősök közül.';
-    this.userFriends = this.userFriends?.filter(
-      fr => fr.friendKey !== friend.friendKey,
-    );
-    const isFriendInNotFriends = this.userNotFriends.find(
-      nFr => nFr.friendKey === friend.friendKey,
-    );
-    if (!isFriendInNotFriends) this.userNotFriends.unshift(friend);
-  }
+  // async removeFriend(friend: any) {
+  //   await this.base.removeFriendsFriend(friend.friendKey, this.userProfile.key);
+  //   await this.base.removeFriend(friend.friendKey, this.userProfile.key);
+  //   const modalRef = this.ngbModal.open(ModalComponent, {
+  //     ariaLabelledBy: 'modal-basic-title',
+  //     centered: true,
+  //   });
+  //   modalRef.componentInstance.name = 'Törölve az ismerősök közül.';
+  //   this.userFriends = this.userFriends?.filter(
+  //     fr => fr.friendKey !== friend.friendKey,
+  //   );
+  //   const isFriendInNotFriends = this.userNotFriends.find(
+  //     nFr => nFr.friendKey === friend.friendKey,
+  //   );
+  //   if (!isFriendInNotFriends) this.userNotFriends.unshift(friend);
+  // }
 
   setDefaultProfilePic() {
     this.userProfiles.map(uP => {
@@ -621,84 +621,84 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     el.classList.toggle('at-end', !this.canScrollRight);
   }
 
-  isSubscribedForNotifications() {
-    return new Observable(observer => {
-      const interval = setInterval(async () => {
-        this.myPushSubscription = this.pushNotifications.swPushh();
-        if (this.myPushSubscription?.endpoint && this.userProfile?.key) {
-          let JSONed = this.myPushSubscription?.toJSON();
-          const querySnapShot =
-            await this.pushNotifications.getUserNotiSubscriptionReformed(
-              this.userProfile?.key,
-              JSONed.endpoint!,
-            );
-          if (querySnapShot.empty) this.subscribedForNotifications = false;
-          else this.subscribedForNotifications = true;
-          observer.next(this.myPushSubscription);
-          observer.complete();
-          clearInterval(interval);
-        }
-      }, 200);
-      setTimeout(async () => {
-        let JSONed = this.myPushSubscription?.toJSON();
-        if (
-          JSONed?.endpoint &&
-          this.userProfile.pushNotificationsOn !== false
-        ) {
-          const querySnapShot =
-            await this.pushNotifications.getUserNotiSubscriptionReformed(
-              this.userProfile?.key,
-              JSONed.endpoint,
-            );
-          if (querySnapShot.empty) {
-            console.log('NINCS ILYEN FELIRATKOZÁS MÉG');
-            const doYouSubscribeModal = this.ngbModal.open(ModalComponent, {
-              animation: true,
-              fullscreen: true,
-            });
-            doYouSubscribeModal.componentInstance.isSubscribedToNotif = false;
+  // isSubscribedForNotifications() {
+  //   return new Observable(observer => {
+  //     const interval = setInterval(async () => {
+  //       this.myPushSubscription = this.pushNotifications.swPushh();
+  //       if (this.myPushSubscription?.endpoint && this.userProfile?.key) {
+  //         let JSONed = this.myPushSubscription?.toJSON();
+  //         const querySnapShot =
+  //           await this.pushNotifications.getUserNotiSubscriptionReformed(
+  //             this.userProfile?.key,
+  //             JSONed.endpoint!,
+  //           );
+  //         if (querySnapShot.empty) this.subscribedForNotifications = false;
+  //         else this.subscribedForNotifications = true;
+  //         observer.next(this.myPushSubscription);
+  //         observer.complete();
+  //         clearInterval(interval);
+  //       }
+  //     }, 200);
+  //     setTimeout(async () => {
+  //       let JSONed = this.myPushSubscription?.toJSON();
+  //       if (
+  //         JSONed?.endpoint &&
+  //         this.userProfile.pushNotificationsOn !== false
+  //       ) {
+  //         const querySnapShot =
+  //           await this.pushNotifications.getUserNotiSubscriptionReformed(
+  //             this.userProfile?.key,
+  //             JSONed.endpoint,
+  //           );
+  //         if (querySnapShot.empty) {
+  //           console.log('NINCS ILYEN FELIRATKOZÁS MÉG');
+  //           const doYouSubscribeModal = this.ngbModal.open(ModalComponent, {
+  //             animation: true,
+  //             fullscreen: true,
+  //           });
+  //           doYouSubscribeModal.componentInstance.isSubscribedToNotif = false;
 
-            try {
-              const choiceResult = await doYouSubscribeModal.result;
-              if (choiceResult === 'Igen') {
-                await this.updateUserNotifications({ checked: true });
-                this.subscribedForNotifications = true;
-                if (!this.userProfile.pushNotificationsOn) {
-                  this.base.updateUserData(
-                    { pushNotificationsOn: true },
-                    this.userProfile.key,
-                  );
-                }
-              }
-            } catch (err) {
-              if (err) {
-                this.base.updateUserData(
-                  { pushNotificationsOn: false },
-                  this.userProfile.key,
-                );
-              }
-            }
-          }
-          if (JSONed.endpoint) observer.complete();
-        } else if (!this.isSAdmin && !JSONed?.endpoint) {
-          console.log('LE VAN TILTVA AZ ÉRTESÍTÉSEK A BÖNGÉSZŐBEN');
-          const doYouSubscribeModal = this.ngbModal.open(ModalComponent, {
-            animation: true,
-            fullscreen: true,
-          });
-          doYouSubscribeModal.componentInstance.isSubscribedToNotif = false;
-          const choiceResult = await doYouSubscribeModal.result;
-          if (choiceResult === 'Igen') {
-            await this.updateUserNotifications({ checked: true });
-            observer.complete();
-          }
-        }
-        clearInterval(interval);
-      }, 5000);
-      if (this.myPushSubscription?.endpoint)
-        this.subscribedForNotifications = true;
-    }).subscribe(val => console.log(val));
-  }
+  //           try {
+  //             const choiceResult = await doYouSubscribeModal.result;
+  //             if (choiceResult === 'Igen') {
+  //               await this.updateUserNotifications({ checked: true });
+  //               this.subscribedForNotifications = true;
+  //               if (!this.userProfile.pushNotificationsOn) {
+  //                 this.base.updateUserData(
+  //                   { pushNotificationsOn: true },
+  //                   this.userProfile.key,
+  //                 );
+  //               }
+  //             }
+  //           } catch (err) {
+  //             if (err) {
+  //               this.base.updateUserData(
+  //                 { pushNotificationsOn: false },
+  //                 this.userProfile.key,
+  //               );
+  //             }
+  //           }
+  //         }
+  //         if (JSONed.endpoint) observer.complete();
+  //       } else if (!this.isSAdmin && !JSONed?.endpoint) {
+  //         console.log('LE VAN TILTVA AZ ÉRTESÍTÉSEK A BÖNGÉSZŐBEN');
+  //         const doYouSubscribeModal = this.ngbModal.open(ModalComponent, {
+  //           animation: true,
+  //           fullscreen: true,
+  //         });
+  //         doYouSubscribeModal.componentInstance.isSubscribedToNotif = false;
+  //         const choiceResult = await doYouSubscribeModal.result;
+  //         if (choiceResult === 'Igen') {
+  //           await this.updateUserNotifications({ checked: true });
+  //           observer.complete();
+  //         }
+  //       }
+  //       clearInterval(interval);
+  //     }, 5000);
+  //     if (this.myPushSubscription?.endpoint)
+  //       this.subscribedForNotifications = true;
+  //   }).subscribe(val => console.log(val));
+  // }
 
   toUserProfile() {
     this.isUserProfileOn = true;
@@ -855,14 +855,14 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     );
   }
 
-  openProfileOptions() {
-    const profileOptionsModal = this.ngbModal.open(ModalComponent, {
-      fullscreen: true,
-      animation: true,
-    });
-    profileOptionsModal.componentInstance.user = this.userProfile;
-    profileOptionsModal.componentInstance.userOptionsMenu = true;
-  }
+  // openProfileOptions() {
+  //   const profileOptionsModal = this.ngbModal.open(ModalComponent, {
+  //     fullscreen: true,
+  //     animation: true,
+  //   });
+  //   profileOptionsModal.componentInstance.user = this.userProfile;
+  //   profileOptionsModal.componentInstance.userOptionsMenu = true;
+  // }
   ngOnDestroy(): void {
     if (this.userLoggedInSubscription) {
       this.userLoggedInSubscription.unsubscribe();

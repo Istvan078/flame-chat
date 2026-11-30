@@ -1,15 +1,14 @@
-import { PostsService } from 'src/app/features/posts/posts.service';
 import { ShellNavigationService } from 'src/app/shell/shell-navigation.service';
 import { Component, inject, Input, OnInit } from '@angular/core';
 import { Observable, Subscription, take } from 'rxjs';
-import { Post } from 'src/app/features/posts/post.model';
+import { Post } from 'src/app/features/posts/models/post.model';
 import { Friends, UserClass } from 'src/app/features/people/user.model';
 import { PeopleStateService } from 'src/app/features/people/people-state.service';
-import { ModalComponent } from '../../../shared/ui/modal/modal.component';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { AuthService } from 'src/app/core/session/auth.service';
 import { SharedModule } from '../../../shared/shared.module';
 import { RouterModule } from '@angular/router';
+import { PostsService } from '../../posts/services/posts.service';
 
 @Component({
   selector: 'app-admin',
@@ -273,13 +272,13 @@ export class AdminComponent implements OnInit {
     });
   }
 
-  showWhoLikedPost(people: any) {
-    const modalRef = this.ngbModal.open(ModalComponent, {
-      centered: true,
-    });
-    modalRef.componentInstance.post = this.peopleLikedPost;
-    modalRef.componentInstance.likedPeople = people;
-  }
+  // showWhoLikedPost(people: any) {
+  //   const modalRef = this.ngbModal.open(ModalComponent, {
+  //     centered: true,
+  //   });
+  //   modalRef.componentInstance.post = this.peopleLikedPost;
+  //   modalRef.componentInstance.likedPeople = people;
+  // }
   deletePost(post: any) {
     if (post.userKey)
       this.firestoreService.deletePost(post.id, this.userProfile.key);

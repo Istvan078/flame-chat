@@ -15,7 +15,7 @@ import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { UserClass } from 'src/app/features/people/user.model';
-import { Form } from 'src/app/features/posts/form.model';
+import { Form } from 'src/app/features/posts/models/form.model';
 import { PeopleStateService } from 'src/app/features/people/people-state.service';
 
 @Component({

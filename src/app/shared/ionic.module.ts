@@ -65,6 +65,7 @@ import {
   informationCircle,
   closeOutline,
   chevronBackOutline,
+  sendOutline,
 } from 'ionicons/icons';
 
 addIcons({
@@ -95,6 +96,7 @@ addIcons({
   personAdd,
   logIn,
   ellipsisVertical,
+  sendOutline,
   pencilOutline,
   starOutline,
   banOutline,

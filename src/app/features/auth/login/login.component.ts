@@ -6,7 +6,6 @@ import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { UserClass } from 'src/app/features/people/user.model';
 import { AuthService } from 'src/app/core/session/auth.service';
-import { ModalComponent } from '../../../shared/ui/modal/modal.component';
 import { PeopleStateService } from 'src/app/features/people/people-state.service';
 import { SharedModule } from '../../../shared/shared.module';
 import { IonicModule } from '../../../shared/ionic.module';
@@ -65,10 +64,10 @@ export class LoginComponent implements OnInit {
       if (!user?.emailVerified) {
         await user?.sendEmailVerification();
         if (this.modalRef.hasOpenModals()) this.modalRef.dismissAll();
-        const actModal = this.modalRef.open(ModalComponent, {
-          centered: true,
-        });
-        if (user?.email) actModal.componentInstance.userEmail = user.email;
+        // const actModal = this.modalRef.open(ModalComponent, {
+        //   centered: true,
+        // });
+        // if (user?.email) actModal.componentInstance.userEmail = user.email;
         throw new Error('unverified-email');
       }
 
@@ -123,9 +122,9 @@ export class LoginComponent implements OnInit {
         'Hibás e-mail cím, vagy jelszó, kérlek próbáld újra!',
       );
       if (this.modalRef.hasOpenModals()) this.modalRef.dismissAll();
-      this.modalRef.open(ModalComponent, {
-        centered: true,
-      }).componentInstance.error = badCreds;
+      // this.modalRef.open(ModalComponent, {
+      //   centered: true,
+      // }).componentInstance.error = badCreds;
     }
   }
 

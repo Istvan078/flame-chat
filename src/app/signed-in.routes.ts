@@ -49,13 +49,6 @@ export const signedInRoutes: Routes = [
       ),
   },
   {
-    path: 'my-posts',
-    loadComponent: () =>
-      import('./features/posts/my-posts/my-posts.component').then(
-        mod => mod.MyPostsComponent,
-      ),
-  },
-  {
     path: 'album/:uid',
     loadComponent: () =>
       import('./features/people/album/album.component').then(
@@ -74,13 +67,6 @@ export const signedInRoutes: Routes = [
     loadComponent: () =>
       import('./features/messaging/messaged-friends/archived-messages/archived-messages.component').then(
         mod => mod.ArchivedMessagesComponent,
-      ),
-  },
-  {
-    path: 'feeds',
-    loadComponent: () =>
-      import('./features/posts/news/news.component').then(
-        mod => mod.NewsComponent,
       ),
   },
   { path: '**', redirectTo: '' },

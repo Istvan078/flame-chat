@@ -1,6 +1,5 @@
 import { MessagesService } from 'src/app/features/messaging/messages.service';
 import { PeopleService } from 'src/app/features/people/people.service';
-import { PostsService } from 'src/app/features/posts/posts.service';
 import {
   inject,
   AfterViewInit,
@@ -12,6 +11,7 @@ import {
 } from '@angular/core';
 import { MatSidenav } from '@angular/material/sidenav';
 import { Router } from '@angular/router';
+import { PostsService } from '../../posts/services/posts.service';
 
 class Friend {
   displayName: string = '';
@@ -49,20 +49,20 @@ export class NotificationsComponent implements AfterViewInit {
   constructor(
     private base: MessagesService,
     private firestoreService: PostsService,
-    private router: Router
+    private router: Router,
   ) {}
 
   ngAfterViewInit(): void {
     this.firestoreService.getMyPostsNotiSubj().subscribe(num => {
       this.newMyPosts = num;
       this.allNotifications.emit(
-        this.newMyPosts + this.newMessages.length + this.friendsSeenMe.length
+        this.newMyPosts + this.newMessages.length + this.friendsSeenMe.length,
       );
     });
     this.base.newMessageNotiSubject.subscribe(nM => {
       this.newMessages = nM;
       this.allNotifications.emit(
-        this.friendsSeenMe.length + this.newMessages.length + this.newMyPosts
+        this.friendsSeenMe.length + this.newMessages.length + this.newMyPosts,
       );
       const copyOfNewMessages = [...this.newMessages];
       this.lastNewMessage = copyOfNewMessages.pop();
@@ -72,7 +72,7 @@ export class NotificationsComponent implements AfterViewInit {
       this.friendsSeenMe = fr.filter((fr: any) => fr.seenMe === true);
       const copyOfFriendsSeenMe = [...this.friendsSeenMe];
       this.allNotifications.emit(
-        this.friendsSeenMe.length + this.newMyPosts + this.newMessages.length
+        this.friendsSeenMe.length + this.newMyPosts + this.newMessages.length,
       );
       // utolsó barát aki megnézte a profilomat
       this.lastFriendSeenMe = copyOfFriendsSeenMe.pop();
@@ -91,7 +91,7 @@ export class NotificationsComponent implements AfterViewInit {
   toNewMessage(newMess: any) {
     const friendId = newMess.friendId;
     this.newMessages = this.newMessages.filter(
-      nM => nM.friendId !== newMess.friendId
+      nM => nM.friendId !== newMess.friendId,
     );
     this.base.newMessageNotiSubject.next(this.newMessages);
     this.sideNavToggle = !this.sideNavToggle;

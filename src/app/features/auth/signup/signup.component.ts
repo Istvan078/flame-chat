@@ -5,7 +5,6 @@ import { NgForm } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { AuthService } from 'src/app/core/session/auth.service';
-import { ModalComponent } from '../../../shared/ui/modal/modal.component';
 import { UserClass } from 'src/app/features/people/user.model';
 import { SharedModule } from '../../../shared/shared.module';
 import { IonicModule } from '../../../shared/ionic.module';
@@ -110,10 +109,10 @@ export class SignupComponent implements OnInit {
           email: fbUser?.email,
           displayName: signupForm?.value.displayName,
         });
-        const actModal = this.modalRef.open(ModalComponent, {
-          centered: true,
-        });
-        actModal.componentInstance.userEmail = fbUser?.email;
+        // const actModal = this.modalRef.open(ModalComponent, {
+        //   centered: true,
+        // });
+        // actModal.componentInstance.userEmail = fbUser?.email;
         await this.authService.signOut();
         this.authService.userLoggedInSubject.next(new UserClass());
         return this.router.navigate(['/auth/login']);

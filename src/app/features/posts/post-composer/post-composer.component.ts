@@ -8,7 +8,7 @@ import {
 } from '@angular/core';
 import { IonicModule } from 'src/app/shared/ionic.module';
 import { SharedModule } from 'src/app/shared/shared.module';
-import { PostsStateService } from '../posts-state.service';
+import { PostsStateService } from '../services/posts-state.service';
 import { UserClass } from '../../people/user.model';
 
 @Component({

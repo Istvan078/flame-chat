@@ -1,9 +1,9 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { PostsService } from './posts.service';
-import { Post } from './post.model';
-import { UserClass } from '../people/user.model';
+import { Post } from '../models/post.model';
+import { UserClass } from '../../people/user.model';
 import { UtilityService } from 'src/app/services/utility.service';
-import { PostReaction } from './post-reactions';
+import { PostReaction } from '../post-reactions';
 import { AuthService } from 'src/app/core/session/auth.service';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
@@ -76,6 +76,7 @@ export class PostsStateService {
       pictures: [],
       liked: [],
       comments: [],
+      commentsCount: 0,
       notSeen: userProfiles
         .filter(user => user.uid !== userProfile.uid)
         .map(user => user.uid),

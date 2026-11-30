@@ -180,7 +180,6 @@ export class MessagedFriendsComponent implements OnInit, OnDestroy {
         this.archivedFriends = this.utilService.archivedFriends;
         this.onAnimate();
       }
-      console.log(this.messagedFriends);
       this.userProfilesSub.unsubscribe();
     });
     this.getAllMessagesSubjectSub = this.base.getAllMessagesSubject.subscribe(

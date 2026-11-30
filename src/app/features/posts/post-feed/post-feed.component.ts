@@ -4,7 +4,7 @@ import {
   inject,
   OnInit,
 } from '@angular/core';
-import { PostsStateService } from '../posts-state.service';
+import { PostsStateService } from '../services/posts-state.service';
 import { PostCardComponent } from '../post-card/post-card.component';
 
 @Component({

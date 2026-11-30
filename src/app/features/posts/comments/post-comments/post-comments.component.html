@@ -1,0 +1,38 @@
+<section class="comments">
+  <header class="comments__header">
+    <h3 class="heading-tertiary">Comments</h3>
+  </header>
+
+  <div class="comments__list">
+    @if (commentsState.loading()) {
+      <div class="comments__loading">
+        @for (item of [1, 2, 3]; track item) {
+          <div class="comments__skeleton">
+            <div class="comments__skeleton-avatar"></div>
+            <div class="comments__skeleton-body"></div>
+          </div>
+        }
+      </div>
+    } @else if (commentsState.error()) {
+      <div class="comments__error">
+        <button
+          type="button"
+          class="btn"
+          (click)="commentsState.loadComments(postId())"
+        >
+          Try again
+        </button>
+      </div>
+    } @else {
+      @for (comment of commentsState.comments(); track comment.id) {
+        <app-comment-item [comment]="comment"></app-comment-item>
+      } @empty {
+        <div class="comments__empty">
+          <p>No comments yet.</p>
+          <span>Be the first to comment!</span>
+        </div>
+      }
+    }
+  </div>
+  <app-comment-input [postId]="postId()"></app-comment-input>
+</section>

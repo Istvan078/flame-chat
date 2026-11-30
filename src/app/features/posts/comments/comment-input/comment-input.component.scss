@@ -1,0 +1,127 @@
+@use 'src/styles/_styles.scss' as *;
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.comment-input {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'avatar field submit'
+    '. counter .'
+    '. error .';
+
+  align-items: end;
+  gap: 0.8rem;
+  padding-top: 1.5rem;
+
+  &__avatar {
+    grid-area: avatar;
+
+    display: grid;
+    place-items: center;
+
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    background: #eee1f3;
+    color: #751482;
+
+    ion-icon {
+      font-size: 2rem;
+    }
+  }
+
+  &__field {
+    grid-area: field;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 4rem;
+    max-height: 15rem;
+
+    padding: 1rem 1.5rem;
+
+    border: 1px solid transparent;
+    border-radius: 2rem;
+    outline: none;
+
+    background: #f4eff7;
+    color: #21182e;
+
+    font-family: inherit;
+    font-size: 1.6rem;
+    line-height: 1.5;
+
+    resize: none;
+    field-sizing: content;
+
+    transition: border-color 0.2s;
+
+    &::placeholder {
+      color: #81758d;
+    }
+
+    &:focus {
+      border-color: #b98bc6;
+    }
+  }
+
+  &__submit {
+    grid-area: submit;
+
+    display: grid;
+    place-items: center;
+
+    width: 4rem;
+    height: 4rem;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #751482;
+    color: #fff;
+
+    cursor: pointer;
+    transition: background 0.2s;
+
+    ion-icon {
+      font-size: 2rem;
+    }
+
+    ion-spinner {
+      width: 2rem;
+      height: 2rem;
+      color: #fff;
+    }
+
+    &:hover:not(:disabled) {
+      background: #5e1068;
+    }
+
+    &:disabled {
+      background: #c7b5cf;
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #751482;
+      outline-offset: 3px;
+    }
+  }
+
+  &__counter {
+    grid-area: counter;
+    text-align: right;
+    font-size: 1.1rem;
+    color: #81758d;
+  }
+
+  &__error {
+    grid-area: error;
+    color: #c62828;
+    font-size: 1.3rem;
+  }
+}

@@ -1,0 +1,44 @@
+<article class="comment">
+  <div class="comment__avatar">
+    @if (profilePicture(); as picture) {
+      <img
+        [src]="picture"
+        [alt]="displayName()"
+        loading="lazy"
+        class="comment__avatar-img"
+      />
+    } @else {
+      <span class="comment__avatar-placeholder">
+        {{ displayName().charAt(0).toUpperCase() }}
+      </span>
+    }
+  </div>
+
+  <div class="comment__body">
+    <div class="comment__bubble">
+      <div class="comment__header">
+        <h4 class="comment__author">
+          {{ displayName() }}
+        </h4>
+      </div>
+
+      <p class="comment__text">
+        {{ comment().text }}
+      </p>
+    </div>
+
+    <div class="comment__actions">
+      <span class="comment__time">
+        {{ timeString() }}
+      </span>
+
+      @if (comment().editedAt) {
+        <span class="comment__edited"> Edited </span>
+      }
+
+      <button type="button" class="comment__action" disabled>React</button>
+
+      <button type="button" class="comment__action" disabled>Reply</button>
+    </div>
+  </div>
+</article>

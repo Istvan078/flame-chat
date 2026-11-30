@@ -16,7 +16,6 @@ import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { UserClass } from 'src/app/features/people/user.model';
 import { AuthService } from 'src/app/core/session/auth.service';
-import { ModalComponent } from '../../../shared/ui/modal/modal.component';
 import { Environments } from 'src/app/environments';
 import { UtilityService } from 'src/app/services/utility.service';
 
@@ -171,16 +170,16 @@ export class UsersComponent implements OnInit, OnDestroy {
   }
 
   sureToDeleteUser() {
-    const actModal = this.modalRef.open(ModalComponent, {
-      centered: true,
-    });
-    if (this.user.displayName) {
-      actModal.componentInstance.userName = this.user.displayName;
-    } else {
-      actModal.componentInstance.userName = 'Névtelen felhasználó';
-    }
-    actModal.componentInstance.uid = this.user.uid;
-    actModal.result.then(() => this.getUsers()).catch(err => console.log(err));
+    // const actModal = this.modalRef.open(ModalComponent, {
+    //   centered: true,
+    // });
+    // if (this.user.displayName) {
+    //   actModal.componentInstance.userName = this.user.displayName;
+    // } else {
+    //   actModal.componentInstance.userName = 'Névtelen felhasználó';
+    // }
+    // actModal.componentInstance.uid = this.user.uid;
+    // actModal.result.then(() => this.getUsers()).catch(err => console.log(err));
   }
 
   showNavAgain() {

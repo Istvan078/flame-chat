@@ -9,17 +9,24 @@ import {
 import { IonIcon } from '@ionic/angular';
 import { IonicModule } from 'src/app/shared/ionic.module';
 import { SharedModule } from 'src/app/shared/shared.module';
-import { Post } from '../post.model';
+import { Post } from '../models/post.model';
 import { DomSanitizer } from '@angular/platform-browser';
 import { PeopleStateService } from '../../people/people-state.service';
 import { ReactionPickerComponent } from '../reaction-picker/reaction-picker.component';
 import { getPostReactions, PostReaction } from '../post-reactions';
-import { PostsStateService } from '../posts-state.service';
+import { PostsStateService } from '../services/posts-state.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
+import { PostCommentsComponent } from '../comments/post-comments/post-comments.component';
 
 @Component({
   selector: 'app-post-card',
-  imports: [IonIcon, IonicModule, SharedModule, ReactionPickerComponent],
+  imports: [
+    IonIcon,
+    IonicModule,
+    SharedModule,
+    ReactionPickerComponent,
+    PostCommentsComponent,
+  ],
   templateUrl: './post-card.component.html',
   styleUrl: './post-card.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -33,6 +40,7 @@ export class PostCardComponent {
   readonly selectedReaction = signal<PostReaction | null>(null);
   readonly reacting = signal(false);
   readonly error = signal<string | null>(null);
+  readonly commentsOpen = signal(false);
   readonly reactions = computed(() => getPostReactions(this.post()));
   readonly myReaction = computed(() => {
     const uid = this.postsState.currentUserUid();
@@ -90,5 +98,9 @@ export class PostCardComponent {
     } finally {
       this.reacting.set(false);
     }
+  }
+
+  toggleComments(): void {
+    this.commentsOpen.update(open => !open);
   }
 }
