@@ -16,36 +16,122 @@
 
   <div class="comment__body">
     <div class="comment__bubble">
-      <div class="comment__header">
-        <h4 class="comment__author">
-          {{ displayName() }}
-        </h4>
+      @if (isDeleted()) {
+        <p class="comment__deleted">This comment has been deleted.</p>
+      } @else {
+        <div class="comment__header">
+          <h4 class="comment__author">
+            {{ displayName() }}
+          </h4>
+
+          @if (isOwnComment() && !editing()) {
+            <div class="comment__menu-wrapper">
+              <button
+                type="button"
+                class="comment__menu-btn"
+                aria-label="Comment options"
+                [attr.aria-expanded]="menuOpen()"
+                [disabled]="commentsState.busy()"
+                (click)="menuOpen.update(open => !open)"
+              >
+                ⋯
+              </button>
+
+              @if (menuOpen()) {
+                <div class="comment__menu">
+                  <button type="button" (click)="startEditing()">Edit</button>
+                  <button
+                    type="button"
+                    class="comment__menu-delete"
+                    (click)="deleteComment()"
+                  >
+                    Delete
+                  </button>
+                </div>
+              }
+            </div>
+          }
+        </div>
+
+        @if (editing()) {
+          <textarea
+            #editField
+            class="comment__edit-field"
+            aria-label="Edit comment"
+            [value]="editText()"
+            [disabled]="commentsState.busy()"
+            maxlength="2000"
+            (input)="editText.set(editField.value)"
+          ></textarea>
+          <div class="comment__edit-actions">
+            <button
+              type="button"
+              class="comment__cancel"
+              [disabled]="commentsState.busy()"
+              (click)="cancelEditing()"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              class="comment__save"
+              [disabled]="!canEdit()"
+              (click)="saveEdit()"
+            >
+              Save
+            </button>
+          </div>
+        } @else {
+          <p class="comment__text">
+            {{ comment().text }}
+          </p>
+        }
+      }
+    </div>
+
+    @if (!isDeleted() && !editing()) {
+      <div class="comment__actions">
+        <span class="comment__time">
+          {{ timeString() }}
+        </span>
+        @if (comment().editedAt) {
+          <span class="comment__edited"> Edited </span>
+        }
+        <app-reaction-picker
+          class="comment__reaction-picker"
+          [selectedReaction]="myReaction()"
+          [disabled]="commentsState.busy() || reactionLoading()"
+          (reactionSelected)="onReactionSelected($event)"
+        ></app-reaction-picker>
+        @if (allowReply()) {
+          <button
+            type="button"
+            class="comment__action"
+            [disabled]="commentsState.busy()"
+            (click)="replyRequested.emit(displayName())"
+          >
+            Reply
+          </button>
+        }
+        @if (reactionCount() > 0) {
+          <div class="comment__reactions">
+            <div class="comment__reaction-icons">
+              @for (reaction of topReactions(); track reaction) {
+                <span>{{ reaction }}</span>
+              }
+            </div>
+
+            <span class="comment__reaction-count">
+              {{ reactionCount() }}
+            </span>
+          </div>
+        }
       </div>
-
-      <p class="comment__text">
-        {{ comment().text }}
+    }
+    @if (actionError(); as error) {
+      <p class="comment__error" role="alert">
+        {{ error }}
       </p>
-    </div>
-
-    <div class="comment__actions">
-      <span class="comment__time">
-        {{ timeString() }}
-      </span>
-
-      @if (comment().editedAt) {
-        <span class="comment__edited"> Edited </span>
-      }
-
-      <button type="button" class="comment__action" disabled>React</button>
-      @if (allowReply()) {
-        <button
-          type="button"
-          class="comment__action"
-          (click)="replyRequested.emit(displayName())"
-        >
-          Reply
-        </button>
-      }
-    </div>
+    }
   </div>
 </article>

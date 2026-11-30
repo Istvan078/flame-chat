@@ -33,7 +33,8 @@ export class CommentInputComponent {
       !this.commentsState.submitting() &&
       !this.commentsState.loading() &&
       !this.commentsState.error() &&
-      !this.commentsState.loadingReplyParent()
+      !this.commentsState.loadingReplyParent() &&
+      !this.commentsState.mutatingCommentId()
     );
   });
 

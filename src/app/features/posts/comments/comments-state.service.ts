@@ -1,8 +1,9 @@
-import { inject, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable, signal } from '@angular/core';
 import { CommentsService } from './comments.service';
 import { PostsStateService } from '../services/posts-state.service';
 import { PostComment } from './comment.model';
 import { ToastService } from 'src/app/shared/services/toast.service';
+import { PostReaction } from '../post-reactions';
 
 @Injectable()
 export class CommentsStateService {
@@ -26,6 +27,14 @@ export class CommentsStateService {
   readonly repliesByParent = this._repliesByParent.asReadonly();
   readonly loadingReplyParent = signal<string | null>(null);
   readonly replyLoadError = signal<string | null>(null);
+  readonly mutatingCommentId = signal<string | null>(null);
+  readonly busy = computed(
+    () =>
+      this.loading() ||
+      this.submitting() ||
+      this.loadingReplyParent() !== null ||
+      this.mutatingCommentId() !== null,
+  );
 
   async loadComments(postId: string) {
     if (this.loading() || this.submitting()) return;
@@ -65,6 +74,15 @@ export class CommentsStateService {
     }
   }
 
+  async getMyReaction(
+    postId: string,
+    commentId: string,
+  ): Promise<PostReaction | null> {
+    const uid = this.postsState.currentUserUid();
+    if (!uid) return null;
+    return this.commentsService.getMyReaction(postId, commentId, uid);
+  }
+
   async toggleReplies(postId: string, parentCommentId: string) {
     if (this.loadingReplyParent() || this.submitting()) return;
     const replies = this.repliesByParent()[parentCommentId];
@@ -76,6 +94,40 @@ export class CommentsStateService {
       return;
     }
     await this.loadReplies(postId, parentCommentId);
+  }
+
+  async toggleReaction(
+    postId: string,
+    commentId: string,
+    reaction: PostReaction,
+  ): Promise<
+    | {
+        selectedReaction: PostReaction | null;
+      }
+    | undefined
+  > {
+    if (this.busy()) return undefined;
+    const uid = this.postsState.currentUserUid();
+    if (!uid) return undefined;
+    this.mutatingCommentId.set(commentId);
+    try {
+      const { comment, selectedReaction } =
+        await this.commentsService.toggleReaction(
+          postId,
+          commentId,
+          uid,
+          reaction,
+        );
+
+      this.patchCommentLists([comment]);
+      this.toast.show('Reaction saved.', 'success');
+      return { selectedReaction };
+    } catch (err) {
+      this.toast.show('Error at saving reaction.', 'error');
+      return undefined;
+    } finally {
+      this.mutatingCommentId.set(null);
+    }
   }
 
   async addComment(postId: string, text: string): Promise<boolean> {
@@ -136,6 +188,63 @@ export class CommentsStateService {
     }
   }
 
+  async editComment(
+    postId: string,
+    commentId: string,
+    text: string,
+  ): Promise<boolean> {
+    if (this.busy()) return false;
+    const uid = this.postsState.currentUserUid();
+    if (!uid) return false;
+    this.mutatingCommentId.set(commentId);
+
+    try {
+      const updatedComment = await this.commentsService.editComment(
+        postId,
+        commentId,
+        uid,
+        text,
+      );
+      this.patchCommentLists([updatedComment]);
+      this.toast.show('Comment successfully updated.', 'success');
+      return true;
+    } catch (err) {
+      this.toast.show("Couldn't update comment.", 'error');
+      return false;
+    } finally {
+      this.mutatingCommentId.set(null);
+    }
+  }
+
+  async deleteComment(postId: string, commentId: string): Promise<boolean> {
+    if (this.busy()) return false;
+    const uid = this.postsState.currentUserUid();
+    if (!uid) return false;
+    this.mutatingCommentId.set(commentId);
+
+    try {
+      const { commentsCount, removedIds, updatedComments } =
+        await this.commentsService.deleteComment(postId, commentId, uid);
+      this.patchCommentLists(updatedComments, removedIds);
+      this.postsState.updatePost(postId, {
+        commentsCount,
+      });
+      const targetId = this.replyTarget()?.id;
+      if (
+        targetId &&
+        (targetId === commentId || removedIds.includes(targetId))
+      ) {
+        this.replyTarget.set(null);
+      }
+      return true;
+    } catch (err) {
+      this.toast.show("Couldn't delete comment.", 'error');
+      return false;
+    } finally {
+      this.mutatingCommentId.set(null);
+    }
+  }
+
   setReplyTarget(commentId: string, displayName: string): void {
     if (this.submitting()) return;
     this.replyTarget.set({
@@ -148,5 +257,29 @@ export class CommentsStateService {
   cancelReply(): void {
     if (this.submitting()) return;
     this.replyTarget.set(null);
+  }
+
+  patchCommentLists(
+    updatedComments: PostComment[],
+    removedIds: string[] = [],
+  ): void {
+    const updates = new Map(updatedComments.map(comm => [comm.id, comm]));
+    console.log(updates);
+    const removed = new Set(removedIds);
+    const patch = (comments: PostComment[]) =>
+      comments
+        .filter(comm => !removed.has(comm.id))
+        .map(comm => updates.get(comm.id) ?? comm);
+    this._comments.update(patch);
+    this._repliesByParent.update(curr =>
+      Object.fromEntries(
+        Object.entries(curr)
+          .filter(([parentId]) => !removed.has(parentId))
+          .map(([parentId, replies]) => [
+            parentId,
+            replies === undefined ? undefined : patch(replies),
+          ]),
+      ),
+    );
   }
 }

@@ -100,4 +100,154 @@
       cursor: default;
     }
   }
+
+  &__menu-wrapper {
+    position: relative;
+  }
+
+  &__menu-btn {
+    background: transparent;
+    border: none;
+    color: #81758d;
+    font-size: 2rem;
+    cursor: pointer;
+  }
+
+  &__menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 10;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 12rem;
+    padding: 0.5rem;
+
+    background: #fff;
+    border: 1px solid #eee5f3;
+    border-radius: 1rem;
+
+    box-shadow: 0 0.5rem 2rem rgba(33, 24, 46, 0.12);
+
+    button {
+      padding: 1rem;
+      background: transparent;
+      border: none;
+      border-radius: 0.5rem;
+
+      text-align: left;
+      font-size: 1.4rem;
+      color: #21182e;
+      cursor: pointer;
+
+      &:hover {
+        background: #f4eff7;
+      }
+    }
+  }
+
+  &__menu &__menu-delete {
+    color: #c62828;
+  }
+
+  &__edit-field {
+    width: 100%;
+    min-height: 7rem;
+    padding: 1rem;
+
+    border: 1px solid #d5c0df;
+    border-radius: 1rem;
+
+    background: #fff;
+    color: #21182e;
+
+    font-family: inherit;
+    font-size: 1.6rem;
+
+    resize: vertical;
+    outline: none;
+
+    &:focus {
+      border-color: #751482;
+    }
+  }
+
+  &__edit-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.8rem;
+    margin-top: 1rem;
+  }
+
+  &__cancel,
+  &__save {
+    padding: 0.7rem 1.5rem;
+    border: none;
+    border-radius: 1rem;
+    font-size: 1.3rem;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+  }
+
+  &__cancel {
+    background: transparent;
+    color: #81758d;
+  }
+
+  &__save {
+    background: #751482;
+    color: #fff;
+  }
+
+  &__deleted {
+    font-size: 1.3rem;
+    font-style: italic;
+    color: #81758d;
+  }
+
+  &__error {
+    font-size: 1.3rem;
+    color: #c62828;
+  }
+
+  &__reactions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+  }
+
+  &__reaction-icons {
+    display: flex;
+    align-items: center;
+
+    span {
+      display: grid;
+      place-items: center;
+      width: 1.8rem;
+      height: 1.8rem;
+      font-size: 1.3rem;
+      border-radius: 50%;
+      background: #fff;
+
+      &:not(:first-child) {
+        margin-left: -0.3rem;
+      }
+    }
+  }
+
+  &__reaction-count {
+    font-size: 1.2rem;
+    color: #81758d;
+  }
+
+  &__reaction-picker {
+    font-size: 1.2rem;
+  }
 }

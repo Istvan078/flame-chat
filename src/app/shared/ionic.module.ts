@@ -66,6 +66,7 @@ import {
   closeOutline,
   chevronBackOutline,
   sendOutline,
+  trashOutline,
 } from 'ionicons/icons';
 
 addIcons({
@@ -112,6 +113,7 @@ addIcons({
   informationCircle,
   closeOutline,
   chevronBackOutline,
+  trashOutline,
 });
 
 @NgModule({
