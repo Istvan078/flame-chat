@@ -37,8 +37,15 @@
       }
 
       <button type="button" class="comment__action" disabled>React</button>
-
-      <button type="button" class="comment__action" disabled>Reply</button>
+      @if (allowReply()) {
+        <button
+          type="button"
+          class="comment__action"
+          (click)="replyRequested.emit(displayName())"
+        >
+          Reply
+        </button>
+      }
     </div>
   </div>
 </article>

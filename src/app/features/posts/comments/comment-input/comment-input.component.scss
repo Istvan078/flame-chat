@@ -125,3 +125,32 @@
     font-size: 1.3rem;
   }
 }
+
+.reply-target {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 1rem;
+  padding: 1rem 1.5rem;
+
+  background: #f4eff7;
+  border-radius: 1rem;
+
+  color: #751482;
+  font-size: 1.3rem;
+
+  button {
+    display: grid;
+    place-items: center;
+
+    background: transparent;
+    color: inherit;
+    border: none;
+    cursor: pointer;
+
+    ion-icon {
+      font-size: 2rem;
+    }
+  }
+}

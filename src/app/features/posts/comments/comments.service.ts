@@ -51,13 +51,21 @@ export class CommentsService {
     postId: string,
     uid: string,
     text: string,
-  ): Promise<{ comment: PostComment; commentsCount: number }> {
+    parentCommentId: string | null = null,
+  ): Promise<{
+    comment: PostComment;
+    commentsCount: number;
+    parentRepliesCount: number | null;
+  }> {
     const trimmedText = text.trim();
     if (!trimmedText || trimmedText.length > 2000)
       throw new Error('Invalid comment text.');
     if (!uid) throw new Error('User is not logged in.');
     const postRef = this.postRef(postId);
-    const commentRef = this.commentsRef(postId).doc();
+    const commentsRef = this.commentsRef(postId);
+    const commentRef = commentsRef.doc();
+
+    const parentRef = parentCommentId ? commentsRef.doc(parentCommentId) : null;
 
     const comment: PostComment = {
       id: commentRef.id,
@@ -65,7 +73,7 @@ export class CommentsService {
       userId: uid,
       text: trimmedText,
       timeStamp: Date.now(),
-      parentCommentId: undefined,
+      parentCommentId,
       repliesCount: 0,
       reactionsCount: 0,
     };
@@ -76,11 +84,26 @@ export class CommentsService {
         if (!snapshot.exists) throw new Error('Post not found.');
         const post = snapshot.data() as Post;
         const commentsCount = (post.commentsCount ?? 0) + 1;
+        let parentRepliesCount: number | null = null;
+        if (parentRef) {
+          const parentSnapshot = await transaction.get(parentRef);
+          if (!parentSnapshot.exists)
+            throw new Error('Parent comment not found');
+          const parent = parentSnapshot.data() as PostComment;
+          if (parent.parentCommentId !== null)
+            throw new Error('Nested replies are not supported');
+          parentRepliesCount = (parent.repliesCount ?? 0) + 1;
+        }
+        if (parentRef && parentRepliesCount !== null)
+          transaction.update(parentRef, {
+            repliesCount: parentRepliesCount,
+          });
         transaction.set(commentRef, comment);
         transaction.update(postRef, { commentsCount });
         return {
           comment,
           commentsCount,
+          parentRepliesCount,
         };
       }),
     );

@@ -32,7 +32,8 @@ export class CommentInputComponent {
       trimmedText.length <= this.maxLength &&
       !this.commentsState.submitting() &&
       !this.commentsState.loading() &&
-      !this.commentsState.error()
+      !this.commentsState.error() &&
+      !this.commentsState.loadingReplyParent()
     );
   });
 

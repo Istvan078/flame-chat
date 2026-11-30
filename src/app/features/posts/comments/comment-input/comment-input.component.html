@@ -1,3 +1,20 @@
+@if (commentsState.replyTarget(); as target) {
+  <div class="reply-target">
+    <span>
+      Replying to <strong>{{ target.displayName }}</strong>
+    </span>
+
+    <button
+      type="button"
+      aria-label="Cancel reply"
+      [disabled]="commentsState.submitting()"
+      (click)="commentsState.cancelReply()"
+    >
+      <ion-icon name="close-outline"></ion-icon>
+    </button>
+  </div>
+}
+
 <form class="comment-input" (submit)="onSubmit($event)">
   <div class="comment-input__avatar">
     <ion-icon name="person-outline"></ion-icon>
@@ -6,7 +23,9 @@
   <textarea
     #commentField
     class="comment-input__field"
-    placeholder="Write a comment..."
+    [placeholder]="
+      commentsState.replyTarget() ? 'Write a reply...' : 'Write a comment...'
+    "
     aria-label="Write a comment"
     rows="1"
     [maxLength]="maxLength"

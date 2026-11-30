@@ -4,6 +4,7 @@ import {
   computed,
   inject,
   input,
+  output,
 } from '@angular/core';
 import { PostComment } from '../comment.model';
 import { PeopleStateService } from 'src/app/features/people/people-state.service';
@@ -19,6 +20,8 @@ import { UtilityService } from 'src/app/services/utility.service';
 })
 export class CommentItemComponent {
   readonly comment = input.required<PostComment>();
+  readonly allowReply = input(true);
+  readonly replyRequested = output<string>();
 
   private readonly peopleState = inject(PeopleStateService);
   private readonly postsState = inject(PostsStateService);

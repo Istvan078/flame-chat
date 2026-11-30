@@ -5,7 +5,7 @@ export interface PostComment {
   text: string;
   timeStamp: number;
   editedAt?: number;
-  parentCommentId?: string;
+  parentCommentId: string | null;
   repliesCount: number;
   reactionsCount: number;
 }

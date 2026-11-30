@@ -75,7 +75,8 @@
     <div class="post-comments text-muted">
       {{
         'mainPage.feed.commentCount'
-          | translate: { count: post().comments?.length ?? 0 }
+          | translate
+            : { count: post().commentsCount ?? post().comments?.length ?? 0 }
       }}
     </div>
   </div>

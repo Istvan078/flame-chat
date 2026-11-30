@@ -25,7 +25,50 @@
       </div>
     } @else {
       @for (comment of commentsState.comments(); track comment.id) {
-        <app-comment-item [comment]="comment"></app-comment-item>
+        <div class="comments__thread">
+          <app-comment-item
+            [comment]="comment"
+            (replyRequested)="commentsState.setReplyTarget(comment.id, $event)"
+          ></app-comment-item>
+
+          @if (comment.repliesCount > 0) {
+            <button
+              type="button"
+              class="comments__toggle-replies"
+              [disabled]="
+                commentsState.loadingReplyParent() !== null ||
+                commentsState.submitting()
+              "
+              (click)="commentsState.toggleReplies(postId(), comment.id)"
+            >
+              @if (commentsState.loadingReplyParent() === comment.id) {
+                Loading replies...
+              } @else if (commentsState.repliesByParent()[comment.id]) {
+                Hide replies
+              } @else {
+                View {{ comment.repliesCount }} replies
+              }
+            </button>
+          }
+
+          @if (commentsState.repliesByParent()[comment.id]; as replies) {
+            <div class="comments__replies">
+              @for (reply of replies; track reply.id) {
+                <app-comment-item
+                  [comment]="reply"
+                  [allowReply]="false"
+                ></app-comment-item>
+              }
+
+              @if (comment.repliesCount > replies.length) {
+                <span>
+                  Showing {{ replies.length }} of
+                  {{ comment.repliesCount }} replies
+                </span>
+              }
+            </div>
+          }
+        </div>
       } @empty {
         <div class="comments__empty">
           <p>No comments yet.</p>
