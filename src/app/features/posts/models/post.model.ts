@@ -28,6 +28,7 @@ export class MyPost {
 
 export class Post {
   id: string;
+  ownerUid?: string;
   userKey: string;
   pictures?: PostPicture[];
   message?: string;

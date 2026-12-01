@@ -26,9 +26,52 @@
     width: fit-content;
     height: fit-content;
     position: absolute;
-    top: -2rem;
+    top: -1rem;
     right: 0.5rem;
     font-size: 3rem;
+
+    .post-menu {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      z-index: 10;
+      min-width: 17rem;
+      padding: 0.6rem;
+      background: $color-card;
+      border-radius: 1.2rem;
+      box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.12);
+
+      &__trigger {
+        display: grid;
+        place-items: center;
+        width: 3.6rem;
+        height: 3.6rem;
+        background: transparent;
+        color: $color-text;
+        font-size: 2.4rem;
+        cursor: pointer;
+      }
+
+      &__item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        width: 100%;
+        padding: 1.2rem;
+        background: transparent;
+        border-radius: 0.8rem;
+        font-size: 1.4rem;
+        cursor: pointer;
+
+        &--danger {
+          color: #c62828;
+
+          &:hover {
+            background: rgba(198, 40, 40, 0.08);
+          }
+        }
+      }
+    }
   }
 
   &__time-and-privacy {
@@ -106,30 +149,5 @@
   &__text {
     margin-top: 0.7rem;
     padding-left: 0.6rem;
-  }
-}
-
-.img-wrapper--post {
-  position: relative;
-  isolation: isolate;
-  background: #f3f0f6;
-  &::before {
-    content: '';
-    position: absolute;
-    inset: -2rem;
-    background-image: var(--post-image);
-    background-size: cover;
-    background-position: center;
-    filter: blur(40px);
-    transform: scale(1.1);
-    opacity: 0.6;
-    z-index: -1;
-  }
-  img {
-    transition: transform 0.5s ease;
-    &:hover {
-      transform: scale(1.05);
-      cursor: pointer;
-    }
   }
 }

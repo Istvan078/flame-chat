@@ -76,6 +76,12 @@ export class PostsService {
     return newPost;
   }
 
+  async deletePublicPost(postId: string): Promise<void> {
+    await runInInjectionContext(this.injector, () =>
+      this.document(this.sharedPostRef, postId).delete(),
+    );
+  }
+
   async toggleReaction(
     postId: string,
     uid: string,

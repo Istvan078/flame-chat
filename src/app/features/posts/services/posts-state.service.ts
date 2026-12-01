@@ -57,7 +57,14 @@ export class PostsStateService {
   }
 
   addPost(post: Post) {
-    this._posts.update(posts => [post, ...posts]);
+    this._posts.update(posts =>
+      [post, ...posts].map(post => {
+        post.timeString = this.utilityService.calcMinutesPassed(
+          post.newestTimeStamp ? post.newestTimeStamp : post.timeStamp,
+        );
+        return post;
+      }),
+    );
   }
 
   async publishPost(
@@ -83,6 +90,7 @@ export class PostsStateService {
       const post: Omit<Post, 'id'> = {
         message: message.trim(),
         userKey: userProfile.key,
+        ownerUid: uid,
         displayName: userProfile.displayName ?? '',
         timeStamp,
         newestTimeStamp: timeStamp,
@@ -116,6 +124,7 @@ export class PostsStateService {
         await this.postMedia.deleteImages(paths);
       }
       this.toast.show(`Failed creating post: ${code}`, 'error');
+      throw err;
     }
   }
 
@@ -123,6 +132,36 @@ export class PostsStateService {
     this._posts.update(posts =>
       posts.map(post => (post.id === id ? { ...post, ...changes } : post)),
     );
+  }
+
+  async deletePost(post: Post): Promise<void> {
+    const uid = this.currentUserUid();
+    if (!uid) {
+      throw new Error('You cannot delete this post.');
+    }
+
+    const allowedPaths = [0, 1, 2].map(
+      index => `public-posts/${uid}/${post.id}/${index}.webp`,
+    );
+
+    const paths = (post.pictures ?? [])
+      .flatMap(picture => picture.storagePath || [])
+      .filter(path => allowedPaths.includes(path));
+
+    // Delete Firestore document
+    await this.postsService.deletePublicPost(post.id);
+
+    // Signal update
+    this.removePost(post.id);
+
+    // Delete storage files
+    try {
+      await this.postMedia.deleteImages([...new Set(paths)]);
+      this.toast.show('Post deleted successfully.', 'success');
+    } catch (error) {
+      this.toast.show('Post deleted, but image cleanup failed.', 'error');
+      return;
+    }
   }
 
   removePost(id: string) {

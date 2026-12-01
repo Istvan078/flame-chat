@@ -6,7 +6,7 @@ import {
   input,
   signal,
 } from '@angular/core';
-import { IonIcon } from '@ionic/angular';
+import { IonIcon, ModalController } from '@ionic/angular';
 import { IonicModule } from 'src/app/shared/ionic.module';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { Post } from '../models/post.model';
@@ -18,6 +18,8 @@ import { PostsStateService } from '../services/posts-state.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { PostCommentsComponent } from '../comments/post-comments/post-comments.component';
 import { getPostMood } from '../constants/post-mood';
+import { PostGalleryComponent } from '../post-gallery/post-gallery.component';
+import { ConfirmationSheetComponent } from 'src/app/shared/components/confirmation-sheet/confirmation-sheet.component';
 
 @Component({
   selector: 'app-post-card',
@@ -27,6 +29,7 @@ import { getPostMood } from '../constants/post-mood';
     SharedModule,
     ReactionPickerComponent,
     PostCommentsComponent,
+    PostGalleryComponent,
   ],
   templateUrl: './post-card.component.html',
   styleUrl: './post-card.component.scss',
@@ -38,10 +41,17 @@ export class PostCardComponent {
   private readonly peopleState = inject(PeopleStateService);
   private readonly postsState = inject(PostsStateService);
   private readonly toast = inject(ToastService);
+  private readonly modalCtrl = inject(ModalController);
   readonly selectedReaction = signal<PostReaction | null>(null);
   readonly reacting = signal(false);
   readonly error = signal<string | null>(null);
+  readonly menuOpen = signal(false);
+  readonly deleting = signal(false);
   readonly commentsOpen = signal(false);
+  readonly isOwnPost = computed(() => {
+    const uid = this.postsState.currentUserUid();
+    return this.post().ownerUid === uid;
+  });
   readonly reactions = computed(() => getPostReactions(this.post()));
   readonly postMood = computed(() => getPostMood(this.post()));
   readonly myReaction = computed(() => {
@@ -100,6 +110,44 @@ export class PostCardComponent {
     } finally {
       this.reacting.set(false);
     }
+  }
+
+  async onDeletePost(): Promise<void> {
+    if (!this.isOwnPost() || this.deleting()) return;
+
+    const bottomSheet = await this.modalCtrl.create({
+      component: ConfirmationSheetComponent,
+      animated: true,
+      backdropDismiss: true,
+      breakpoints: [0, 1],
+      initialBreakpoint: 1,
+      cssClass: 'confirmation-modal',
+      componentProps: {
+        icon: 'trash-outline',
+        title: 'Are you sure you want to delete this post?',
+        description: 'This action cannot be undone.',
+        confirmText: 'Delete',
+        cancelText: 'Cancel',
+      },
+    });
+    await bottomSheet.present();
+    const { role } = await bottomSheet.onDidDismiss();
+    this.menuOpen.set(false);
+    if (role !== 'confirm') return;
+
+    this.deleting.set(true);
+
+    try {
+      await this.postsState.deletePost(this.post());
+    } catch (err) {
+      this.toast.show('Failed to delete post.', 'error');
+    } finally {
+      this.deleting.set(false);
+    }
+  }
+
+  toggleMenu() {
+    this.menuOpen.update(val => !val);
   }
 
   toggleComments(): void {

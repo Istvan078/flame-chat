@@ -27,7 +27,29 @@
       </div>
     </div>
     <div class="post-card__menu">
-      <span>...</span>
+      <button
+        type="button"
+        class="post-menu__trigger"
+        aria-label="Post options"
+        [attr.aria-expanded]="menuOpen()"
+        (click)="toggleMenu()"
+      >
+        <ion-icon name="ellipsis-horizontal"></ion-icon>
+      </button>
+
+      @if (menuOpen() && isOwnPost()) {
+        <div class="post-menu">
+          <button
+            type="button"
+            class="post-menu__item post-menu__item--danger"
+            [disabled]="deleting()"
+            (click)="onDeletePost()"
+          >
+            <ion-icon name="trash-outline"></ion-icon>
+            <span>Delete post</span>
+          </button>
+        </div>
+      }
     </div>
   </div>
   <p class="post-card__text paragraph">
@@ -57,18 +79,8 @@
       ></iframe>
     </div>
   }
-  @for (pic of post().pictures ?? []; track pic.url) {
-    <div
-      [style.--post-image]="'url(' + pic.url + ')'"
-      class="img-wrapper img-wrapper--post"
-    >
-      <img
-        [src]="pic.url"
-        [alt]="pic.name"
-        class="img-wrapper__img post-img"
-        loading="lazy"
-      />
-    </div>
+  @if (post().pictures?.length) {
+    <app-post-gallery [pictures]="post().pictures ?? []" />
   }
   <div class="post-reactions">
     @if (reactionCount() > 0) {

@@ -67,6 +67,7 @@ import {
   chevronBackOutline,
   sendOutline,
   trashOutline,
+  ellipsisHorizontal,
 } from 'ionicons/icons';
 
 addIcons({
@@ -114,6 +115,7 @@ addIcons({
   closeOutline,
   chevronBackOutline,
   trashOutline,
+  ellipsisHorizontal,
 });
 
 @NgModule({

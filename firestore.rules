@@ -23,7 +23,8 @@ service cloud.firestore {
     match /users/posts/shared/{postId} {
       allow read: if isSignedIn()
         && isPublicPost();
-      allow create: if isSignedIn();
+      allow create: if isSignedIn()
+      && request.resource.data.ownerUid == request.auth.uid;
        // COMMENTS COUNT
       allow update: if isSignedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["commentsCount", "reactions"])
       && request.resource.data.commentsCount is int
@@ -33,7 +34,8 @@ service cloud.firestore {
       // POST REACTIONS
       allow update: if isSignedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["reactions"])
       && request.resource.data.reactions is map
-      && request.resource.data.reactions.diff(resource.data.get('reactions', {})).affectedKeys().hasOnly([request.auth.uid])
+      && request.resource.data.reactions.diff(resource.data.get('reactions', {})).affectedKeys().hasOnly([request.auth.uid]);
+      allow delete: if isSignedIn();
     }
 
     // COMMENTS
