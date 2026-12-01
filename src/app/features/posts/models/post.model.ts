@@ -53,6 +53,8 @@ export class Post {
   sharedPublicly?: SharedPublicly[]; // nyilvános újramegosztásokhoz
   userKeys?: string[];
   isSharedWithMe?: boolean;
+  sharedPost?: SharedPost;
+  sharesCount?: number;
   constructor() {
     this.id = '';
     this.userKey = '';
@@ -63,4 +65,15 @@ export class Post {
     };
     this.displayName = '';
   }
+}
+
+export interface SharedPost {
+  id: string;
+  ownerUid: string;
+  userKey: string;
+  displayName: string;
+  message?: string;
+  pictures?: PostPicture[];
+  iFrame?: string;
+  timeStamp: number;
 }

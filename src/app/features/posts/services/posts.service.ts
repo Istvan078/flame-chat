@@ -125,6 +125,27 @@ export class PostsService {
     );
   }
 
+  async sharePost(
+    post: Omit<Post, 'id'>,
+    originalId: string,
+    id = this.createPostId(),
+  ) {
+    const newRef = this.document(this.sharedPostRef, id).ref;
+    const originalRef = this.document(this.sharedPostRef, originalId).ref;
+
+    return runInInjectionContext(this.injector, () =>
+      this.fireStore.firestore.runTransaction(async transaction => {
+        const snapshot = await transaction.get(originalRef);
+        if (!snapshot.exists) throw new Error('Original post not found.');
+        const sharesCount = ((snapshot.data() as Post).sharesCount ?? 0) + 1;
+        const newPost: Post = { ...post, id };
+        transaction.set(newRef, newPost);
+        transaction.update(originalRef, { sharesCount });
+        return { newPost, sharesCount };
+      }),
+    );
+  }
+
   async getPosts(isItOnMyProfile: boolean, userKey?: string) {
     if (!isItOnMyProfile)
       return this.sharedPostRef.ref

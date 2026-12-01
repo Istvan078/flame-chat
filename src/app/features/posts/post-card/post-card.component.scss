@@ -82,6 +82,11 @@
     color: $color-text;
   }
 
+  .shared-post {
+    border: 1px solid rgba($color-primary, 0.15);
+    border-radius: 1rem;
+  }
+
   .post-reactions {
     padding-left: 0.6rem;
     padding-right: 0.6rem;

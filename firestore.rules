@@ -25,6 +25,10 @@ service cloud.firestore {
         && isPublicPost();
       allow create: if isSignedIn()
       && request.resource.data.ownerUid == request.auth.uid;
+       // SHARING POST
+       allow update: if isSignedIn()
+       && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['sharesCount'])
+       && request.resource.data.sharesCount == resource.data.get('sharesCount', 0) + 1;
        // COMMENTS COUNT
       allow update: if isSignedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["commentsCount", "reactions"])
       && request.resource.data.commentsCount is int

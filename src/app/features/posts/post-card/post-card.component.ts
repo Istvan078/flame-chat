@@ -20,6 +20,7 @@ import { PostCommentsComponent } from '../comments/post-comments/post-comments.c
 import { getPostMood } from '../constants/post-mood';
 import { PostGalleryComponent } from '../post-gallery/post-gallery.component';
 import { ConfirmationSheetComponent } from 'src/app/shared/components/confirmation-sheet/confirmation-sheet.component';
+import { ConfirmationSheetService } from 'src/app/shared/services/confirmation-sheet.service';
 
 @Component({
   selector: 'app-post-card',
@@ -42,12 +43,15 @@ export class PostCardComponent {
   private readonly postsState = inject(PostsStateService);
   private readonly toast = inject(ToastService);
   private readonly modalCtrl = inject(ModalController);
+  private readonly confirmSheet = inject(ConfirmationSheetService);
   readonly selectedReaction = signal<PostReaction | null>(null);
   readonly reacting = signal(false);
   readonly error = signal<string | null>(null);
   readonly menuOpen = signal(false);
   readonly deleting = signal(false);
   readonly commentsOpen = signal(false);
+  readonly sharing = signal(false);
+  readonly sharesCount = computed(() => this.post().sharesCount ?? 0);
   readonly isOwnPost = computed(() => {
     const uid = this.postsState.currentUserUid();
     return this.post().ownerUid === uid;
@@ -94,6 +98,37 @@ export class PostCardComponent {
       return null;
     }
   });
+
+  async onShare() {
+    if (this.sharing()) return;
+    const { data, role } = await this.confirmSheet.confirm({
+      componentProps: {
+        title: 'Share this post?',
+        icon: 'arrow-redo-outline',
+        confirmText: 'Share now',
+        cancelText: 'Cancel',
+        textAreaPlaceholder: 'Write something about it...',
+      },
+    });
+    if (role !== 'confirm') return;
+
+    this.sharing.set(true);
+    try {
+      const me = this.peopleState.userProfile;
+      if (!me) throw new Error('No profile');
+      await this.postsState.sharePost(
+        this.post(),
+        data?.textAreaValue ?? '',
+        me,
+        this.peopleState.userProfiles,
+      );
+      this.toast.show('Post shared.', 'success');
+    } catch (err) {
+      this.toast.show('Failed to share post.', 'error');
+    } finally {
+      this.sharing.set(false);
+    }
+  }
 
   async onReactionSelected(reaction: PostReaction) {
     if (this.reacting()) return;

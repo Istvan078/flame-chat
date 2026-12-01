@@ -1,6 +1,6 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { PostsService } from './posts.service';
-import { Post } from '../models/post.model';
+import { Post, SharedPost } from '../models/post.model';
 import { UserClass } from '../../people/user.model';
 import { UtilityService } from 'src/app/services/utility.service';
 import { PostReaction } from '../post-reactions';
@@ -65,6 +65,52 @@ export class PostsStateService {
         return post;
       }),
     );
+  }
+
+  async sharePost(
+    original: Post,
+    message: string,
+    userProf: UserClass,
+    userProfs: UserClass[],
+  ) {
+    const uid = this.currentUserUid();
+    if (!uid || !userProf.key) throw new Error('User is not initialized.');
+
+    const source: SharedPost = original.sharedPost ?? {
+      id: original.id,
+      ownerUid: original.ownerUid ?? '',
+      userKey: original.userKey,
+      displayName: original.displayName,
+      message: original.message ?? '',
+      pictures: original.pictures ?? [],
+      iFrame: original.iFrame ?? '',
+      timeStamp: original.timeStamp,
+    };
+
+    const timeStamp = Date.now();
+    const post: Omit<Post, 'id'> = {
+      message: message.trim(),
+      userKey: userProf.key,
+      ownerUid: uid,
+      displayName: userProf.displayName ?? '',
+      timeStamp,
+      newestTimeStamp: timeStamp,
+      isShared: 'yes',
+      private: { isPrivate: false },
+      pictures: [],
+      liked: [],
+      comments: [],
+      commentsCount: 0,
+      mood: '',
+      notSeen: userProfs.filter(u => u.uid !== uid).map(u => u.uid),
+      sharedPost: source,
+    };
+    const { newPost, sharesCount } = await this.postsService.sharePost(
+      post,
+      source.id,
+    );
+    this.addPost(newPost);
+    this.updatePost(source.id, { sharesCount });
   }
 
   async publishPost(

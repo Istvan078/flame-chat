@@ -10,7 +10,13 @@
   <p class="confirmation-sheet__description">
     {{ description }}
   </p>
-
+  <div class="confirmation-sheet__textarea">
+    <textarea
+      [(ngModel)]="textAreaValue"
+      class="confirmation-sheet__textarea"
+      placeholder="{{ textAreaPlaceholder }}"
+    ></textarea>
+  </div>
   <div class="confirmation-sheet__actions">
     <button class="btn btn--secondary" (click)="cancel()">
       {{ cancelText }}
