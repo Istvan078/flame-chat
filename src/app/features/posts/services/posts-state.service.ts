@@ -7,14 +7,21 @@ import { PostReaction } from '../post-reactions';
 import { AuthService } from 'src/app/core/session/auth.service';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
+import { PostMood } from '../models/post-mood.model';
+import { PostMediaService } from './post-media.service';
+import { PostAttachment } from '../models/post-attachment.model';
+import { PostPicture } from '../models/post-media.model';
+import { ToastService } from 'src/app/shared/services/toast.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class PostsStateService {
-  private postsService = inject(PostsService);
-  private utilityService = inject(UtilityService);
+  private readonly postsService = inject(PostsService);
+  private readonly utilityService = inject(UtilityService);
   private readonly auth = inject(AuthService);
+  private readonly postMedia = inject(PostMediaService);
+  private readonly toast = inject(ToastService);
 
   readonly currentUserUid = toSignal(
     this.auth.isLoggedIn().pipe(map(u => u?.uid ?? null)),
@@ -55,36 +62,61 @@ export class PostsStateService {
 
   async publishPost(
     message: string,
+    selectedMood: string | undefined,
     userProfile: UserClass,
     userProfiles: UserClass[],
+    attachments: readonly PostAttachment[] = [],
   ): Promise<void> {
-    if (!userProfile.key || !userProfile.uid) {
+    const uid = this.currentUserUid();
+    if (!userProfile.key || !uid) {
       throw new Error('User is not initialized');
     }
-
+    const postId = this.postsService.createPostId();
     const timeStamp = Date.now();
-    const post: Omit<Post, 'id'> = {
-      message: message.trim(),
-      userKey: userProfile.key,
-      displayName: userProfile.displayName ?? '',
-      timeStamp,
-      newestTimeStamp: timeStamp,
-      isShared: 'yes',
-      private: {
-        isPrivate: false,
-      },
-      pictures: [],
-      liked: [],
-      comments: [],
-      commentsCount: 0,
-      notSeen: userProfiles
-        .filter(user => user.uid !== userProfile.uid)
-        .map(user => user.uid),
-    };
 
-    const createdPost = await this.postsService.createPostWithId(post);
+    let pictures: PostPicture[] = [];
 
-    this._posts.update(posts => [createdPost, ...posts]);
+    try {
+      if (attachments.length > 0)
+        pictures = await this.postMedia.uploadImages(attachments, uid, postId);
+
+      const post: Omit<Post, 'id'> = {
+        message: message.trim(),
+        userKey: userProfile.key,
+        displayName: userProfile.displayName ?? '',
+        timeStamp,
+        newestTimeStamp: timeStamp,
+        isShared: 'yes',
+        private: {
+          isPrivate: false,
+        },
+        pictures,
+        liked: [],
+        comments: [],
+        commentsCount: 0,
+        mood: selectedMood ? selectedMood : '',
+        notSeen: userProfiles
+          .filter(user => user.uid !== userProfile.uid)
+          .map(user => user.uid),
+      };
+
+      const createdPost = await this.postsService.createPostWithId(
+        post,
+        postId,
+      );
+
+      this.addPost(createdPost);
+      this.toast.show('Post created successfully.', 'success');
+    } catch (err) {
+      const code = (err as { code?: string })?.code;
+      if (code === 'permission-denied' || code === 'invalid-argument') {
+        const paths = pictures.flatMap(pic =>
+          pic.storagePath ? [pic.storagePath] : [],
+        );
+        await this.postMedia.deleteImages(paths);
+      }
+      this.toast.show(`Failed creating post: ${code}`, 'error');
+    }
   }
 
   updatePost(id: string, changes: Partial<Post>) {

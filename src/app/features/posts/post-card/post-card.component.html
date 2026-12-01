@@ -8,14 +8,23 @@
       />
     </div>
     <div class="post-card__poster-details">
-      <h3 class="heading-tertiary">{{ post().displayName }}</h3>
-      <span class="text-muted u-align-middle u-margin-right-small">
-        {{ post().timeString }}
-      </span>
-      <ion-icon
-        class="u-icon-small u-align-middle"
-        name="people-outline"
-      ></ion-icon>
+      <h3 class="heading-tertiary">
+        {{ post().displayName }}
+      </h3>
+      @if (postMood()?.id) {
+        <span class="text-muted post-mood"
+          >{{ postMood()?.emoji }} is feeling {{ postMood()?.id }}</span
+        >
+      }
+      <div class="post-card__time-and-privacy">
+        <span class="text-muted u-align-middle">
+          {{ post().timeString }}
+        </span>
+        <ion-icon
+          class="u-icon-small u-align-middle"
+          name="people-outline"
+        ></ion-icon>
+      </div>
     </div>
     <div class="post-card__menu">
       <span>...</span>

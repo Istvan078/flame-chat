@@ -1,4 +1,5 @@
 import { PostReaction } from '../post-reactions';
+import { PostPicture } from './post-media.model';
 interface Comment {
   uid: '';
   text: '';
@@ -28,10 +29,7 @@ export class MyPost {
 export class Post {
   id: string;
   userKey: string;
-  pictures?: {
-    url: string;
-    name: string;
-  }[];
+  pictures?: PostPicture[];
   message?: string;
   timeStamp: number;
   newestTimeStamp?: number;
@@ -40,6 +38,7 @@ export class Post {
   sharedPubliclyNewestTimeStamp?: number; // nyilvános újramegosztásokhoz
   isShared: string;
   reactions?: Record<string, PostReaction>;
+  mood?: string;
   private: {
     isPrivate: boolean;
     sharedByKey?: string;

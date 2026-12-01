@@ -57,17 +57,22 @@ export class PostsService {
     private fireStorage: AngularFireStorage,
   ) {}
 
-  async createPostWithId(post: Omit<Post, 'id'>): Promise<Post> {
-    const id = runInInjectionContext(this.injector, () =>
+  createPostId(): string {
+    return runInInjectionContext(this.injector, () =>
       this.fireStore.createId(),
     );
+  }
+
+  async createPostWithId(
+    post: Omit<Post, 'id'>,
+    id = this.createPostId(),
+  ): Promise<Post> {
     const newPost: Post = {
       ...post,
       id,
     };
 
     await this.document(this.sharedPostRef, id).set(newPost);
-
     return newPost;
   }
 
@@ -118,6 +123,7 @@ export class PostsService {
     if (!isItOnMyProfile)
       return this.sharedPostRef.ref
         .where('isShared', '==', 'yes')
+        .where('private.isPrivate', '==', false)
         .get()
         .then((querySnapshot: any) => {
           const posts: Post[] = [];

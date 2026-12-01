@@ -1,10 +1,38 @@
 rules_version = '2';
 
-// Craft rules based on data in your Firestore database
-// allow write: if firestore.get(
-//    /databases/(default)/documents/users/$(request.auth.uid)).data.isAdmin;
 service firebase.storage {
   match /b/{bucket}/o {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn()
+        && request.auth.uid == uid;
+    }
+
+    match /profilePictures {
+      allow get: if isSignedIn();
+    }
+
+    match /public-posts/{uid}/{postId}/{fileName} {
+
+      allow get: if isSignedIn();
+
+      allow list: if false;
+
+      allow create: if isOwner(uid)
+        && fileName in ['0.webp', '1.webp', '2.webp']
+        && request.resource.size > 0
+        && request.resource.size <= 250 * 1024
+        && request.resource.contentType == 'image/webp';
+
+      allow update: if false;
+
+      allow delete: if isOwner(uid);
+    }
+
     match /{allPaths=**} {
       allow read, write: if false;
     }

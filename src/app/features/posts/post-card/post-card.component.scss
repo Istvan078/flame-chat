@@ -13,15 +13,30 @@
 
   &__poster-details {
     margin-left: 1.2rem;
+    display: grid;
+
+    .post-mood {
+      margin-bottom: 0.4rem;
+      font-size: 1.2rem;
+      color: $color-primary;
+    }
   }
 
   &__menu {
     width: fit-content;
     height: fit-content;
     position: absolute;
-    top: 0;
-    right: 2rem;
+    top: -2rem;
+    right: 0.5rem;
     font-size: 3rem;
+  }
+
+  &__time-and-privacy {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: $color-text;
   }
 
   .post-reactions {

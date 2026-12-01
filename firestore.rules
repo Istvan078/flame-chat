@@ -3,17 +3,57 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // This rule allows anyone with your Firestore database reference to view, edit,
-    // and delete all data in your Firestore database. It is useful for getting
-    // started, but it is configured to expire after 30 days because it
-    // leaves your app open to attackers. At that time, all client
-    // requests to your Firestore database will be denied.
-    //
-    // Make sure to write security rules for your app before that time, or else
-    // all client requests to your Firestore database will be denied until you Update
-    // your rules
-    match /{document=**} {
-      allow read, write: if request.time < timestamp.date(2023, 12, 8);
+    // FUNCTIONS
+    function isSignedIn() {
+      return request.auth != null;
     }
+
+    function isOwner(uid) {
+      return isSignedIn()
+        && request.auth.uid == uid;
+    }
+
+    function isPublicPost() {
+      return resource.data.isShared == 'yes'
+        && resource.data.private.isPrivate == false;
+    }
+
+
+    // POSTS
+    match /users/posts/shared/{postId} {
+      allow read: if isSignedIn()
+        && isPublicPost();
+      allow create: if isSignedIn();
+       // COMMENTS COUNT
+      allow update: if isSignedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["commentsCount", "reactions"])
+      && request.resource.data.commentsCount is int
+      && request.resource.data.commentsCount >= 0
+      && (request.resource.data.commentsCount == resource.data.get("commentsCount", 0) + 1 || request.resource.data.commentsCount == resource.data.get('commentsCount', 0) - 1
+      );
+      // POST REACTIONS
+      allow update: if isSignedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["reactions"])
+      && request.resource.data.reactions is map
+      && request.resource.data.reactions.diff(resource.data.get('reactions', {})).affectedKeys().hasOnly([request.auth.uid])
+    }
+
+    // COMMENTS
+    match /users/posts/shared/{postId}/comments/{commentId} {
+      allow read: if isSignedIn();
+      allow create: if isOwner(request.resource.data.userId);
+      allow update: if isOwner(resource.data.userId) && request.resource.data.userId == resource.data.userId;
+      allow delete: if isOwner(resource.data.userId);
+    }
+
+    // REACTIONS
+    match /users/posts/shared/{postId}/comments/{commentId}/reactions/{reactionId} {
+      allow read: if isSignedIn();
+      allow write: if isOwner(reactionId);
+    }
+
+    // DEFAULT: DENY ACCESS
+    match /{document=**} {
+      allow read, write: if false;
+    }
+    
   }
 }

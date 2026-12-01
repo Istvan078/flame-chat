@@ -17,6 +17,7 @@ import { getPostReactions, PostReaction } from '../post-reactions';
 import { PostsStateService } from '../services/posts-state.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { PostCommentsComponent } from '../comments/post-comments/post-comments.component';
+import { getPostMood } from '../constants/post-mood';
 
 @Component({
   selector: 'app-post-card',
@@ -42,6 +43,7 @@ export class PostCardComponent {
   readonly error = signal<string | null>(null);
   readonly commentsOpen = signal(false);
   readonly reactions = computed(() => getPostReactions(this.post()));
+  readonly postMood = computed(() => getPostMood(this.post()));
   readonly myReaction = computed(() => {
     const uid = this.postsState.currentUserUid();
     return uid ? (this.reactions()[uid] ?? null) : null;

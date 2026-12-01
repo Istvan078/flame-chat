@@ -17,8 +17,44 @@
     >
     </ion-input>
   </div>
+
+  @if (attachments().length > 0) {
+    <div class="post-attachments">
+      @for (attachment of attachments(); track attachment.id) {
+        <div class="post-attachments__item">
+          <img
+            class="post-attachments__image"
+            [src]="attachment.previewUrl"
+            alt="Selected image"
+          />
+          <button
+            type="button"
+            class="post-attachments__remove"
+            aria-label="Remove image"
+            (click)="removeImage(attachment.id)"
+          >
+            <ion-icon name="close-outline"></ion-icon>
+          </button>
+        </div>
+      }
+    </div>
+    <span class="post-attachments__counter">
+      {{ attachments().length }}/{{ maxImages }} images selected
+    </span>
+  }
+  @if (attachmentError(); as error) {
+    <p class="post-attachments__error">
+      {{ error }}
+    </p>
+  }
+
   <div class="post-feed__footer">
-    <button type="button" class="btn post-feed__btn post-feed__btn--picture">
+    <button
+      (click)="imageInput.click()"
+      type="button"
+      class="btn post-feed__btn post-feed__btn--picture"
+      [disabled]="attachments.length >= maxImages || publishing()"
+    >
       <ion-icon
         class="u-icon-medium"
         slot="start"
@@ -28,7 +64,12 @@
         {{ 'mainPage.composer.photo' | translate }}
       </span>
     </button>
-    <button type="button" class="btn post-feed__btn post-feed__btn--camera">
+    <button
+      (click)="cameraInput.click()"
+      type="button"
+      class="btn post-feed__btn post-feed__btn--camera"
+      [disabled]="attachments.length >= maxImages || publishing()"
+    >
       <ion-icon
         class="u-icon-medium"
         slot="start"
@@ -38,7 +79,13 @@
         {{ 'mainPage.composer.takePhoto' | translate }}
       </span>
     </button>
-    <button type="button" class="btn post-feed__btn post-feed__btn--mood">
+    <button
+      type="button"
+      class="btn post-feed__btn post-feed__btn--mood"
+      [attr.aria-expanded]="showMoodPicker()"
+      (click)="toggleMoodPicker()"
+      [disabled]="publishing()"
+    >
       <ion-icon
         class="u-icon-medium"
         slot="start"
@@ -50,11 +97,75 @@
     </button>
     <button
       type="button"
-      [disabled]="!canPublish()"
+      [disabled]="!canPublish() || publishing()"
       (click)="publishPost()"
       class="btn btn--primary post-feed__btn--submit"
     >
+      @if (publishing()) {
+        <ion-spinner name="crescent" class="u-icon-medium"></ion-spinner>
+      } @else {
+        <ion-icon
+          class="u-icon-medium"
+          slot="start"
+          name="send-outline"
+        ></ion-icon>
+      }
       {{ 'mainPage.composer.publish' | translate }}
     </button>
   </div>
+  @if (showMoodPicker()) {
+    <div class="mood-picker">
+      <h3 class="mood-picker__heading">How are you feeling?</h3>
+
+      <div class="mood-picker__grid">
+        @for (mood of moods; track mood.id) {
+          <button
+            type="button"
+            class="mood-picker__item"
+            [class.mood-picker__item--selected]="selectedMood()?.id === mood.id"
+            (click)="selectMood(mood)"
+          >
+            <span class="mood-picker__emoji">
+              {{ mood.emoji }}
+            </span>
+
+            <span class="mood-picker__label">
+              {{ mood.label }}
+            </span>
+          </button>
+        }
+      </div>
+    </div>
+  }
+
+  @if (selectedMood(); as mood) {
+    <div class="selected-mood">
+      <span>{{ mood.emoji }}</span>
+
+      <span>Feeling {{ mood.label.toLowerCase() }}</span>
+
+      <button type="button" aria-label="Remove mood" (click)="removeMood()">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+    </div>
+  }
+
+  <!-- Image and Camera Inputs (HIDDEN) -->
+  <input
+    #imageInput
+    type="file"
+    accept="image/*"
+    multiple
+    hidden
+    (change)="onImagesSelected($event)"
+  />
+
+  <input
+    #cameraInput
+    type="file"
+    accept="image/*"
+    capture="environment"
+    hidden
+    (change)="onImagesSelected($event)"
+  />
 </section>
