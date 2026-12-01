@@ -4,20 +4,12 @@ import { onSchedule } from 'firebase-functions/v2/scheduler';
 import express from 'express';
 import bodyParser from 'body-parser';
 import fileParser from 'express-multipart-file-parser';
-import environments from './config/config.js';
 import * as forecast from './utils/forecast.js';
 import geocode from './utils/geocode.js';
-import fs from 'fs';
 import webpush from 'web-push';
 import cors from 'cors';
-const serviceAccount = JSON.parse(
-  fs.readFileSync(environments.SERVICE_ACCOUNT_ROUTE, 'utf-8')
-);
-admin.initializeApp({
-  credential: admin.credential.cert(serviceAccount),
-  databaseURL: environments.DATABASE_URL,
-  storageBucket: environments.STORAGE_BUCKET,
-});
+import { onDocumentDeleted } from 'firebase-functions/v2/firestore';
+admin.initializeApp();
 
 const app = express();
 
@@ -75,7 +67,7 @@ app.post('/setCustomClaims', verifyToken, (req, res) => {
     .catch(error => {
       console.error(
         'Hiba történt a felhasználó claimsek beállításakor:',
-        error
+        error,
       );
       res.sendStatus(500);
     });
@@ -167,21 +159,21 @@ app.get('/weather', (req, res) => {
           address: req.query.address,
         });
       });
-    }
+    },
   );
 });
 
-const vapidKeys = {
-  publicKey: environments.VAPID_PUBLIC_KEY,
-  privateKey: environments.VAPID_PRIVATE_KEY,
-};
+// const vapidKeys = {
+//   publicKey: environments.VAPID_PUBLIC_KEY,
+//   privateKey: environments.VAPID_PRIVATE_KEY,
+// };
 
 // inicializálás
-webpush.setVapidDetails(
-  'mailto:kalmaristvan078@gmail.com',
-  vapidKeys.publicKey,
-  vapidKeys.privateKey
-);
+// webpush.setVapidDetails(
+//   'mailto:kalmaristvan078@gmail.com',
+//   vapidKeys.publicKey,
+//   vapidKeys.privateKey,
+// );
 
 app.route('/message').post((req, res) => {
   const msg = req.body.msg;
@@ -217,7 +209,7 @@ app.route('/message').post((req, res) => {
 
   Promise.all(sendNotifications)
     .then(response =>
-      res.status(200).json({ message: 'Értesítés sikeresen elküldve!' })
+      res.status(200).json({ message: 'Értesítés sikeresen elküldve!' }),
     )
     .catch(err => {
       console.error('Hiba az értesítés kiküldésekor', err);
@@ -290,5 +282,25 @@ export const resetAiLimit = onSchedule(
     } catch (err) {
       console.error('resetAiLimit error', err);
     }
-  }
+  },
+);
+
+export const cleanupDeletedPost = onDocumentDeleted(
+  {
+    document: 'users/posts/shared/{postId}',
+    minInstances: 0,
+    maxInstances: 1,
+    timeoutSeconds: 120,
+    memory: '256MiB',
+    retry: true,
+  },
+  async event => {
+    const snapshot = event.data;
+    if (!snapshot) return;
+
+    const commentRef = snapshot.ref.collection('comments');
+    await admin.firestore().recursiveDelete(commentRef);
+
+    console.log(`Comments and reactions deleted: ${event.params.postId}`);
+  },
 );
