@@ -3,3 +3,10 @@ export interface PostPicture {
   name: string;
   storagePath?: string;
 }
+
+export interface YoutubeVideo {
+  provider: 'youtube';
+  videoId: string;
+}
+
+export type PostVideo = YoutubeVideo;

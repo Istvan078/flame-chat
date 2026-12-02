@@ -18,28 +18,48 @@ service cloud.firestore {
         && resource.data.private.isPrivate == false;
     }
 
+    function isValidYoutubeVideo(video) {
+      return video is map
+        && video.keys().hasAll(['provider', 'videoId'])
+        && video.keys().hasOnly(['provider', 'videoId'])
+        && video.provider == 'youtube'
+        && video.videoId is string
+        && video.videoId.matches('^[A-Za-z0-9_-]{11}$');
+    }
+
+    function hasValidMedia(data) {
+      return !('video' in data)
+        || (isValidYoutubeVideo(data.video) && data.get('pictures', []).    size() == 0);
+    }
+
 
     // POSTS
     match /users/posts/shared/{postId} {
       allow read: if isSignedIn()
         && isPublicPost();
+
       allow create: if isSignedIn()
-      && request.resource.data.ownerUid == request.auth.uid;
+      && request.resource.data.ownerUid == request.auth.uid
+      && hasValidMedia(request.resource.data);
+
+      allow delete: if isSignedIn() && isOwner(resource.data.ownerUid);
+
        // SHARING POST
        allow update: if isSignedIn()
        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['sharesCount'])
        && request.resource.data.sharesCount == resource.data.get('sharesCount', 0) + 1;
+
        // COMMENTS COUNT
       allow update: if isSignedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["commentsCount", "reactions"])
       && request.resource.data.commentsCount is int
       && request.resource.data.commentsCount >= 0
       && (request.resource.data.commentsCount == resource.data.get("commentsCount", 0) + 1 || request.resource.data.commentsCount == resource.data.get('commentsCount', 0) - 1
       );
+
       // POST REACTIONS
       allow update: if isSignedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["reactions"])
       && request.resource.data.reactions is map
       && request.resource.data.reactions.diff(resource.data.get('reactions', {})).affectedKeys().hasOnly([request.auth.uid]);
-      allow delete: if isSignedIn();
     }
 
     // COMMENTS

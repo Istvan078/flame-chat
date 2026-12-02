@@ -22,7 +22,7 @@ export class MainMenuModalComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.userProfiles = this.util.userProfiles;
+    this.userProfiles = this.util.userProfiles();
     this.userProfile = this.util.userProfile;
     if (this.blockedPeople.length) {
       this.blockedPeopleUidsArr = this.blockedPeople;

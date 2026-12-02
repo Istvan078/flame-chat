@@ -76,6 +76,15 @@
     }
   }
 
+  .video-link {
+    display: grid;
+    gap: 1rem;
+
+    &__preview {
+      position: relative;
+    }
+  }
+
   .mood-picker {
     padding: 1.5rem;
     background: #f7f4fb;

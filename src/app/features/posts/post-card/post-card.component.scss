@@ -85,6 +85,23 @@
   .shared-post {
     border: 1px solid rgba($color-primary, 0.15);
     border-radius: 1rem;
+
+    &__header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+    }
+
+    &__avatar {
+      width: 4rem;
+      height: 4rem;
+      flex-shrink: 0;
+    }
+
+    &__details {
+      display: grid;
+    }
   }
 
   .post-reactions {

@@ -3,6 +3,7 @@
   [class.post-gallery--single]="visiblePictures().length === 1"
   [class.post-gallery--double]="visiblePictures().length === 2"
   [class.post-gallery--triple]="visiblePictures().length === 3"
+  [class.post-gallery--shared]="isSharedPostPic()"
 >
   @for (picture of visiblePictures(); track $index) {
     <button

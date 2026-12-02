@@ -1,0 +1,81 @@
+<div class="share-sheet">
+  <div class="icon-wrapper icon--primary-light icon--rounded grid-col--1">
+    <ion-icon name="share-social-outline" class="icon-wrapper__icon"></ion-icon>
+  </div>
+  <div class="grid-col--2">
+    <h2 class="heading-secondary font-medium spacing-1 font-weight-bold-1">
+      Share post
+    </h2>
+    <p class="paragraph--small">Share this post with your community.</p>
+  </div>
+  <div
+    class="icon-wrapper icon--primary-light grid-col--3 icon--close"
+    (click)="cancel()"
+  >
+    <ion-icon
+      name="close-outline"
+      class="icon-wrapper__icon icon--small"
+    ></ion-icon>
+  </div>
+
+  <div class="icon-wrapper icon--primary-light grid-col--1">
+    <ion-icon name="person-outline" class="icon-wrapper__icon"></ion-icon>
+  </div>
+  <div class="grid-col--23">
+    <h4 class="heading-quaternary">Your profile</h4>
+    <ion-icon
+      name="globe-outline"
+      class="u-icon-small u-align-middle color-primary"
+    ></ion-icon>
+    <span class="text-muted u-align-middle color-primary"> Public</span>
+  </div>
+
+  <textarea
+    class="share-sheet__textarea grid-col--full"
+    [(ngModel)]="message"
+    placeholder="Write something about this post…"
+    maxlength="2000"
+    aria-label="Text for sharing the post"
+    rows="4"
+  ></textarea>
+
+  <div class="share-sheet__preview grid-col--full">
+    <span class="text-muted">Original post</span>
+    <div class="share-sheet__preview-content">
+      @if (preview; as media) {
+        <div class="share-sheet__thumb img-wrapper img-wrapper--square">
+          <img
+            class="img-wrapper__img"
+            [src]="media.url"
+            [alt]="media.isVideo ? 'Video of the post' : 'Picture of the post'"
+          />
+          @if (media.isVideo) {
+            <ion-icon class="share-sheet__play" name="play-circle"></ion-icon>
+          }
+        </div>
+      }
+      <div>
+        <h3 class="heading-quaternary">
+          {{ source.displayName }}
+        </h3>
+        <p class="paragraph--small u-margin-bottom-xsmall">
+          {{ source.message }}
+        </p>
+        <span class="text-muted--small">{{
+          source.timeStamp | date: 'short'
+        }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="share-sheet__actions grid-col--full">
+    <button class="btn btn--secondary" type="button" (click)="cancel()">
+      Cancel
+    </button>
+
+    <button class="btn btn--primary" type="button" (click)="confirm()">
+      <ion-icon name="share-social-outline" class="btn__icon"></ion-icon>
+      Share now
+    </button>
+  </div>
+</div>

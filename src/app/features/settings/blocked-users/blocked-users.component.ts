@@ -27,7 +27,7 @@ export class BlockedUsersComponent implements OnInit {
   getBlockedUsers() {
     this.userProfile = this.peopleState.userProfile;
     this.blockedUids = this.userProfile.blockedPeople ?? [];
-    this.blockedUsers = this.peopleState.userProfiles.filter(profile =>
+    this.blockedUsers = this.peopleState.userProfiles().filter(profile =>
       this.blockedUids.includes(profile.uid),
     );
     console.log(this.blockedUids, this.blockedUsers);

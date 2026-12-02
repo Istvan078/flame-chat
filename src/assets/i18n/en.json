@@ -87,7 +87,11 @@
       "photo": "Photo",
       "takePhoto": "Take photo",
       "mood": "Mood",
-      "publish": "Post"
+      "publish": "Post",
+      "video": "Video",
+      "takeVideo": "Video",
+      "videoPlaceholder": "Paste a YouTube link",
+      "videoInvalid": "This is not a valid YouTube link"
     },
     "feed": {
       "samplePost": "It was a great weekend at Lake Balaton! I'm already looking forward to our next trip together!",

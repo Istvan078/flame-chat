@@ -1,0 +1,36 @@
+<div class="post-video">
+  @if (playing()) {
+    <iframe
+      class="post-video__frame"
+      [src]="embedUrl()"
+      title="YouTube video"
+      allow="
+        accelerometer;
+        autoplay;
+        clipboard-write;
+        encrypted-media;
+        gyroscope;
+        picture-in-picture;
+        web-share;
+      "
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+    ></iframe>
+  } @else {
+    <button
+      type="button"
+      class="post-video__facade"
+      aria-label="Play video"
+      (click)="play()"
+    >
+      <img
+        class="post-video__thumb"
+        [src]="thumbUrl()"
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+      <ion-icon class="post-video__play" name="play-circle"></ion-icon>
+    </button>
+  }
+</div>

@@ -18,6 +18,40 @@
     </ion-input>
   </div>
 
+  @if (showVideoInput()) {
+    <div class="video-link">
+      <ion-input
+        type="url"
+        inputmode="url"
+        [attr.aria-label]="'mainPage.composer.video' | translate"
+        [value]="videoLink()"
+        [readonly]="publishing()"
+        [placeholder]="'mainPage.composer.videoPlaceholder' | translate"
+        (ionInput)="videoLink.set($event.detail.value ?? '')"
+      ></ion-input>
+
+      @if (videoLinkInvalid()) {
+        <p class="post-attachments__error">
+          {{ 'mainPage.composer.videoInvalid' | translate }}
+        </p>
+      }
+
+      @if (video(); as v) {
+        <div class="video-link__preview">
+          <app-post-video [video]="v" />
+          <button
+            type="button"
+            class="post-attachments__remove"
+            aria-label="Remove video"
+            (click)="removeVideo()"
+          >
+            <ion-icon name="close-outline"></ion-icon>
+          </button>
+        </div>
+      }
+    </div>
+  }
+
   @if (attachments().length > 0) {
     <div class="post-attachments">
       @for (attachment of attachments(); track attachment.id) {
@@ -53,7 +87,9 @@
       (click)="imageInput.click()"
       type="button"
       class="btn post-feed__btn post-feed__btn--picture"
-      [disabled]="attachments.length >= maxImages || publishing()"
+      [disabled]="
+        attachments().length >= maxImages || publishing() || video() !== null
+      "
     >
       <ion-icon
         class="u-icon-medium"
@@ -68,7 +104,9 @@
       (click)="cameraInput.click()"
       type="button"
       class="btn post-feed__btn post-feed__btn--camera"
-      [disabled]="attachments.length >= maxImages || publishing()"
+      [disabled]="
+        attachments().length >= maxImages || publishing() || video() !== null
+      "
     >
       <ion-icon
         class="u-icon-medium"
@@ -77,6 +115,21 @@
       ></ion-icon
       ><span class="btn__text">
         {{ 'mainPage.composer.takePhoto' | translate }}
+      </span>
+    </button>
+    <button
+      (click)="toggleVideoInput()"
+      type="button"
+      class="btn post-feed__btn post-feed__btn--video"
+      [disabled]="attachments().length > 0 || publishing()"
+    >
+      <ion-icon
+        class="u-icon-medium"
+        slot="start"
+        name="videocam-outline"
+      ></ion-icon
+      ><span class="btn__text">
+        {{ 'mainPage.composer.takeVideo' | translate }}
       </span>
     </button>
     <button

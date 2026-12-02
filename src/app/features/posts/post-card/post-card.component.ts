@@ -10,7 +10,6 @@ import { IonIcon, ModalController } from '@ionic/angular';
 import { IonicModule } from 'src/app/shared/ionic.module';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { Post } from '../models/post.model';
-import { DomSanitizer } from '@angular/platform-browser';
 import { PeopleStateService } from '../../people/people-state.service';
 import { ReactionPickerComponent } from '../reaction-picker/reaction-picker.component';
 import { getPostReactions, PostReaction } from '../post-reactions';
@@ -20,7 +19,11 @@ import { PostCommentsComponent } from '../comments/post-comments/post-comments.c
 import { getPostMood } from '../constants/post-mood';
 import { PostGalleryComponent } from '../post-gallery/post-gallery.component';
 import { ConfirmationSheetComponent } from 'src/app/shared/components/confirmation-sheet/confirmation-sheet.component';
-import { ConfirmationSheetService } from 'src/app/shared/services/confirmation-sheet.service';
+import { PostVideoComponent } from '../post-video/post-video.component';
+import { PostVideo } from '../models/post-media.model';
+import { parseYoutubeId } from 'src/app/shared/utils/parse-link';
+import { BottomSheetService } from 'src/app/shared/services/bottom-sheet.service';
+import { ShareSheetComponent } from '../share-sheet/share-sheet.component';
 
 @Component({
   selector: 'app-post-card',
@@ -31,6 +34,7 @@ import { ConfirmationSheetService } from 'src/app/shared/services/confirmation-s
     ReactionPickerComponent,
     PostCommentsComponent,
     PostGalleryComponent,
+    PostVideoComponent,
   ],
   templateUrl: './post-card.component.html',
   styleUrl: './post-card.component.scss',
@@ -38,12 +42,11 @@ import { ConfirmationSheetService } from 'src/app/shared/services/confirmation-s
 })
 export class PostCardComponent {
   readonly post = input.required<Post>();
-  private readonly sanitizer = inject(DomSanitizer);
   private readonly peopleState = inject(PeopleStateService);
   private readonly postsState = inject(PostsStateService);
   private readonly toast = inject(ToastService);
   private readonly modalCtrl = inject(ModalController);
-  private readonly confirmSheet = inject(ConfirmationSheetService);
+  private readonly bottomSheet = inject(BottomSheetService);
   readonly selectedReaction = signal<PostReaction | null>(null);
   readonly reacting = signal(false);
   readonly error = signal<string | null>(null);
@@ -52,6 +55,13 @@ export class PostCardComponent {
   readonly commentsOpen = signal(false);
   readonly sharing = signal(false);
   readonly sharesCount = computed(() => this.post().sharesCount ?? 0);
+  readonly video = computed<PostVideo | null>(() => {
+    const p = this.post();
+    if (p.video) return p.video;
+    if (p.sharedPost?.video) return p.sharedPost.video;
+    const id = parseYoutubeId(p.iFrame ?? p.sharedPost?.iFrame ?? '');
+    return id ? { provider: 'youtube', videoId: id } : null;
+  });
   readonly isOwnPost = computed(() => {
     const uid = this.postsState.currentUserUid();
     return this.post().ownerUid === uid;
@@ -77,32 +87,24 @@ export class PostCardComponent {
   });
 
   readonly author = computed(() =>
-    this.peopleState.userProfiles.find(
-      user => user.key === this.post().userKey,
-    ),
+    this.peopleState
+      .userProfiles()
+      .find(user => user.key === this.post().userKey),
   );
 
-  readonly iframeUrl = computed(() => {
-    const src = this.post().iFrame;
-    if (!src) return null;
-
-    try {
-      const url = new URL(src);
-      const isYoutube =
-        url.origin === 'https://www.youtube.com' &&
-        /^\/embed\/[\w-]{11}$/.test(url.pathname);
-      if (url.username || url.password) return null;
-      if (!isYoutube) return null;
-      return this.sanitizer.bypassSecurityTrustResourceUrl(url.href);
-    } catch (err) {
-      return null;
-    }
+  readonly sharedAuthor = computed(() => {
+    const key = this.post().sharedPost?.userKey;
+    return key
+      ? this.peopleState.userProfiles().find(user => user.key === key)
+      : undefined;
   });
 
   async onShare() {
     if (this.sharing()) return;
-    const { data, role } = await this.confirmSheet.confirm({
+    const { data, role } = await this.bottomSheet.confirm({
+      component: ShareSheetComponent,
       componentProps: {
+        post: this.post(),
         title: 'Share this post?',
         icon: 'arrow-redo-outline',
         confirmText: 'Share now',
@@ -118,9 +120,9 @@ export class PostCardComponent {
       if (!me) throw new Error('No profile');
       await this.postsState.sharePost(
         this.post(),
-        data?.textAreaValue ?? '',
+        data?.message ?? '',
         me,
-        this.peopleState.userProfiles,
+        this.peopleState.userProfiles(),
       );
       this.toast.show('Post shared.', 'success');
     } catch (err) {
@@ -136,7 +138,7 @@ export class PostCardComponent {
     this.error.set(null);
 
     try {
-      await this.postsState.toggleReaction(this.post().id, reaction);
+      await this.postsState.toggleReaction(this.post(), reaction);
       this.toast.show('Reaction saved.', 'success');
     } catch (err) {
       this.error.set('Failed to save reaction.');

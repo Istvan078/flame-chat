@@ -16,10 +16,13 @@ import { PostMood } from '../models/post-mood.model';
 import { PostAttachment } from '../models/post-attachment.model';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { ImageProcessingService } from 'src/app/shared/services/image-processing.service';
+import { parseYoutubeId } from 'src/app/shared/utils/parse-link';
+import { PostVideo } from '../models/post-media.model';
+import { PostVideoComponent } from '../post-video/post-video.component';
 
 @Component({
   selector: 'app-post-composer',
-  imports: [IonicModule, SharedModule],
+  imports: [IonicModule, SharedModule, PostVideoComponent],
   templateUrl: './post-composer.component.html',
   styleUrl: './post-composer.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -32,6 +35,16 @@ export class PostComposerComponent {
 
   readonly userProf = input.required<UserClass>();
   readonly userProfiles = input.required<UserClass[]>();
+
+  readonly showVideoInput = signal(false);
+  readonly videoLink = signal('');
+  readonly video = computed<PostVideo | null>(() => {
+    const id = parseYoutubeId(this.videoLink());
+    return id ? { provider: 'youtube', videoId: id } : null;
+  });
+  readonly videoLinkInvalid = computed(
+    () => this.videoLink().trim().length > 0 && !this.video(),
+  );
 
   readonly message = signal('');
   readonly publishing = signal(false);
@@ -52,8 +65,11 @@ export class PostComposerComponent {
 
   readonly canPublish = computed(
     () =>
-      (this.message().trim().length >= 2 || this.attachments().length > 0) &&
-      !this.publishing(),
+      (this.message().trim().length >= 2 ||
+        this.attachments().length > 0 ||
+        this.video() !== null) &&
+      !this.publishing() &&
+      !this.videoLinkInvalid(),
   );
 
   async publishPost() {
@@ -68,17 +84,38 @@ export class PostComposerComponent {
         this.userProf(),
         this.userProfiles(),
         this.attachments(),
+        this.video(),
       );
       this.message.set('');
       this.selectedMood.set(null);
       this.removeMood();
       this.showMoodPicker.set(false);
       this.clearAttachments();
+      this.removeVideo();
     } catch (err) {
       this.error.set('Failed to publish post.');
     } finally {
       this.publishing.set(false);
     }
+  }
+
+  constructor() {
+    this.destroyRef.onDestroy(() => {
+      this.clearAttachments();
+    });
+  }
+
+  toggleVideoInput(): void {
+    if (this.showVideoInput()) {
+      this.removeVideo();
+    } else {
+      this.showVideoInput.set(true);
+    }
+  }
+
+  removeVideo(): void {
+    this.videoLink.set('');
+    this.showVideoInput.set(false);
   }
 
   toggleMoodPicker(): void {
@@ -122,9 +159,6 @@ export class PostComposerComponent {
       };
       this.attachments.update(attachments => [...attachments, attachment]);
     }
-    this.destroyRef.onDestroy(() => {
-      this.clearAttachments();
-    });
   }
 
   removeImage(id: string): void {

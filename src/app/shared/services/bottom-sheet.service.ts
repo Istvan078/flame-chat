@@ -1,8 +1,9 @@
 import { inject, Injectable } from '@angular/core';
 import { ModalController } from '@ionic/angular';
 import { ConfirmationSheetComponent } from '../components/confirmation-sheet/confirmation-sheet.component';
+import { ComponentType } from '@angular/cdk/overlay';
 
-export interface ConfirmationSheetOptions {
+export interface SheetOptions {
   icon?: string;
   title?: string;
   description?: string;
@@ -14,7 +15,9 @@ export interface ConfirmationSheetOptions {
   breakpoints?: number[];
   initialBreakpoint?: number;
   handle?: boolean;
+  component?: ComponentType<any>;
   componentProps?: {
+    [index: string]: string | undefined | object;
     title?: string;
     description?: string;
     icon?: string;
@@ -24,7 +27,7 @@ export interface ConfirmationSheetOptions {
   };
 }
 
-const DEFAULTS: Required<Omit<ConfirmationSheetOptions, 'icon'>> = {
+const DEFAULTS: Required<Omit<SheetOptions, 'icon'>> = {
   title: 'Are you sure?',
   description: 'This action cannot be undone.',
   confirmText: 'Yes',
@@ -34,6 +37,7 @@ const DEFAULTS: Required<Omit<ConfirmationSheetOptions, 'icon'>> = {
   cssClass: 'confirmation-modal',
   breakpoints: [0, 1],
   initialBreakpoint: 1,
+  component: ConfirmationSheetComponent,
   handle: true,
   componentProps: {},
 };
@@ -41,12 +45,12 @@ const DEFAULTS: Required<Omit<ConfirmationSheetOptions, 'icon'>> = {
 @Injectable({
   providedIn: 'root',
 })
-export class ConfirmationSheetService {
+export class BottomSheetService {
   private readonly modalCtrl = inject(ModalController);
   private activeModal: HTMLIonModalElement | null = null;
 
   async confirm(
-    options: ConfirmationSheetOptions = {},
+    options: SheetOptions = {},
   ): Promise<{ data?: any; role?: string }> {
     const opts = { ...DEFAULTS, ...options };
     await this.dismissActive();
@@ -55,7 +59,7 @@ export class ConfirmationSheetService {
       cssClass: opts.cssClass,
       animated: opts.animated,
       backdropDismiss: opts.backdropDismiss,
-      component: ConfirmationSheetComponent,
+      component: opts.component,
       breakpoints: opts.breakpoints,
       initialBreakpoint: opts.initialBreakpoint,
       handle: opts.handle,
@@ -72,7 +76,6 @@ export class ConfirmationSheetService {
     return res;
   }
 
-  /** Bezárja az esetleg nyitva lévő sheetet (pl. navigáláskor). */
   async dismissActive(): Promise<void> {
     if (this.activeModal) {
       const sheet = this.activeModal;

@@ -42,6 +42,7 @@ import {
   thumbsUp,
   arrowRedoOutline,
   notificationsOutline,
+  shareSocialOutline,
   chevronDownOutline,
   chevronForwardOutline,
   addOutline,
@@ -68,6 +69,8 @@ import {
   sendOutline,
   trashOutline,
   ellipsisHorizontal,
+  videocamOutline,
+  playCircle,
 } from 'ionicons/icons';
 
 addIcons({
@@ -86,6 +89,7 @@ addIcons({
   imageOutline,
   cameraOutline,
   happyOutline,
+  videocamOutline,
   heart,
   thumbsUp,
   arrowRedoOutline,
@@ -116,6 +120,8 @@ addIcons({
   chevronBackOutline,
   trashOutline,
   ellipsisHorizontal,
+  shareSocialOutline,
+  playCircle,
 });
 
 @NgModule({

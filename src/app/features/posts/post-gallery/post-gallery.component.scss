@@ -11,6 +11,11 @@
   border-radius: 1.2rem;
   overflow: hidden;
 
+  &--shared {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+
   &--single {
     grid-template-columns: minmax(0, 1fr);
 

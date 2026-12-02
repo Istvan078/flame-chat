@@ -7,7 +7,6 @@ import {
 } from '@angular/core';
 import { PostPicture } from '../models/post-media.model';
 import { IonicModule } from 'src/app/shared/ionic.module';
-
 @Component({
   selector: 'app-post-gallery',
   imports: [IonicModule],
@@ -17,6 +16,7 @@ import { IonicModule } from 'src/app/shared/ionic.module';
 })
 export class PostGalleryComponent {
   readonly pictures = input.required<PostPicture[]>();
+  readonly isSharedPostPic = input<boolean>(false);
   readonly visiblePictures = computed(() => this.pictures().slice(0, 3));
   readonly selectedPicture = computed(
     () => this.pictures()[this.selectedIndex()] ?? null,

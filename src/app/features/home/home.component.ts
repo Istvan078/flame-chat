@@ -268,20 +268,20 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
                       this.utilService.forUserSubject,
                       this.utilService.userSubject,
                     );
-                    this.getMyPostsSub = this.getMyPostsSubcription();
-                    this.refreshMyPostsSub = this.refreshMyPosts();
-                    this.getNewPostsNotification();
-                    this.getNotSeenMyPostsNotification();
+                    // this.getMyPostsSub = this.getMyPostsSubcription();
+                    // this.refreshMyPostsSub = this.refreshMyPosts();
+                    // this.getNewPostsNotification();
+                    // this.getNotSeenMyPostsNotification();
                     res('**** SIKERES FELHASZNÁLÓI PROFIL LEKÉRÉS ****');
                   }
                 },
               );
             }
           if (this.userProfile.key && this.authNull !== null) {
-            this.getMyPostsSub = this.getMyPostsSubcription();
-            this.refreshMyPostsSub = this.refreshMyPosts();
-            this.getNewPostsNotification();
-            this.getNotSeenMyPostsNotification();
+            // this.getMyPostsSub = this.getMyPostsSubcription();
+            // this.refreshMyPostsSub = this.refreshMyPosts();
+            // this.getNewPostsNotification();
+            // this.getNotSeenMyPostsNotification();
             res('**** SIKERES FELHASZNÁLÓI PROFIL LEKÉRÉS ****');
           }
         });

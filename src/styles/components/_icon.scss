@@ -49,4 +49,8 @@
   &--rounded {
     --icon-radius: 1.2rem;
   }
+  &--small {
+    --icon-height: 1rem;
+    --icon-width: 1rem;
+  }
 }

@@ -1,5 +1,5 @@
 import { PostReaction } from '../post-reactions';
-import { PostPicture } from './post-media.model';
+import { PostPicture, PostVideo } from './post-media.model';
 interface Comment {
   uid: '';
   text: '';
@@ -35,6 +35,7 @@ export class Post {
   timeStamp: number;
   newestTimeStamp?: number;
   timeString?: string;
+  video?: PostVideo;
   commentsCount?: number;
   sharedPubliclyNewestTimeStamp?: number; // nyilvános újramegosztásokhoz
   isShared: string;
@@ -46,7 +47,6 @@ export class Post {
   };
   displayName: string;
   notSeen?: string[];
-  liked?: string[];
   comments?: Comment[];
   iFrame?: string;
   sharedWith?: SharedWith[];
@@ -73,6 +73,7 @@ export interface SharedPost {
   userKey: string;
   displayName: string;
   message?: string;
+  video?: PostVideo;
   pictures?: PostPicture[];
   iFrame?: string;
   timeStamp: number;

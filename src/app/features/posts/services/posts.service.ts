@@ -11,6 +11,7 @@ import {
   QueryFn,
 } from '@angular/fire/compat/firestore';
 import { AngularFireStorage } from '@angular/fire/compat/storage';
+import firebase from 'firebase/compat/app';
 import {
   debounceTime,
   distinctUntilChanged,
@@ -19,7 +20,9 @@ import {
   Subject,
 } from 'rxjs';
 import { MyPost, Post } from '../models/post.model';
-import { getPostReactions, PostReaction } from '../post-reactions';
+import { PostReaction } from '../post-reactions';
+
+export type PostCursor = firebase.firestore.QueryDocumentSnapshot<DocumentData>;
 
 @Injectable({
   providedIn: 'root',
@@ -82,46 +85,16 @@ export class PostsService {
     );
   }
 
-  async toggleReaction(
+  async setReaction(
     postId: string,
     uid: string,
-    reaction: PostReaction,
-  ): Promise<Partial<Post>> {
+    reaction: PostReaction | null,
+  ): Promise<void> {
     const docRef = this.document(this.sharedPostRef, postId).ref;
-
-    return runInInjectionContext(this.injector, () =>
-      this.fireStore.firestore.runTransaction(async transaction => {
-        const snapshot = await transaction.get(docRef);
-        if (!snapshot.exists) {
-          throw new Error('Post not found');
-        }
-        const post = snapshot.data() as Post;
-        const reactions = { ...getPostReactions(post) };
-        const currentReaction = reactions[uid];
-
-        if (currentReaction === reaction) {
-          delete reactions[uid];
-        } else {
-          reactions[uid] = reaction;
-        }
-
-        const liked = Object.keys(reactions).filter(
-          uid => reactions[uid] === '👍',
-        );
-
-        const otherReactions = Object.fromEntries(
-          Object.entries(reactions).filter(([, emoji]) => emoji !== '👍'),
-        );
-
-        const changes: Partial<Post> = {
-          liked,
-          reactions: otherReactions,
-        };
-
-        transaction.update(docRef, changes);
-
-        return changes;
-      }),
+    const field = new firebase.firestore.FieldPath('reactions', uid);
+    const value = reaction ?? firebase.firestore.FieldValue.delete();
+    await runInInjectionContext(this.injector, () =>
+      docRef.update(field, value),
     );
   }
 
@@ -151,6 +124,8 @@ export class PostsService {
       return this.sharedPostRef.ref
         .where('isShared', '==', 'yes')
         .where('private.isPrivate', '==', false)
+        .orderBy('timeStamp', 'desc')
+        .limit(10)
         .get()
         .then((querySnapshot: any) => {
           const posts: Post[] = [];
@@ -182,6 +157,23 @@ export class PostsService {
       });
       return posts;
     }
+  }
+
+  async getFeedPage(pageSize: number, after?: PostCursor | null) {
+    let query = this.sharedPostRef.ref
+      .where('isShared', '==', 'yes')
+      .where('private.isPrivate', '==', false)
+      .orderBy('timeStamp', 'desc')
+      .limit(pageSize);
+    if (after) query = query.startAfter(after);
+
+    const snapshot = await query.get();
+    const docs = snapshot.docs;
+    return {
+      posts: docs.map(doc => ({ ...(doc.data() as Post), id: doc.id })),
+      cursor: docs[docs.length - 1] ?? null,
+      hasMore: docs.length === pageSize,
+    };
   }
 
   getMyPostsSub() {

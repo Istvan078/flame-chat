@@ -87,7 +87,11 @@
       "photo": "Fénykép",
       "takePhoto": "Fotó",
       "mood": "Hangulat",
-      "publish": "Bejegyzés"
+      "publish": "Bejegyzés",
+      "video": "Videó",
+      "takeVideo": "Videó",
+      "videoPlaceholder": "Illeszd be a YouTube-linket",
+      "videoInvalid": "Ez nem érvényes YouTube-link"
     },
     "feed": {
       "samplePost": "Szuper hétvége volt a Balatonnál! Már most várom a következő közös kiruccanást!",

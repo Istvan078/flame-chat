@@ -1,4 +1,4 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { BehaviorSubject, map, Observable, Subject } from 'rxjs';
 import deepmerge from 'deepmerge';
 import { AuthService } from '../../core/session/auth.service';
@@ -19,7 +19,7 @@ export class PeopleStateService {
   private auth = inject(AuthService);
   private base = inject(PeopleService);
   userProfile: UserClass = new UserClass();
-  userProfiles: UserClass[] = [];
+  readonly userProfiles = signal<UserClass[]>([]);
   forUserSubject: ForUserSubject = new ForUserSubject();
   userFriends: Friends[] = [];
   userNotFriends: UserClass[] = [];
@@ -36,7 +36,6 @@ export class PeopleStateService {
     this.getUserProfiles().then(obs => {
       obs.subscribe(allUsrDtls => {
         this.userProfile = allUsrDtls.userProfile;
-        this.userProfiles = allUsrDtls.userProfiles;
       });
     });
   }
@@ -45,8 +44,8 @@ export class PeopleStateService {
     const user = await this.auth.getUser();
     return <any>this.base.getUserProfiles().pipe(
       map((uProfs: any[]) => {
-        this.userProfiles = uProfs;
-        this.userProfilesUidsArr = this.userProfiles.map(uP => uP.uid);
+        this.userProfiles.set(uProfs);
+        this.userProfilesUidsArr = this.userProfiles().map(uP => uP.uid);
         const userProfile = uProfs.filter(uP => uP.uid === user.uid);
         Object.assign(this.userProfile, ...userProfile);
         if (this.userProfile?.friends)
@@ -54,7 +53,7 @@ export class PeopleStateService {
         this.setUserFriendsArray(this.userFriends);
         this.setUserNotFriendsArr();
         return {
-          userProfiles: this.userProfiles,
+          userProfiles: this.userProfiles(),
           userProfilesUidsArr: this.userProfilesUidsArr,
           userProfile: this.userProfile,
           userFriends: this.userFriends,
@@ -66,7 +65,7 @@ export class PeopleStateService {
   setUserFriendsArray(userFriends: Friends[]) {
     this.userFriends = userFriends
       .map(fr => {
-        const friendProf = this.userProfiles.find(uP => fr.friendId === uP.uid);
+        const friendProf = this.userProfiles().find(uP => fr.friendId === uP.uid);
         if (fr.seenMe === undefined) {
           fr.seenMe = false;
           this.base.updateFriend(
@@ -108,7 +107,7 @@ export class PeopleStateService {
   setUserNotFriendsArr() {
     // //////////////////// LEÍRÁS ///////////////////
     // // nem baratok kiszűrése //
-    const userProfilesCopy = deepmerge(this.userProfiles, []);
+    const userProfilesCopy = deepmerge(this.userProfiles(), []);
     this.userNotFriends = userProfilesCopy
       .filter(
         uP =>
@@ -155,7 +154,7 @@ export class PeopleStateService {
             return f.seenMe === true;
           })
           ?.map((fr, i, arr) => {
-            friendProfile = this.userProfiles.find(
+            friendProfile = this.userProfiles().find(
               uP => uP.uid === fr.friendId,
             );
             const friend = Object.assign({}, ...arr);

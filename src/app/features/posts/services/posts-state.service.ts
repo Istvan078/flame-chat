@@ -1,16 +1,15 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { PostsService } from './posts.service';
+import { PostCursor, PostsService } from './posts.service';
 import { Post, SharedPost } from '../models/post.model';
 import { UserClass } from '../../people/user.model';
 import { UtilityService } from 'src/app/services/utility.service';
-import { PostReaction } from '../post-reactions';
+import { getPostReactions, PostReaction } from '../post-reactions';
 import { AuthService } from 'src/app/core/session/auth.service';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
-import { PostMood } from '../models/post-mood.model';
 import { PostMediaService } from './post-media.service';
 import { PostAttachment } from '../models/post-attachment.model';
-import { PostPicture } from '../models/post-media.model';
+import { PostPicture, PostVideo } from '../models/post-media.model';
 import { ToastService } from 'src/app/shared/services/toast.service';
 
 @Injectable({
@@ -30,6 +29,11 @@ export class PostsStateService {
     },
   );
 
+  private readonly pageSize = 10;
+  private cursor: PostCursor | null = null;
+
+  readonly hasMore = signal(true);
+  readonly loadingMore = signal(false);
   private readonly _posts = signal<Post[]>([]);
   readonly posts = this._posts.asReadonly();
   readonly loading = signal(false);
@@ -40,19 +44,42 @@ export class PostsStateService {
     this.error.set(null);
 
     try {
-      const posts = await this.postsService.getPosts(false);
-      const sortedPosts = [...(posts ?? [])].sort(
-        (a, b) =>
-          (b.sharedPubliclyNewestTimeStamp ?? b.timeStamp) -
-          (a.sharedPubliclyNewestTimeStamp ?? a.timeStamp),
-      );
-      this._posts.set(sortedPosts);
+      const page = await this.postsService.getFeedPage(this.pageSize);
+      this.cursor = page.cursor; // Store the bookmark for the next page
+      this.hasMore.set(page.hasMore);
+      this._posts.set(page.posts);
+
       this.createTimeString();
     } catch (err) {
       this.error.set('Failed to load posts.');
       console.error(err);
     } finally {
       this.loading.set(false);
+    }
+  }
+
+  async loadMorePosts() {
+    if (!this.hasMore() || !this.cursor || this.loadingMore()) return;
+    this.loadingMore.set(true);
+
+    try {
+      // Getting next page with the last bookmarked doc(cursor)
+      const page = await this.postsService.getFeedPage(
+        this.pageSize,
+        this.cursor,
+      );
+      this.cursor = page.cursor ?? this.cursor;
+      this.hasMore.set(page.hasMore);
+
+      this._posts.update(posts => {
+        const ids = new Set(posts.map(p => p.id));
+        return [...posts, ...page.posts.filter(p => !ids.has(p.id))];
+      });
+      this.createTimeString();
+    } catch (err) {
+      this.toast.show('Failed to load more posts.', 'error');
+    } finally {
+      this.loadingMore.set(false);
     }
   }
 
@@ -84,6 +111,7 @@ export class PostsStateService {
       message: original.message ?? '',
       pictures: original.pictures ?? [],
       iFrame: original.iFrame ?? '',
+      ...(original.video ? { video: original.video } : {}),
       timeStamp: original.timeStamp,
     };
 
@@ -98,7 +126,6 @@ export class PostsStateService {
       isShared: 'yes',
       private: { isPrivate: false },
       pictures: [],
-      liked: [],
       comments: [],
       commentsCount: 0,
       mood: '',
@@ -119,11 +146,14 @@ export class PostsStateService {
     userProfile: UserClass,
     userProfiles: UserClass[],
     attachments: readonly PostAttachment[] = [],
+    video: PostVideo | null = null,
   ): Promise<void> {
     const uid = this.currentUserUid();
-    if (!userProfile.key || !uid) {
-      throw new Error('User is not initialized');
-    }
+    if (!userProfile.key || !uid) throw new Error('User is not initialized');
+
+    if (video && attachments.length > 0)
+      throw new Error('A post can contain either images or a video.');
+
     const postId = this.postsService.createPostId();
     const timeStamp = Date.now();
 
@@ -145,7 +175,7 @@ export class PostsStateService {
           isPrivate: false,
         },
         pictures,
-        liked: [],
+        ...(video ? { video } : {}),
         comments: [],
         commentsCount: 0,
         mood: selectedMood ? selectedMood : '',
@@ -214,18 +244,20 @@ export class PostsStateService {
     this._posts.update(posts => posts.filter(p => p.id !== id));
   }
 
-  async toggleReaction(postId: string, reaction: PostReaction) {
+  async toggleReaction(post: Post, reaction: PostReaction) {
     const uid = this.currentUserUid();
     if (!uid) {
       throw new Error('User is not logged in');
     }
-    const changes = await this.postsService.toggleReaction(
-      postId,
-      uid,
-      reaction,
-    );
+    const current = getPostReactions(post)[uid] ?? null;
+    const next = current === reaction ? null : reaction;
 
-    this.updatePost(postId, changes);
+    await this.postsService.setReaction(post.id, uid, next);
+
+    const reactions = { ...(post.reactions ?? {}) };
+    if (next) reactions[uid] = next;
+    else delete reactions[uid];
+    this.updatePost(post.id, { reactions });
   }
 
   createTimeString() {

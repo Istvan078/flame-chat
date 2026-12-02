@@ -47,7 +47,7 @@ export class CommentItemComponent {
   readonly commentId = computed(() => this.comment().id);
   readonly commentPostId = computed(() => this.comment().postId);
   readonly author = computed(() =>
-    this.peopleState.userProfiles.find(u => u.uid === this.comment().userId),
+    this.peopleState.userProfiles().find(u => u.uid === this.comment().userId),
   );
 
   readonly isDeleted = computed(() => !!this.comment().deletedAt);

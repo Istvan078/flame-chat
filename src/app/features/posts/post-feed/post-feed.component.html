@@ -8,4 +8,11 @@
   } @empty {
     <p>No posts yet.</p>
   }
+
+  @if (postsState.loadingMore()) {
+    <ion-spinner name="crescent"></ion-spinner>
+  }
+  @if (postsState.hasMore()) {
+    <div #sentinel class="feed-sentinel" aria-hidden="true"></div>
+  }
 }

@@ -58,42 +58,32 @@
   @if (post().sharedPost; as shared) {
     <div class="shared-post">
       <div class="shared-post__header">
-        <strong>{{ shared.displayName }}</strong>
-        <span class="text-muted">{{ shared.timeStamp | date: 'short' }}</span>
+        <div class="user-icon-wrapper shared-post__avatar">
+          <img
+            class="user-icon"
+            [src]="sharedAuthor()?.profilePicture"
+            [alt]="'user.profilePic' | translate"
+          />
+        </div>
+        <div class="shared-post__details">
+          <strong>{{ shared.displayName }}</strong>
+          <span class="text-muted">{{ shared.timeStamp | date: 'short' }}</span>
+        </div>
       </div>
       @if (shared.message) {
-        <p>{{ shared.message }}</p>
+        <p class="paragraph--small u-margin-left-smallest">
+          {{ shared.message }}
+        </p>
       }
       @if (shared.pictures; as pictures) {
         @if (pictures.length) {
-          <app-post-gallery [pictures]="pictures" />
+          <app-post-gallery [isSharedPostPic]="true" [pictures]="pictures" />
         }
       }
     </div>
   }
-  @if (post().sharedPost?.iFrame || post().iFrame) {
-    <div style="height: 50vh; width: 100%" class="mb-2">
-      <iframe
-        class="mb-2 rounded iFrames-for-shared-post"
-        [src]="iframeUrl()"
-        width="100%"
-        height="100%"
-        title="Shared Video"
-        frameborder="0"
-        allow="
-          accelerometer;
-          autoplay;
-          clipboard-write;
-          encrypted-media;
-          gyroscope;
-          picture-in-picture;
-          web-share;
-        "
-        referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen
-        loading="lazy"
-      ></iframe>
-    </div>
+  @if (video(); as v) {
+    <app-post-video [video]="v" />
   }
   @if (post().pictures?.length) {
     <app-post-gallery [pictures]="post().pictures ?? []" />
