@@ -168,6 +168,7 @@ export class PostComposerComponent {
     this.attachments.update(attachments =>
       attachments.filter(item => item.id !== id),
     );
+    if (this.showVideoInput()) this.showVideoInput.set(false);
     this.attachmentError.set(null);
   }
 

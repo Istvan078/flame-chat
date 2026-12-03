@@ -1,4 +1,4 @@
-<div class="post-video">
+<div class="post-video" [class.post-video--shared]="isShared()">
   @if (playing()) {
     <iframe
       class="post-video__frame"

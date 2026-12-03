@@ -96,9 +96,10 @@ export class AuthService {
           this.isSuperAdmin.next(this.user.claims?.superAdmin);
           this.isAdmin.next(this.user.claims?.admin);
           this.userClaimsSubj.next(claims);
-          this.adminUsers.getUsers().subscribe((users: any) => {
-            this.adminUsers.usersSubject.next(users);
-          });
+          if (claims.admin || claims.superAdmin)
+            this.adminUsers.getUsers().subscribe((users: any) => {
+              this.adminUsers.usersSubject.next(users);
+            });
         } else {
           if (this.user.uid) {
             this.adminUsers.setCustomClaims(this.user.uid, this.defaultClaims);

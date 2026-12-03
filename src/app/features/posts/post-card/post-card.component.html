@@ -83,7 +83,7 @@
     </div>
   }
   @if (video(); as v) {
-    <app-post-video [video]="v" />
+    <app-post-video [isShared]="post().sharedPost" [video]="v" />
   }
   @if (post().pictures?.length) {
     <app-post-gallery [pictures]="post().pictures ?? []" />
@@ -100,11 +100,13 @@
       </div>
     }
     <div class="post-comments text-muted">
-      {{
-        'mainPage.feed.commentCount'
-          | translate
-            : { count: post().commentsCount ?? post().comments?.length ?? 0 }
-      }}
+      @if (post().commentsCount) {
+        {{
+          'mainPage.feed.commentCount'
+            | translate
+              : { count: post().commentsCount ?? post().comments?.length ?? 0 }
+        }}
+      }
       @if (sharesCount()) {
         {{ sharesCount() }} shares
       }

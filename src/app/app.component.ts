@@ -7,11 +7,13 @@ import {
   OnDestroy,
   OnInit,
 } from '@angular/core';
-import { Subscription } from 'rxjs';
+import { filter, Subscription } from 'rxjs';
+import { NavigationEnd, NavigationError, Router } from '@angular/router';
 import { SwUpdate } from '@angular/service-worker';
 import { MatDialog } from '@angular/material/dialog';
 import { PeopleStateService } from './features/people/people-state.service';
 import { TranslateService } from '@ngx-translate/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-root',
@@ -34,12 +36,14 @@ export class AppComponent implements OnInit, OnDestroy {
   private onDestroyRef = inject(DestroyRef);
   private base = inject(MessagesService);
   private utilService = inject(PeopleStateService);
+  private router = inject(Router);
 
   constructor(
     private swUpdate: SwUpdate,
     private translateService: TranslateService,
   ) {}
   ngOnInit(): void {
+    this.reloadOnChunkLoadError();
     const int = setInterval(() => {
       if (this.utilService.userProfile?.uid) {
         this.user = this.utilService.userProfile;
@@ -69,6 +73,33 @@ export class AppComponent implements OnInit, OnDestroy {
     );
   }
 
+  private reloadOnChunkLoadError() {
+    this.router.events
+      .pipe(
+        filter(
+          (e): e is NavigationError | NavigationEnd =>
+            e instanceof NavigationError || e instanceof NavigationEnd,
+        ),
+        takeUntilDestroyed(this.onDestroyRef),
+      )
+      .subscribe(e => {
+        if (e instanceof NavigationEnd) {
+          sessionStorage.removeItem('chunkReloadUrl');
+          return;
+        }
+        const message = String(e.error?.message ?? e.error);
+        if (
+          !/dynamically imported module|Importing a module script failed/i.test(
+            message,
+          )
+        )
+          return;
+        if (sessionStorage.getItem('chunkReloadUrl') === e.url) return;
+        sessionStorage.setItem('chunkReloadUrl', e.url);
+        location.assign(e.url);
+      });
+  }
+
   checkForVersionUpdate = () => {
     if (this.swUpdate.isEnabled) {
       this.swUpdate.checkForUpdate().then(isUpd => isUpd);
@@ -90,9 +121,10 @@ export class AppComponent implements OnInit, OnDestroy {
                 (uP: any) =>
                   uP.uid === this.utilService.forUserSubject.userProfile.uid,
               );
-              uProf.appVersion = '1.1.6';
-              console.log(``);
-              await this.peopleService.updateUserData(uProf, uProf.key);
+              await this.peopleService.updateUserData(
+                { appVersion: '1.1.6' },
+                uProf.key,
+              );
               profsSub.unsubscribe();
             });
           setTimeout(async () => {

@@ -6,12 +6,14 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import firebase from 'firebase/compat/app';
 import { FilesModalComponent } from 'src/app/shared/ui/files-modal/files-modal.component';
 import { Friends, UserClass } from './user.model';
+import { ProfilesService } from './profiles.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class PeopleService {
   private readonly injector = inject(EnvironmentInjector);
+  private readonly profiles = inject(ProfilesService);
 
   profilePicUrlSubject: Subject<string> = new Subject();
 
@@ -136,6 +138,7 @@ export class PeopleService {
   }
 
   addUserData(body: any) {
+    this.profiles.saveProfile(body.uid, body);
     return this.refUsers.push(body);
   }
 

@@ -13,6 +13,11 @@
     align-items: center;
   }
 
+  &__body {
+    background: $color-card;
+    padding: 1rem;
+  }
+
   &__footer {
     background: $color-card;
     padding: 1rem;

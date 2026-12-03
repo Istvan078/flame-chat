@@ -19,17 +19,12 @@ export class ConfirmationSheetComponent {
   @Input() confirmText = 'Megerősítés';
   @Input() cancelText = 'Mégse';
   @Input() post: Post | null = null;
-  @Input() textAreaPlaceholder = '';
-  textAreaValue = '';
 
   cancel() {
     return this.modalCtrl.dismiss(null, 'cancel');
   }
 
   confirm() {
-    return this.modalCtrl.dismiss(
-      { textAreaValue: this.textAreaValue },
-      'confirm',
-    );
+    return this.modalCtrl.dismiss(null, 'confirm');
   }
 }

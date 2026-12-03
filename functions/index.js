@@ -17,88 +17,102 @@ app.use(bodyParser.json());
 app.use(fileParser);
 app.use(cors({ origin: true }));
 
-const verifyToken = (req, res, next) => {
-  const idToken = req.headers.authorization;
-
-  admin
-    .auth()
-    .verifyIdToken(idToken)
-    .then(decodedToken => {
-      req.user = decodedToken;
-      next();
-    })
-    .catch(error => {
-      console.error('Hiba történt a token ellenőrzésekor:', error);
-      res.sendStatus(401);
-    });
+const verifyToken = async (req, res, next) => {
+  const header = req.headers.authorization ?? '';
+  const idToken = header.startsWith('Bearer ') ? header.slice(7) : header;
+  if (!idToken) return res.sendStatus(401);
+  try {
+    req.user = await admin.auth().verifyIdToken(idToken);
+  } catch (error) {
+    console.error('Hiba történt a token ellenőrzésekor:', error.code ?? error);
+    return res.sendStatus(401);
+  }
+  next();
 };
 
-app.post('/copySzimiRec', async (req, res) => {
+const isAdmin = user => user?.admin === true || user?.superAdmin === true;
+const isSuperAdmin = user => user?.superAdmin === true;
+
+const requireAdmin = (req, res, next) =>
+  isAdmin(req.user) ? next() : res.sendStatus(403);
+const requireSuperAdmin = (req, res, next) =>
+  isSuperAdmin(req.user) ? next() : res.sendStatus(403);
+
+const isValidUid = uid => typeof uid === 'string' && uid.length > 0;
+
+const normalizeClaims = claims => ({
+  basic: claims?.basic === true,
+  admin: claims?.admin === true,
+  superAdmin: claims?.superAdmin === true,
+});
+
+function canSetClaims(caller, targetUid, currentClaims, nextClaims) {
+  if (isSuperAdmin(caller)) return true;
+  const current = normalizeClaims(currentClaims);
+  const rolesUnchanged =
+    nextClaims.admin === current.admin &&
+    nextClaims.superAdmin === current.superAdmin;
+  if (isAdmin(caller)) return rolesUnchanged;
+  return (
+    targetUid === caller.uid &&
+    !currentClaims &&
+    !nextClaims.admin &&
+    !nextClaims.superAdmin
+  );
+}
+
+app.use(verifyToken);
+
+app.post('/setCustomClaims', async (req, res) => {
+  const { uid, claims } = req.body;
+  if (!isValidUid(uid)) return res.sendStatus(400);
   try {
-    const bucket = admin.storage().bucket();
-    const sourcePath = req.body.sourcePath; // pl. szimi-audio-saved/xy.m4a
-    const destinationPath = req.body.destinationPath; // pl. uj-mappa/xy.m4a
-    const file = await bucket
-      .file(sourcePath)
-      .copy(bucket.file(destinationPath));
-    await admin.storage().bucket().file(sourcePath).delete();
-    res.json({
-      message:
-        'Fajl sikeres masolasa ide: ' +
-        destinationPath +
-        ', Torolve: ' +
-        sourcePath,
-      file,
-    });
-  } catch (err) {
-    res.json({ message: err.message });
+    const target = await admin.auth().getUser(uid);
+    const nextClaims = normalizeClaims(claims);
+    if (!canSetClaims(req.user, uid, target.customClaims, nextClaims))
+      return res.sendStatus(403);
+    await admin.auth().setCustomUserClaims(uid, nextClaims);
+    console.log('Felhasználó claimsek sikeresen beállítva.');
+    res.json({ message: 'OK' });
+  } catch (error) {
+    console.error('Hiba történt a felhasználó claimsek beállításakor:', error);
+    res.sendStatus(error.code === 'auth/user-not-found' ? 404 : 500);
   }
 });
 
-app.post('/setCustomClaims', verifyToken, (req, res) => {
-  const { uid, claims } = req.body;
-  admin
-    .auth()
-    .setCustomUserClaims(uid, claims)
-    .then(() => {
-      console.log('Felhasználó claimsek sikeresen beállítva.');
-      res.json({ message: 'OK' });
-    })
-    .catch(error => {
-      console.error(
-        'Hiba történt a felhasználó claimsek beállításakor:',
-        error,
-      );
-      res.sendStatus(500);
-    });
-});
-
-app.post('/setUserProfile', (req, res) => {
+app.post('/setUserProfile', requireSuperAdmin, async (req, res) => {
   const { uid, displayName, profilePicture, phoneNumber, email } = req.body;
-  admin
-    .auth()
-    .updateUser(uid, {
-      displayName: displayName,
+  if (!isValidUid(uid)) return res.sendStatus(400);
+  const updates = Object.fromEntries(
+    Object.entries({
+      displayName,
       photoURL: profilePicture,
-      phoneNumber: phoneNumber,
-      email: email,
-    })
-    .then(userRec => {
-      res.json({ message: 'Sikeres profil módosítás!', uid: uid });
-    })
-    .catch(err => console.error(err));
+      phoneNumber,
+      email,
+    }).filter(([, value]) => typeof value === 'string' && value !== ''),
+  );
+  try {
+    await admin.auth().updateUser(uid, updates);
+    res.json({ message: 'Sikeres profil módosítás!', uid });
+  } catch (err) {
+    console.error(err);
+    res.sendStatus(500);
+  }
 });
 
-app.post('/deleteUser', (req, res) => {
+app.post('/deleteUser', requireSuperAdmin, async (req, res) => {
   const { uid } = req.body;
-  admin
-    .auth()
-    .deleteUser(uid)
-    .then(() => res.json({ message: 'Felhasználó sikeresen törölve!' }))
-    .catch(err => console.error(err));
+  if (!isValidUid(uid)) return res.sendStatus(400);
+  try {
+    await admin.auth().deleteUser(uid);
+    res.json({ message: 'Felhasználó sikeresen törölve!' });
+  } catch (err) {
+    console.error(err);
+    res.sendStatus(500);
+  }
 });
 
-app.get('/users', verifyToken, (req, res) => {
+app.get('/users', requireAdmin, (req, res) => {
   admin
     .auth()
     .listUsers()
@@ -120,8 +134,9 @@ app.get('/users', verifyToken, (req, res) => {
     });
 });
 
-app.get('/users/:uid/claims', verifyToken, (req, res) => {
+app.get('/users/:uid/claims', (req, res) => {
   const { uid } = req.params;
+  if (uid !== req.user.uid && !isAdmin(req.user)) return res.sendStatus(403);
   admin
     .auth()
     .getUser(uid)

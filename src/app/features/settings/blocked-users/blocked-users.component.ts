@@ -5,6 +5,7 @@ import { PeopleStateService } from '../../people/people-state.service';
 import { PeopleService } from '../../people/people.service';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { UserClass } from '../../people/user.model';
+import { ProfilesService } from '../../people/profiles.service';
 
 @Component({
   selector: 'app-blocked-users',
@@ -16,6 +17,7 @@ export class BlockedUsersComponent implements OnInit {
   private readonly peopleState = inject(PeopleStateService);
   private readonly peopleService = inject(PeopleService);
   private readonly toastService = inject(ToastService);
+  private readonly profiles = inject(ProfilesService);
   blockedUids: string[] = [];
   blockedUsers: UserClass[] = [];
   userProfile: UserClass = new UserClass();
@@ -43,6 +45,9 @@ export class BlockedUsersComponent implements OnInit {
         { blockedPeople: this.blockedUids },
         this.userProfile.key,
       );
+      this.profiles.saveProfile(this.userProfile.uid, {
+        blockedPeople: this.blockedUids,
+      });
       this.blockedUsers = this.blockedUsers.filter(u => u.uid !== uid);
       this.userProfile.blockedPeople = this.blockedUids;
       const forUserSubject = this.peopleState.forUserSubject;

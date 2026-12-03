@@ -84,8 +84,10 @@
 
   .shared-post {
     border: 1px solid rgba($color-primary, 0.15);
-    border-radius: 1rem;
-
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
     &__header {
       display: flex;
       align-items: center;

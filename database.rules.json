@@ -1,15 +1,38 @@
 {
   "rules": {
-    ".read": "auth.uid !== null",
-    ".write": "auth.uid !== null",
+    "users": {
+      ".read": "auth != null",
+      "$userKey": {
+        ".write": "auth != null && (data.child('uid').val() === auth.uid || (!data.exists() && newData.child('uid').val() === auth.uid) || auth.token.admin === true || auth.token.superAdmin === true)",
+        "uid": {
+          ".validate": "newData.val() === data.val() || (!data.exists() && newData.val() === auth.uid)"
+        },
+        "claims": {
+          ".validate": "auth.token.superAdmin === true"
+        },
+        "blockedFromApp": {
+          ".validate": "auth.token.admin === true || auth.token.superAdmin === true"
+        },
+        "friends": {
+          ".indexOn": ["newMessSentTime"],
+          "$friendKey": {
+            ".write": "auth != null && root.child('users/' + $friendKey + '/uid').val() === auth.uid",
+            ".validate": "root.child('users/' + $userKey + '/uid').val() === auth.uid || auth.token.admin === true || auth.token.superAdmin === true || ((newData.child('areFriends').val() === false || (data.exists() && newData.child('areFriends').val() === data.child('areFriends').val())) && (!newData.child('friendId').exists() || newData.child('friendId').val() === auth.uid) && (!newData.child('friendKey').exists() || newData.child('friendKey').val() === $friendKey))"
+          }
+        }
+      }
+    },
     "chats": {
-      "$userId": {
-        "$friendId": {
+      "$userKey": {
+        "$friendKey": {
+          ".read": "auth != null && (root.child('users/' + $userKey + '/uid').val() === auth.uid || root.child('users/' + $friendKey + '/uid').val() === auth.uid)",
+          ".write": "auth != null && (root.child('users/' + $userKey + '/uid').val() === auth.uid || root.child('users/' + $friendKey + '/uid').val() === auth.uid)",
           ".indexOn": [
             "message/timeStamp",
             "participants/2",
             "message/senderId_receiverId",
             "message/seen",
+            "message/status",
             "key"
           ]
         }

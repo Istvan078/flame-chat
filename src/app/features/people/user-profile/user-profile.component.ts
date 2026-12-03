@@ -4,6 +4,7 @@ import {
   AfterViewInit,
   Component,
   ElementRef,
+  inject,
   OnDestroy,
   OnInit,
   ViewChild,
@@ -19,6 +20,7 @@ import { PeopleStateService } from 'src/app/features/people/people-state.service
 import { FilesModalComponent } from '../../../shared/ui/files-modal/files-modal.component';
 import { TranslateService } from '@ngx-translate/core';
 import { SharedModule } from '../../../shared/shared.module';
+import { ProfilesService } from '../profiles.service';
 
 @Component({
   selector: 'app-user-profile',
@@ -28,6 +30,7 @@ import { SharedModule } from '../../../shared/shared.module';
   imports: [SharedModule],
 })
 export class UserProfileComponent implements AfterViewInit, OnInit, OnDestroy {
+  private readonly profiles = inject(ProfilesService);
   @ViewChild('f') form!: NgForm;
   @ViewChild('profilePic')
   chosenProfPicFromUploads!: ElementRef<HTMLImageElement>;
@@ -166,7 +169,18 @@ export class UserProfileComponent implements AfterViewInit, OnInit, OnDestroy {
       });
     })
       .then(async res => {
-        await this.base.updateUserData(this.userProf, this.userProf.key);
+        const editedFields: Partial<UserClass> = {
+          surname: this.userProf.surname,
+          firstname: this.userProf.firstname,
+          displayName: this.userProf.displayName,
+          birthDate: this.userProf.birthDate,
+          gender: this.userProf.gender,
+          profilePicture: this.userProf.profilePicture,
+          age: this.userProf.age,
+        };
+        if (this.registeredWithPhone) editedFields.email = this.userProf.email;
+        await this.base.updateUserData(editedFields, this.userProf.key);
+        this.profiles.saveProfile(this.userProf.uid, editedFields);
         if (this.userProf.displayName) {
           this.utilityService.forUserSubject.userProfile = this.userProf;
           this.utilityService.userSubject.next(
@@ -321,6 +335,7 @@ export class UserProfileComponent implements AfterViewInit, OnInit, OnDestroy {
       { profilePicture: picUrl },
       this.userProf.key,
     );
+    this.profiles.saveProfile(this.userProf.uid, { profilePicture: picUrl });
     console.log('sikeres update');
   }
 

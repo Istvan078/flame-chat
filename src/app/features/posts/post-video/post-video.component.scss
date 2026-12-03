@@ -6,6 +6,12 @@
   overflow: hidden;
   background: #000;
 
+  &--shared {
+    filter: brightness(0.6);
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+
   &__frame,
   &__facade {
     position: absolute;

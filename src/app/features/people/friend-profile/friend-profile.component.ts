@@ -1,5 +1,11 @@
 import { PeopleService } from 'src/app/features/people/people.service';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import {
+  Component,
+  inject,
+  OnDestroy,
+  OnInit,
+  ViewChild,
+} from '@angular/core';
 import { MatPaginator, MatPaginatorIntl } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -8,6 +14,7 @@ import { UserClass } from 'src/app/features/people/user.model';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { PeopleStateService } from 'src/app/features/people/people-state.service';
 import { SharedModule } from '../../../shared/shared.module';
+import { ProfilesService } from '../profiles.service';
 
 @Component({
   selector: 'app-friend-profile',
@@ -17,6 +24,7 @@ import { SharedModule } from '../../../shared/shared.module';
   imports: [SharedModule],
 })
 export class FriendProfileComponent implements OnInit, OnDestroy {
+  private readonly profiles = inject(ProfilesService);
   @ViewChild(MatPaginator, { static: false }) paginator!: MatPaginator;
   friendProfile: UserClass = new UserClass();
   friendProfileSubscription!: Subscription;
@@ -157,7 +165,13 @@ export class FriendProfileComponent implements OnInit, OnDestroy {
       !userProf.blockedPeople?.includes(this.friendProfile.uid)
     )
       userProf.blockedPeople = [this.friendProfile.uid];
-    this.base.updateUserData(userProf, userProf.key);
+    this.base.updateUserData(
+      { blockedPeople: userProf.blockedPeople },
+      userProf.key,
+    );
+    this.profiles.saveProfile(userProf.uid, {
+      blockedPeople: userProf.blockedPeople,
+    });
     this.router.navigate(['/']);
   }
 

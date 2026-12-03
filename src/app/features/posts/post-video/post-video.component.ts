@@ -13,6 +13,7 @@ import {
   youtubeEmbedUrl,
   youtubeThumbUrl,
 } from 'src/app/shared/utils/parse-link';
+import { SharedPost } from '../models/post.model';
 
 @Component({
   selector: 'app-post-video',
@@ -26,6 +27,8 @@ export class PostVideoComponent {
 
   readonly video = input.required<PostVideo>();
   readonly playing = signal(false);
+
+  readonly isShared = input<SharedPost | undefined>();
 
   readonly thumbUrl = computed(() => youtubeThumbUrl(this.video().videoId));
   readonly embedUrl = computed(() =>

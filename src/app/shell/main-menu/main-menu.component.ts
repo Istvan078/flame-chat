@@ -1,5 +1,5 @@
 import { PeopleService } from 'src/app/features/people/people.service';
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { TranslateService } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
@@ -10,6 +10,7 @@ import { AuthService } from 'src/app/core/session/auth.service';
 import { ModalController } from '@ionic/angular';
 import { ConfirmationSheetComponent } from 'src/app/shared/components/confirmation-sheet/confirmation-sheet.component';
 import { ToastService } from 'src/app/shared/services/toast.service';
+import { ProfilesService } from 'src/app/features/people/profiles.service';
 
 @Component({
   selector: 'app-main-menu',
@@ -18,6 +19,7 @@ import { ToastService } from 'src/app/shared/services/toast.service';
   standalone: false,
 })
 export class MainMenuComponent implements OnInit {
+  private readonly profiles = inject(ProfilesService);
   userProfile = new UserClass();
   lang = '';
   constructor(
@@ -90,6 +92,9 @@ export class MainMenuComponent implements OnInit {
         { visibility: this.userProfile.visibility },
         this.userProfile.key,
       );
+      this.profiles.saveProfile(this.userProfile.uid, {
+        visibility: this.userProfile.visibility,
+      });
       await this.toastService.show(
         this.translateService.instant('menu.visibilityUpdated'),
         'success',

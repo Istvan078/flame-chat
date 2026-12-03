@@ -18,69 +18,69 @@
     </ion-input>
   </div>
 
-  @if (showVideoInput()) {
-    <div class="video-link">
-      <ion-input
-        type="url"
-        inputmode="url"
-        [attr.aria-label]="'mainPage.composer.video' | translate"
-        [value]="videoLink()"
-        [readonly]="publishing()"
-        [placeholder]="'mainPage.composer.videoPlaceholder' | translate"
-        (ionInput)="videoLink.set($event.detail.value ?? '')"
-      ></ion-input>
+  <div class="post-feed__body">
+    @if (showVideoInput() && !attachments().length) {
+      <div class="video-link">
+        <ion-input
+          type="url"
+          inputmode="url"
+          [attr.aria-label]="'mainPage.composer.video' | translate"
+          [value]="videoLink()"
+          [readonly]="publishing()"
+          [placeholder]="'mainPage.composer.videoPlaceholder' | translate"
+          (ionInput)="videoLink.set($event.detail.value ?? '')"
+        ></ion-input>
+        @if (videoLinkInvalid()) {
+          <p class="post-attachments__error">
+            {{ 'mainPage.composer.videoInvalid' | translate }}
+          </p>
+        }
+        @if (video(); as v) {
+          <div class="video-link__preview">
+            <app-post-video [video]="v" />
+            <button
+              type="button"
+              class="post-attachments__remove"
+              aria-label="Remove video"
+              (click)="removeVideo()"
+            >
+              <ion-icon name="close-outline"></ion-icon>
+            </button>
+          </div>
+        }
+      </div>
+    }
 
-      @if (videoLinkInvalid()) {
-        <p class="post-attachments__error">
-          {{ 'mainPage.composer.videoInvalid' | translate }}
-        </p>
-      }
-
-      @if (video(); as v) {
-        <div class="video-link__preview">
-          <app-post-video [video]="v" />
-          <button
-            type="button"
-            class="post-attachments__remove"
-            aria-label="Remove video"
-            (click)="removeVideo()"
-          >
-            <ion-icon name="close-outline"></ion-icon>
-          </button>
-        </div>
-      }
-    </div>
-  }
-
-  @if (attachments().length > 0) {
-    <div class="post-attachments">
-      @for (attachment of attachments(); track attachment.id) {
-        <div class="post-attachments__item">
-          <img
-            class="post-attachments__image"
-            [src]="attachment.previewUrl"
-            alt="Selected image"
-          />
-          <button
-            type="button"
-            class="post-attachments__remove"
-            aria-label="Remove image"
-            (click)="removeImage(attachment.id)"
-          >
-            <ion-icon name="close-outline"></ion-icon>
-          </button>
-        </div>
-      }
-    </div>
-    <span class="post-attachments__counter">
-      {{ attachments().length }}/{{ maxImages }} images selected
-    </span>
-  }
-  @if (attachmentError(); as error) {
-    <p class="post-attachments__error">
-      {{ error }}
-    </p>
-  }
+    @if (attachments().length > 0) {
+      <div class="post-attachments">
+        @for (attachment of attachments(); track attachment.id) {
+          <div class="post-attachments__item">
+            <img
+              class="post-attachments__image"
+              [src]="attachment.previewUrl"
+              alt="Selected image"
+            />
+            <button
+              type="button"
+              class="post-attachments__remove"
+              aria-label="Remove image"
+              (click)="removeImage(attachment.id)"
+            >
+              <ion-icon name="close-outline"></ion-icon>
+            </button>
+          </div>
+        }
+      </div>
+      <span class="post-attachments__counter">
+        {{ attachments().length }}/{{ maxImages }} images selected
+      </span>
+    }
+    @if (attachmentError(); as error) {
+      <p class="post-attachments__error">
+        {{ error }}
+      </p>
+    }
+  </div>
 
   <div class="post-feed__footer">
     <button

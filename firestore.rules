@@ -76,6 +76,34 @@ service cloud.firestore {
       allow write: if isOwner(reactionId);
     }
 
+    // PROFILES
+    // A mezőlisták egyezzenek a profile.model.ts-ben lévőkkel.
+    function isValidPublicProfile(data) {
+      return data.keys().hasOnly(['displayName', 'profilePicture', 'gender', 'visibility'])
+        && (!('displayName' in data) || data.displayName is string)
+        && (!('profilePicture' in data) || data.profilePicture is string)
+        && (!('gender' in data) || data.gender is string)
+        && (!('visibility' in data) || data.visibility is bool);
+    }
+
+    function isValidPrivateProfile(data) {
+      return data.keys().hasOnly(['surname', 'firstname', 'email', 'phoneNumber', 'birthDate', 'blockedPeople'])
+        && (!('blockedPeople' in data) || data.blockedPeople is list);
+    }
+
+    match /profiles/{uid} {
+      allow read: if isSignedIn();
+      allow create, update: if isOwner(uid)
+        && isValidPublicProfile(request.resource.data);
+
+      match /private/{docId} {
+        allow read: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && docId == 'info'
+          && isValidPrivateProfile(request.resource.data);
+      }
+    }
+
     // DEFAULT: DENY ACCESS
     match /{document=**} {
       allow read, write: if false;

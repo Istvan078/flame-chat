@@ -3,8 +3,10 @@ import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import {
   provideHttpClient,
+  withInterceptors,
   withInterceptorsFromDi,
 } from '@angular/common/http';
+import { authTokenInterceptor } from './core/http/auth-token.interceptor';
 
 import {
   NgbModalModule,
@@ -13,7 +15,6 @@ import {
 } from '@ng-bootstrap/ng-bootstrap';
 
 import { AppComponent } from './app.component';
-import { NavComponent } from './shell/nav/nav.component';
 import { ClassPipe } from './shared/pipes/class.pipe';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { UsersComponent } from './features/admin/users/users.component';
@@ -37,7 +38,6 @@ import { DividerComponent } from 'src/app/shared/components/divider/divider.comp
 @NgModule({
   declarations: [
     AppComponent,
-    NavComponent,
     ClassPipe,
     UsersComponent,
     LocationComponent,
@@ -77,7 +77,10 @@ import { DividerComponent } from 'src/app/shared/components/divider/divider.comp
   ],
   providers: [
     NgbTooltipConfig,
-    provideHttpClient(withInterceptorsFromDi()),
+    provideHttpClient(
+      withInterceptorsFromDi(),
+      withInterceptors([authTokenInterceptor]),
+    ),
     provideIonicAngular(),
   ],
 })

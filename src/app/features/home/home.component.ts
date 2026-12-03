@@ -569,11 +569,10 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   // }
 
   setDefaultProfilePic() {
-    this.userProfiles.map(uP => {
+    this.userProfiles.forEach(uP => {
       if (!uP.profilePicture) {
         uP.profilePicture =
           'https://img.freepik.com/free-vector/user-blue-gradient_78370-4692.jpg?t=st=1718095085~exp=1718098685~hmac=dabbb0cd71b6a040cd9dd79f125a765c55fa19402edc1701c52abf887aadfb05&w=1060';
-        this.base.updateUserData({ profilePicture: uP.profilePicture }, uP.key);
       }
     });
   }
