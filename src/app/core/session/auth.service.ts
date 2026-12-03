@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { AngularFireAuth } from '@angular/fire/compat/auth';
 import {
   FacebookAuthProvider,
@@ -14,13 +14,16 @@ import { AdminUsersService } from 'src/app/features/admin/admin-users.service';
 import { PushNotificationsService } from 'src/app/features/notifications/push-notifications.service';
 import { SessionStateService } from './session-state.service';
 import { NavController } from '@ionic/angular';
-
-// import  {NotificationsScript}  from '../utils/notifications';
+import { PresenceService } from 'src/app/features/presence/presence.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
+  private readonly presence = inject(PresenceService);
+
+  private presenceUid: string | null = null;
+
   defaultClaims: {} = { basic: true, admin: false, superAdmin: false };
 
   isSuperAdmin: BehaviorSubject<boolean> = new BehaviorSubject(false);
@@ -68,6 +71,7 @@ export class AuthService {
     private navCtrl: NavController,
   ) {
     this.isLoggedIn().subscribe((user: any) => {
+      this.syncPresence(user?.emailVerified ? user.uid : null);
       if (user) {
         this.user = user;
         this.getIdToken(user);
@@ -153,6 +157,16 @@ export class AuthService {
     });
   }
 
+  private syncPresence(uid: string | null): void {
+    if (this.presenceUid === uid) return;
+    if (this.presenceUid) {
+      void this.presence.stop().catch(Error);
+    }
+    this.presenceUid = uid;
+
+    if (uid) this.presence.start(uid);
+  }
+
   createUserWithEmAndPa(email: string, password: string) {
     return this.aFireAuth.createUserWithEmailAndPassword(email, password);
   }
@@ -188,8 +202,30 @@ export class AuthService {
     return this.aFireAuth.signInWithEmailAndPassword(email, password);
   }
 
+  private async stopPresenceBeforeSignOut(): Promise<void> {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    this.presenceUid = null;
+
+    try {
+      await Promise.race([
+        this.presence.stop(),
+        new Promise<never>((_, rej) => {
+          timer = setTimeout(() => {
+            rej(new Error('Presence cleanup timed out.'));
+          }, 2000);
+        }),
+      ]);
+    } catch (err: any) {
+      throw new Error('Presence cleanup failed: ' + err?.message);
+    } finally {
+      if (timer !== undefined) clearTimeout(timer);
+    }
+  }
+
   async signOut() {
     this.isUserReadySubj.next(false);
+    await this.stopPresenceBeforeSignOut();
     await this.aFireAuth.signOut();
     await this.navCtrl.navigateRoot('/auth/login', {
       animated: false,

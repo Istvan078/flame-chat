@@ -114,7 +114,8 @@
     <aside class="right-sidebar">
       <!-- ONLINE FRIENDS SECTION -->
       <section class="online-friends-section">
-        <div class="online-friends-section__header">
+        <app-online-friends (messageClick)="openOnlineFriend($event)" />
+        <!-- <div class="online-friends-section__header">
           <span class="dot--green"></span>
           <h3 class="heading-tertiary">
             {{ 'mainPage.onlineFriends' | translate }}
@@ -198,7 +199,7 @@
               ></ion-icon>
             </button>
           </div>
-        </div>
+        </div> -->
       </section>
 
       <!-- FRIEND SUGGESTIONS SECTION -->

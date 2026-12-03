@@ -367,72 +367,79 @@
   }
 
   .online-friends-section {
-    background: $color-card;
-    border-radius: 1rem;
+    min-width: 0;
     margin-left: 3rem;
-    padding: 0.5rem 0 1rem 0;
-
-    &__header {
-      display: flex;
-      gap: 1rem;
-      align-items: center;
-      margin-left: 2rem;
-
-      @include respond(phone) {
-        margin: 0 0 0.8rem;
-      }
-    }
-
-    &__content {
-      .online-friend {
-        @include respond(phone) {
-          display: grid;
-          justify-items: center;
-          text-align: center;
-          grid-template-columns: minmax(0, 1fr);
-          gap: 0.4rem;
-        }
-        &__status {
-          @include respond(phone) {
-            display: none;
-          }
-        }
-        &__avatar {
-          @include respond(phone) {
-            position: relative;
-            width: 5.2rem;
-            overflow: visible;
-            img {
-              border-radius: 50%;
-            }
-            &::after {
-              content: '';
-              position: absolute;
-              bottom: 1px;
-              right: 1px;
-              width: 12px;
-              height: 12px;
-              border: 2px solid white;
-              border-radius: 50%;
-              background: $color-light-green;
-            }
-          }
-        }
-      }
-      @include respond(phone) {
-        margin: 0;
-        grid-template-columns: none;
-        grid-auto-flow: column;
-        grid-auto-columns: clamp(5.6rem, 17dvw, 9.2rem);
-        gap: 0.8rem;
-        overflow-x: auto;
-      }
-    }
 
     @include respond(phone) {
       margin: 0;
-      background: transparent;
     }
+
+    // background: $color-card;
+    // border-radius: 1rem;
+    // margin-left: 3rem;
+    // padding: 0.5rem 0 1rem 0;
+
+    // &__header {
+    //   display: flex;
+    //   gap: 1rem;
+    //   align-items: center;
+    //   margin-left: 2rem;
+
+    //   @include respond(phone) {
+    //     margin: 0 0 0.8rem;
+    //   }
+    // }
+
+    // &__content {
+    //   .online-friend {
+    //     @include respond(phone) {
+    //       display: grid;
+    //       justify-items: center;
+    //       text-align: center;
+    //       grid-template-columns: minmax(0, 1fr);
+    //       gap: 0.4rem;
+    //     }
+    //     &__status {
+    //       @include respond(phone) {
+    //         display: none;
+    //       }
+    //     }
+    //     &__avatar {
+    //       @include respond(phone) {
+    //         position: relative;
+    //         width: 5.2rem;
+    //         overflow: visible;
+    //         img {
+    //           border-radius: 50%;
+    //         }
+    //         &::after {
+    //           content: '';
+    //           position: absolute;
+    //           bottom: 1px;
+    //           right: 1px;
+    //           width: 12px;
+    //           height: 12px;
+    //           border: 2px solid white;
+    //           border-radius: 50%;
+    //           background: $color-light-green;
+    //         }
+    //       }
+    //     }
+    //   }
+    //   @include respond(phone) {
+    //     margin: 0;
+    //     grid-template-columns: none;
+    //     grid-auto-flow: column;
+    //     grid-auto-columns: clamp(5.6rem, 17dvw, 9.2rem);
+    //     gap: 0.8rem;
+    //     overflow-x: auto;
+    //   }
+    // }
+
+    // @include respond(phone) {
+    //   margin: 0;
+    //   background: transparent;
+    // }
   }
 
   .friend-suggestions-section {

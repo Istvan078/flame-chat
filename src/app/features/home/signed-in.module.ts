@@ -7,6 +7,7 @@ import { signedInRoutes } from '../../signed-in.routes';
 import { PostCardComponent } from '../posts/post-card/post-card.component';
 import { PostFeedComponent } from '../posts/post-feed/post-feed.component';
 import { PostComposerComponent } from '../posts/post-composer/post-composer.component';
+import { OnlineFriendsComponent } from '../presence/components/online-friends/online-friends.component';
 
 // HA NINCS DISPLAYNAME A USERNEK NEM LÉPHET BE A CHAT ÚTVONALRA //
 // Visszanavigálom profillétrehozó felületre
@@ -28,6 +29,7 @@ import { PostComposerComponent } from '../posts/post-composer/post-composer.comp
     PostCardComponent,
     PostFeedComponent,
     PostComposerComponent,
+    OnlineFriendsComponent,
   ],
   exports: [],
 })

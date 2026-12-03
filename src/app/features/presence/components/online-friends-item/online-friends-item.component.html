@@ -1,0 +1,41 @@
+<button
+  type="button"
+  class="online-friend"
+  (click)="openChat()"
+  [attr.aria-label]="
+    'mainPage.onlineFriendsUi.message'
+      | translate: { name: friend().displayName }
+  "
+>
+  <div class="online-friend__avatar">
+    @if (friend().profilePicture && failedPhoto() !== friend().profilePicture) {
+      <img
+        [src]="friend().profilePicture"
+        alt=""
+        loading="lazy"
+        decoding="async"
+        (error)="failedPhoto.set(friend().profilePicture)"
+      />
+    } @else {
+      <span class="online-friend__initials">
+        {{ initials() }}
+      </span>
+    }
+
+    <span class="online-friend__dot"></span>
+  </div>
+
+  <div class="online-friend__body">
+    <h4 class="online-friend__name">
+      {{ friend().displayName }}
+    </h4>
+
+    <span class="online-friend__status">
+      {{ 'mainPage.onlineFriendsUi.onlineNow' | translate }}
+    </span>
+  </div>
+
+  <span class="online-friend__message">
+    <ion-icon name="chatbubble-ellipses-outline" aria-hidden="true"></ion-icon>
+  </span>
+</button>

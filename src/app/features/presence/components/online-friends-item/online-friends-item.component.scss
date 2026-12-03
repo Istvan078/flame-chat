@@ -1,0 +1,138 @@
+@use 'src/styles/_styles.scss' as *;
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.online-friend {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.2rem;
+
+  width: 100%;
+  padding: 0.8rem;
+  border-radius: 1.2rem;
+
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+
+  transition: background-color 0.2s ease;
+
+  @media (hover: hover) {
+    &:hover {
+      background: rgba(117, 20, 130, 0.05);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid #751482;
+    outline-offset: 2px;
+  }
+
+  &__avatar {
+    position: relative;
+    width: 4.8rem;
+    aspect-ratio: 1;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+  }
+
+  &__initials {
+    display: grid;
+    place-items: center;
+
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+
+    background: #eee5f3;
+    color: #751482;
+    font-size: 1.6rem;
+    font-weight: 600;
+  }
+
+  &__dot {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+
+    width: 1.4rem;
+    aspect-ratio: 1;
+    border: 2px solid $color-card;
+    border-radius: 50%;
+    background: #42b76a;
+  }
+
+  &__body {
+    min-width: 0;
+  }
+
+  &__name {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #21182e;
+
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  &__status {
+    display: block;
+    margin-top: 0.3rem;
+    color: #32965b;
+    font-size: 1.2rem;
+  }
+
+  &__message {
+    display: grid;
+    place-items: center;
+
+    width: 4.4rem;
+    aspect-ratio: 1;
+    border-radius: 1.2rem;
+
+    background: rgba(117, 20, 130, 0.07);
+    color: #751482;
+
+    ion-icon {
+      font-size: 2rem;
+    }
+  }
+
+  @include respond(phone) {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem;
+
+    &__avatar {
+      width: 5.6rem;
+    }
+
+    &__body {
+      width: 100%;
+      text-align: center;
+    }
+
+    &__name {
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+
+    &__message,
+    &__status {
+      display: none;
+    }
+  }
+}

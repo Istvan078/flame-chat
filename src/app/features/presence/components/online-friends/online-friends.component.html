@@ -1,0 +1,72 @@
+<div class="online-friends">
+  <header class="online-friends__header">
+    <span class="online-friends__dot"></span>
+
+    <h3 class="heading-tertiary">
+      {{ 'mainPage.onlineFriends' | translate }}
+    </h3>
+
+    <span class="online-friends__count">
+      {{ state.onlineCount() }}
+    </span>
+
+    @if (canShowAll()) {
+      <button
+        type="button"
+        class="online-friends__view-all"
+        (click)="toggleShowAll()"
+        [attr.aria-expanded]="showAll()"
+      >
+        {{
+          (showAll() ? 'mainPage.onlineFriendsUi.showLess' : 'mainPage.viewAll')
+            | translate
+        }}
+      </button>
+    }
+  </header>
+
+  <div class="online-friends__content">
+    @if (friendshipState.error()) {
+      <p class="online-friends__info">
+        {{ 'mainPage.onlineFriendsUi.error' | translate }}
+      </p>
+    } @else {
+      @if (visibleFriends().length) {
+        <div class="online-friends__list">
+          @for (friend of visibleFriends(); track friend.uid) {
+            <app-online-friend-item
+              [friend]="friend"
+              (messageClick)="messageClick.emit($event)"
+            />
+          }
+        </div>
+      }
+
+      @if (loading()) {
+        <p class="online-friends__info" role="status">
+          {{ 'mainPage.onlineFriendsUi.loading' | translate }}
+        </p>
+      } @else if (!state.onlineCount() && !hasUnavailable()) {
+        <p class="online-friends__info">
+          {{ 'mainPage.onlineFriendsUi.empty' | translate }}
+        </p>
+      }
+
+      @if (hasUnavailable()) {
+        <button
+          type="button"
+          class="online-friends__retry"
+          (click)="state.retryUnavailable()"
+        >
+          {{ 'mainPage.onlineFriendsUi.retry' | translate }}
+        </button>
+      }
+
+      @if (hasMissingProfiles()) {
+        <p class="online-friends__info">
+          {{ 'mainPage.onlineFriendsUi.profileError' | translate }}
+        </p>
+      }
+    }
+  </div>
+</div>

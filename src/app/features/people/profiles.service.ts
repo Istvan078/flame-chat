@@ -9,6 +9,7 @@ import {
   PRIVATE_PROFILE_FIELDS,
   ProfileFields,
   PUBLIC_PROFILE_FIELDS,
+  PublicProfile,
 } from './profile.model';
 
 @Injectable({
@@ -47,6 +48,14 @@ export class ProfilesService {
       this.injector,
       () => this.fireStore.doc(path).ref,
     );
+  }
+
+  async getPublicProfile(uid: string): Promise<PublicProfile | null> {
+    const snapshot = await this.docRef(`profiles/${uid}`).get({
+      source: 'server',
+    });
+    if (!snapshot.exists) return null;
+    return snapshot.data() as PublicProfile;
   }
 }
 

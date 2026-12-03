@@ -104,6 +104,59 @@ service cloud.firestore {
       }
     }
 
+    match /friendships/{friendshipId} {
+      function isParticipant() {
+        return request.auth != null
+          && request.auth.uid in resource.data.members;
+      }
+
+      function isValidRequest() {
+        let d = request.resource.data;
+
+        return d.keys().hasAll([
+            'members',
+            'requestedBy',
+            'status',
+            'createdAt'
+          ])
+          && d.keys().hasOnly([
+            'members',
+            'requestedBy',
+            'status',
+            'createdAt'
+          ])
+          && d.members is list
+          && d.members.size() == 2
+          && d.members[0] is string
+          && d.members[1] is string
+          && d.members[0].matches('^[A-Za-z0-9]+$')
+          && d.members[1].matches('^[A-Za-z0-9]+$')
+          && d.members[0] < d.members[1]
+          && friendshipId ==
+            d.members[0] + '_' + d.members[1]
+          && request.auth.uid in d.members
+          && d.requestedBy == request.auth.uid
+          && d.status == 'pending'
+          && d.createdAt == request.time;
+      }
+
+      allow read: if isParticipant();
+
+      allow create: if request.auth != null
+        && isValidRequest();
+
+      allow update: if isParticipant()
+        && resource.data.status == 'pending'
+        && resource.data.requestedBy != request.auth.uid
+        && request.resource.data.status == 'accepted'
+        && request.resource.data.acceptedAt == request.time
+        && request.resource.data.diff(resource.data)
+          .affectedKeys()
+          .hasOnly(['status', 'acceptedAt']);
+
+      allow delete: if isParticipant();
+}
+
     // DEFAULT: DENY ACCESS
     match /{document=**} {
       allow read, write: if false;

@@ -1,0 +1,100 @@
+@use 'src/styles/_styles.scss' as *;
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.online-friends {
+  display: grid;
+  gap: 1.2rem;
+  min-width: 0;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+
+    h3 {
+      margin: 0;
+    }
+  }
+
+  &__dot {
+    flex-shrink: 0;
+    width: 0.9rem;
+    aspect-ratio: 1;
+    background: #42b76a;
+    border-radius: 50%;
+  }
+
+  &__count {
+    padding: 0.3rem 0.8rem;
+    border-radius: 2rem;
+
+    background: rgba(66, 183, 106, 0.12);
+    color: #26864c;
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+
+  &__view-all,
+  &__retry {
+    background: transparent;
+    color: #751482;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 4.4rem;
+  }
+
+  &__view-all {
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  &__content {
+    min-width: 0;
+    padding: 0.5rem;
+    border-radius: 1.5rem;
+    background: $color-card;
+  }
+
+  &__list {
+    display: grid;
+    gap: 0.4rem;
+    min-width: 0;
+  }
+
+  &__info {
+    margin: 0;
+    padding: 1.5rem 1rem;
+
+    color: #857b8d;
+    font-size: 1.3rem;
+    text-align: center;
+  }
+
+  @include respond(phone) {
+    gap: 0.5rem;
+
+    &__header {
+      padding: 0 0.5rem;
+    }
+
+    &__list {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: clamp(7rem, 22dvw, 9.2rem);
+      gap: 0.8rem;
+
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      overscroll-behavior-x: contain;
+
+      app-online-friend-item {
+        scroll-snap-align: start;
+      }
+    }
+  }
+}

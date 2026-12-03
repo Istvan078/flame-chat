@@ -78,6 +78,16 @@
     "search": "Search",
     "viewAll": "View all",
     "onlineFriends": "Online friends",
+    "onlineFriendsUi": {
+      "onlineNow": "Online now",
+      "showLess": "Show less",
+      "loading": "Loading online friends...",
+      "empty": "No friends online right now.",
+      "error": "Could not load friends.",
+      "retry": "Retry unavailable statuses",
+      "profileError": "Some profiles could not be loaded.",
+      "message": "Send a message to {{name}}"
+    },
     "profileLabel": "Profile",
     "removeFriend": "Remove",
     "loadingFriends": "Loading friends...",

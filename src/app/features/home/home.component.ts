@@ -190,6 +190,10 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   refreshMyPostsSub: Subscription = Subscription.EMPTY;
   messSubscription: Subscription = Subscription.EMPTY;
 
+  openOnlineFriend(uid: string): void {
+    console.log('Open conversation with:', uid);
+    void this.router.navigate(['/message', uid]);
+  }
   onAnimate() {
     this.chatAnimationState =
       this.chatAnimationState === 'normal' ? 'in-2' : 'normal';

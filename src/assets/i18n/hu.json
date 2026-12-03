@@ -78,6 +78,16 @@
     "search": "Keresés",
     "viewAll": "Mind",
     "onlineFriends": "Online ismerősök",
+    "onlineFriendsUi": {
+      "onlineNow": "Most aktív",
+      "showLess": "Kevesebb",
+      "loading": "Online ismerősök betöltése...",
+      "empty": "Jelenleg nincs online ismerősöd.",
+      "error": "Az ismerősök betöltése sikertelen.",
+      "retry": "Státuszok újratöltése",
+      "profileError": "Néhány profil nem tölthető be.",
+      "message": "Üzenet küldése neki: {{name}}"
+    },
     "profileLabel": "Profil",
     "removeFriend": "Törlés",
     "loadingFriends": "Ismerősök listája töltődik...",

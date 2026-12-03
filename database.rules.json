@@ -37,6 +37,23 @@
           ]
         }
       }
+    },
+    "presenceAccess": {
+      ".read": false,
+      ".write": false
+    },
+
+    "presence": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "connections": {
+          ".read": "auth != null && (root.child('presenceAccess').child(auth.uid + '_' + $uid).child('allowed').val() === true || root.child('presenceAccess').child($uid + '_' + auth.uid).child('allowed').val() === true)",
+          "$connectionId": {
+            ".write": "auth != null && auth.uid === $uid",
+            ".validate": "newData.val() === true"
+          }
+        }
+      }
     }
   }
 }

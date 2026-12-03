@@ -4,11 +4,13 @@ import { onSchedule } from 'firebase-functions/v2/scheduler';
 import express from 'express';
 import bodyParser from 'body-parser';
 import fileParser from 'express-multipart-file-parser';
-import * as forecast from './utils/forecast.js';
-import geocode from './utils/geocode.js';
 import webpush from 'web-push';
 import cors from 'cors';
-import { onDocumentDeleted } from 'firebase-functions/v2/firestore';
+import {
+  onDocumentDeleted,
+  onDocumentWritten,
+} from 'firebase-functions/v2/firestore';
+import { updatePresenceAccess } from './utils/presence-access.js';
 admin.initializeApp();
 
 const app = express();
@@ -147,35 +149,6 @@ app.get('/users/:uid/claims', (req, res) => {
       console.error('Hiba történt a felhasználó lekérdezésekor:', error);
       res.sendStatus(500);
     });
-});
-
-app.get('/weather', (req, res) => {
-  if (!req.query.address) {
-    return res.send({
-      error: 'Kérem adjon meg egy címet!',
-    });
-  }
-
-  geocode(
-    req.query.address,
-    (error, { latitude, longitude, location } = {}) => {
-      if (error) {
-        return res.send({ error });
-      }
-
-      forecast(latitude + ',' + longitude, (error, forecastData) => {
-        if (error) {
-          return res.send({ error });
-        }
-
-        res.send({
-          forecast: forecastData,
-          location,
-          address: req.query.address,
-        });
-      });
-    },
-  );
 });
 
 // const vapidKeys = {
@@ -317,5 +290,23 @@ export const cleanupDeletedPost = onDocumentDeleted(
     await admin.firestore().recursiveDelete(commentRef);
 
     console.log(`Comments and reactions deleted: ${event.params.postId}`);
+  },
+);
+
+export const syncPresenceAccess = onDocumentWritten(
+  {
+    document: 'friendships/{friendshipId}',
+    maxInstances: 2,
+    retry: false,
+  },
+  async event => {
+    const before = event.data?.before;
+    const after = event.data?.after;
+
+    const wasAccepted = before?.data()?.status === 'accepted';
+    const isAccepted = after?.data()?.status === 'accepted';
+    if (wasAccepted === isAccepted) return;
+
+    await updatePresenceAccess(event.params.friendshipId);
   },
 );
