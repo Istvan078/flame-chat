@@ -1,11 +1,5 @@
 import { PeopleService } from 'src/app/features/people/people.service';
-import {
-  Component,
-  inject,
-  OnDestroy,
-  OnInit,
-  ViewChild,
-} from '@angular/core';
+import { Component, inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MatPaginator, MatPaginatorIntl } from '@angular/material/paginator';
 import { MatTableDataSource } from '@angular/material/table';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -17,13 +11,14 @@ import { SharedModule } from '../../../shared/shared.module';
 import { TranslateService } from '@ngx-translate/core';
 import { FriendshipStateService } from '../../friendships/friendship-state.service';
 import { BottomSheetService } from 'src/app/shared/services/bottom-sheet.service';
+import { IonIcon } from '@ionic/angular';
 
 @Component({
   selector: 'app-friend-profile',
   templateUrl: './friend-profile.component.html',
   styleUrls: ['./friend-profile.component.scss'],
   standalone: true,
-  imports: [SharedModule],
+  imports: [IonIcon, SharedModule],
 })
 export class FriendProfileComponent implements OnInit, OnDestroy {
   private readonly friendshipState = inject(FriendshipStateService);

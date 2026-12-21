@@ -1,51 +1,50 @@
-.example-card {
-  width: 100vw;
-}
+.friend-profile {
+  display: grid;
+  grid-template-columns:
+    [full-start] 1fr [center-start] repeat(
+      12,
+      [col-start] minmax(0, 1fr) [col-end]
+    )
+    [center-end] 1fr [full-end];
 
-.example-header-image {
-  background-size: cover;
-}
-
-.tape .left:hover,
-.tape .right:hover {
-  color: black;
-  cursor: pointer;
-  background-color: rgba(43, 148, 27, 0.8);
-}
-
-.tape .left,
-.tape .right {
-  border-radius: 3px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100px;
-  background-color: rgba(26, 102, 15, 0.5);
-  margin-right: 5px;
-}
-.tape .left span,
-.tape .right span {
-  color: white;
-  font-size: 50px;
-}
-
-table {
-  width: 100%;
-}
-
-.mat-mdc-form-field {
-  font-size: 14px;
-  width: 100%;
-}
-
-td,
-th {
-  width: 25%;
-}
-
-.user-name-cell {
-  cursor: pointer;
-}
-.user-name-cell:hover {
-  background: grey;
+  &__header {
+    background: green;
+    height: 5rem;
+    grid-column: center-start/center-end;
+    grid-row: 1/2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  &__cover {
+    background: rgb(179, 60, 13);
+    height: 20rem;
+    grid-column: full-start/full-end;
+    grid-row: 2/3;
+  }
+  &__user {
+    background: blue;
+    height: 15rem;
+    grid-column: full-start/full-end;
+    justify-self: center;
+    grid-row: 3/4;
+  }
+  &__intro {
+    background: rgb(96, 0, 128);
+    height: 7rem;
+    grid-column: full-start / full-end;
+    grid-row: 4/5;
+  }
+  &__actions {
+    background: rgb(96, 128, 0);
+    height: 5rem;
+    grid-column: full-start / full-end;
+    grid-row: 5/6;
+  }
+  &__feeds {
+    background: rgb(87, 0, 128);
+    height: 20rem;
+    grid-column: full-start / full-end;
+    grid-row: 6/7;
+  }
 }
