@@ -27,7 +27,6 @@ export class LocationComponent implements AfterViewInit {
         this.previousUser.push(this.selectedUser().uid);
         if (this.previousUser.length < 2) {
           this.getLocation();
-          console.log('LEFUTOTT');
         }
       }
     }, 1000);
@@ -42,22 +41,13 @@ export class LocationComponent implements AfterViewInit {
   getLocation() {
     let curUsPos: any = this.selectedUser()?.curPosition;
     curUsPos = curUsPos?.split(',');
-    console.log(curUsPos);
     this.map = L.map('map').setView([curUsPos[0], curUsPos[1]], 13);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(
-      this.map
+      this.map,
     );
     const selectedUser = this.userProfiles()?.find(
-      uP => uP.uid === this.selectedUser().uid
+      uP => uP.uid === this.selectedUser().uid,
     );
-    selectedUser?.positions?.map(pos => {
-      const strTime = new Date(pos.time).toLocaleString();
-      const usPos: any[] = pos.position.split(',');
-      L.marker([usPos[0], usPos[1]])
-        .bindPopup('Látogatási idő: ' + strTime)
-        .addTo(this.map);
-      console.log(usPos);
-    });
     // L.marker([curUsPos[0], curUsPos[1]]).addTo(this.map);
   }
 

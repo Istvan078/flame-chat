@@ -3,6 +3,13 @@ export interface PublicProfile {
   profilePicture: string;
   gender: string;
   visibility: boolean;
+  searchName: string;
+}
+
+export interface ProfileSummary {
+  uid: string;
+  displayName: string;
+  profilePicture: string;
 }
 
 export interface PrivateProfile {
@@ -21,6 +28,7 @@ export const PUBLIC_PROFILE_FIELDS: readonly (keyof PublicProfile)[] = [
   'profilePicture',
   'gender',
   'visibility',
+  'searchName',
 ];
 
 export const PRIVATE_PROFILE_FIELDS: readonly (keyof PrivateProfile)[] = [

@@ -264,7 +264,6 @@ export class CommentsStateService {
     removedIds: string[] = [],
   ): void {
     const updates = new Map(updatedComments.map(comm => [comm.id, comm]));
-    console.log(updates);
     const removed = new Set(removedIds);
     const patch = (comments: PostComment[]) =>
       comments

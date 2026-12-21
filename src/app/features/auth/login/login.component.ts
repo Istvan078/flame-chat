@@ -138,7 +138,6 @@ export class LoginComponent implements OnInit {
           let userProfile = this.userProfiles.find(
             (userProfile: any) => userProfile.uid === user.uid,
           );
-          console.log(userProfile);
           if (userProfile?.uid) {
             this.utilService.forUserSubject.userProfile = userProfile;
             this.utilService.forUserSubject.userProfiles = this.userProfiles;

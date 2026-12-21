@@ -27,11 +27,10 @@ export class EmailService {
       toEmail: email,
       messageDate: new Date().toLocaleString(),
     };
-    const res = await this.sendEmail(
+    await this.sendEmail(
       Environments.EMAILJS_WELCOME_TEMPLATE_ID,
       templateParams,
     );
-    console.log(res, 'E-mail sikeresen elküldve');
   }
 
   async sendMessNotificationEmail(
@@ -48,10 +47,9 @@ export class EmailService {
       toEmail: friend.email,
       timeStamp: new Date().toLocaleString(),
     };
-    const res = await this.sendEmail(
+    await this.sendEmail(
       Environments.EMAILJS_MESSAGED_ME_TEMPLATE_ID,
       templateParams,
     );
-    console.log(res, 'E-mail sikeresen elküldve');
   }
 }

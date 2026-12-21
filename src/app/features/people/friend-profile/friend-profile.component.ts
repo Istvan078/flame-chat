@@ -14,7 +14,9 @@ import { UserClass } from 'src/app/features/people/user.model';
 import { ToastService } from 'src/app/shared/services/toast.service';
 import { PeopleStateService } from 'src/app/features/people/people-state.service';
 import { SharedModule } from '../../../shared/shared.module';
-import { ProfilesService } from '../profiles.service';
+import { TranslateService } from '@ngx-translate/core';
+import { FriendshipStateService } from '../../friendships/friendship-state.service';
+import { BottomSheetService } from 'src/app/shared/services/bottom-sheet.service';
 
 @Component({
   selector: 'app-friend-profile',
@@ -24,7 +26,9 @@ import { ProfilesService } from '../profiles.service';
   imports: [SharedModule],
 })
 export class FriendProfileComponent implements OnInit, OnDestroy {
-  private readonly profiles = inject(ProfilesService);
+  private readonly friendshipState = inject(FriendshipStateService);
+  private readonly bottomSheet = inject(BottomSheetService);
+  private readonly translate = inject(TranslateService);
   @ViewChild(MatPaginator, { static: false }) paginator!: MatPaginator;
   friendProfile: UserClass = new UserClass();
   friendProfileSubscription!: Subscription;
@@ -149,30 +153,42 @@ export class FriendProfileComponent implements OnInit, OnDestroy {
     });
   }
 
-  blockPerson() {
-    this.isBlocked = true;
-    const userProf = this.utilService.userProfile;
-    if (
-      userProf.blockedPeople?.length &&
-      !userProf.blockedPeople?.includes(this.friendProfile.uid)
-    )
-      userProf.blockedPeople = [
-        ...userProf.blockedPeople,
-        this.friendProfile.uid,
-      ];
-    if (
-      !userProf.blockedPeople?.length &&
-      !userProf.blockedPeople?.includes(this.friendProfile.uid)
-    )
-      userProf.blockedPeople = [this.friendProfile.uid];
-    this.base.updateUserData(
-      { blockedPeople: userProf.blockedPeople },
-      userProf.key,
-    );
-    this.profiles.saveProfile(userProf.uid, {
-      blockedPeople: userProf.blockedPeople,
+  async blockPerson() {
+    const uid = this.friendProfile.uid;
+    if (!uid) return;
+
+    const name =
+      this.friendProfile.displayName ||
+      this.translate.instant('friends.unknownUser');
+    const { role } = await this.bottomSheet.confirm({
+      componentProps: {
+        icon: 'ban-outline',
+        title: this.translate.instant('friends.blockDialog.title', { name }),
+        description: this.translate.instant('friends.blockDialog.description'),
+        confirmText: this.translate.instant('friends.blockDialog.confirm'),
+        cancelText: this.translate.instant('friends.blockDialog.cancel'),
+      },
     });
-    this.router.navigate(['/']);
+    if (role !== 'confirm') return;
+
+    const blocked = await this.friendshipState.block(uid);
+    if (!blocked) return;
+    this.isBlocked = true;
+
+    const userProf = this.utilService.userProfile;
+    const blockedPeople = userProf.blockedPeople ?? [];
+    if (!blockedPeople.includes(uid))
+      userProf.blockedPeople = [...blockedPeople, uid];
+    try {
+      await this.base.updateUserData(
+        { blockedPeople: userProf.blockedPeople },
+        userProf.key,
+      );
+    } catch (error) {
+      console.warn('A régi tiltólista frissítése sikertelen:', error);
+    }
+
+    void this.router.navigate(['/']);
   }
 
   setAndSlicePictures() {

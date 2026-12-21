@@ -1,0 +1,52 @@
+@use '../abstracts/variables' as *;
+
+.people-panel {
+  display: grid;
+  gap: 1.2rem;
+  min-width: 0;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    min-height: 4.4rem;
+
+    h3 {
+      margin: 0;
+    }
+
+    > ion-icon {
+      flex-shrink: 0;
+      font-size: 2rem;
+      color: $color-primary;
+    }
+  }
+
+  &__toggle {
+    margin-left: auto;
+    min-height: 4.4rem;
+    background: transparent;
+    color: $color-primary;
+    font-size: 1.2rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  &__content {
+    display: grid;
+    gap: 0.4rem;
+    min-width: 0;
+    padding: 0.5rem;
+    border-radius: 1.5rem;
+    background: $color-card;
+  }
+
+  &__info {
+    margin: 0;
+    padding: 1.5rem 1rem;
+    color: #857b8d;
+    font-size: 1.3rem;
+    text-align: center;
+  }
+}

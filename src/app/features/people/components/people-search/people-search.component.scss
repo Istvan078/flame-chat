@@ -1,0 +1,44 @@
+@use 'src/styles/_styles.scss' as *;
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.people-search {
+  position: relative;
+
+  &__input {
+    background: rgba($color-light-gray, 0.8);
+    border-radius: 5rem;
+    --padding-start: 1.5rem;
+  }
+
+  &__panel {
+    position: absolute;
+    top: calc(100% + 0.6rem);
+    left: 0;
+    right: 0;
+    z-index: 20;
+
+    display: grid;
+    gap: 0.2rem;
+    max-height: min(60dvh, 48rem);
+    overflow-y: auto;
+
+    padding: 0.5rem;
+    border-radius: 1.5rem;
+    background: $color-card;
+    box-shadow: 0 1.2rem 3rem rgba($color-shadow, 0.12);
+  }
+
+  &__status {
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    background: rgba($color-primary, 0.08);
+    color: $color-primary;
+    font-size: 1.2rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}

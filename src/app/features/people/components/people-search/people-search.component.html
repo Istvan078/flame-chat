@@ -1,0 +1,75 @@
+<div class="people-search">
+  <ion-input
+    class="people-search__input"
+    type="search"
+    inputmode="search"
+    autocomplete="off"
+    [clearInput]="true"
+    [value]="search.term()"
+    [placeholder]="'friends.search.placeholder' | translate"
+    [attr.aria-label]="'friends.search.placeholder' | translate"
+    (ionInput)="onInput($event.detail.value)"
+    (ionFocus)="open.set(true)"
+  >
+    <ion-icon slot="start" name="search-outline" aria-hidden="true"></ion-icon>
+  </ion-input>
+
+  @if (panelVisible()) {
+    <div class="people-search__panel">
+      @if (!search.hasQuery()) {
+        <p class="people-panel__info">
+          {{ 'friends.search.minChars' | translate }}
+        </p>
+      } @else {
+        @for (person of search.results(); track person.uid) {
+          <app-person-row [uid]="person.uid" (opened)="onOpened()">
+            @switch (relationOf(person.uid)) {
+              @case ('friend') {
+                <span actions class="people-search__status">
+                  {{ 'friends.relation.friend' | translate }}
+                </span>
+              }
+              @case ('outgoing') {
+                <span actions class="people-search__status">
+                  {{ 'friends.relation.outgoing' | translate }}
+                </span>
+              }
+              @case ('incoming') {
+                <button
+                  actions
+                  type="button"
+                  class="btn btn--primary btn--small"
+                  [disabled]="isBusy(person.uid)"
+                  (click)="accept(person.uid)"
+                >
+                  {{ 'mainPage.friendRequests.confirm' | translate }}
+                </button>
+              }
+              @default {
+                <button
+                  actions
+                  type="button"
+                  class="btn btn--outline btn--small"
+                  [disabled]="isBusy(person.uid)"
+                  (click)="friendshipState.sendRequest(person.uid)"
+                >
+                  <ion-icon name="add-outline" aria-hidden="true"></ion-icon>
+                  {{ 'user.signAsFriend' | translate }}
+                </button>
+              }
+            }
+          </app-person-row>
+        } @empty {
+          <p class="people-panel__info" role="status">
+            {{
+              (search.searching()
+                ? 'friends.search.searching'
+                : 'friends.search.noResults'
+              ) | translate
+            }}
+          </p>
+        }
+      }
+    </div>
+  }
+</div>

@@ -1,7 +1,7 @@
 @use 'src/styles/components/_divider.scss' as *;
 
 :host {
-  width: 100%;
+  width: var(--divider-width, 100%);
   align-self: flex-end;
   transform: translateY(0.4rem);
 }

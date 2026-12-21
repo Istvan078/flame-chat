@@ -1,0 +1,183 @@
+<ion-content class="friends-content">
+  <div class="friends-page">
+    <header class="friends-page__header">
+      <a
+        class="friends-page__logo"
+        routerLink="/home"
+        [attr.aria-label]="'mainPage.home' | translate"
+      >
+        <img
+          class="img--logo"
+          src="assets/icons/flame-chat-logo.svg"
+          alt="Flame Chat"
+        />
+      </a>
+      <h2 class="heading-secondary">{{ 'mainPage.friends' | translate }}</h2>
+    </header>
+
+    <app-people-search />
+
+    <div class="actions-bar">
+      <button
+        (click)="selected = 'all'"
+        [class.btn--secondary]="selected === 'all'"
+        class="btn"
+      >
+        Összes ({{ friendshipState.friendsCount() }})
+      </button>
+      <button
+        (click)="selected = 'online'"
+        [class.btn--secondary]="selected === 'online'"
+        class="btn"
+      >
+        Online ({{ onlineState.onlineCount() }})
+      </button>
+      <button
+        (click)="selected = 'fr-requests'"
+        [class.btn--secondary]="selected === 'fr-requests'"
+        class="btn"
+      >
+        Jelölések ({{ friendshipState.incomingRequestsCount() }})
+      </button>
+    </div>
+
+    @if (selected === 'all') {
+      <app-friend-suggestions />
+
+      <section class="people-panel">
+        <header class="people-panel__header">
+          <ion-icon name="people-outline" aria-hidden="true"></ion-icon>
+          <h3 class="heading-tertiary">
+            {{ 'friends.list.title' | translate }}
+            ({{ friendshipState.friendsCount() }})
+          </h3>
+        </header>
+
+        <div class="people-panel__content card">
+          @if (friendshipState.error()) {
+            <p class="people-panel__info" role="alert">
+              {{ 'friends.toast.loadFailed' | translate }}
+            </p>
+          } @else {
+            @for (
+              friendship of friendshipState.acceptedFriends();
+              track friendship.id;
+              let i = $index
+            ) {
+              <app-person-row [uid]="friendshipState.otherMember(friendship)">
+                <button
+                  actions
+                  type="button"
+                  class="btn btn--secondary btn--small"
+                  (click)="openChat(friendship)"
+                >
+                  <ion-icon
+                    name="chatbubble-outline"
+                    aria-hidden="true"
+                  ></ion-icon>
+                </button>
+                <button
+                  actions
+                  type="button"
+                  class="btn btn--small"
+                  [disabled]="isBusy(friendship)"
+                  (click)="openFriendMenu(friendship)"
+                >
+                  <ion-icon
+                    name="ellipsis-vertical"
+                    aria-hidden="true"
+                  ></ion-icon>
+                </button>
+              </app-person-row>
+              @if (friendshipState.acceptedFriends().length - 1 !== i) {
+                <app-divider></app-divider>
+              }
+            } @empty {
+              <p class="people-panel__info" role="status">
+                {{
+                  (friendshipState.loading()
+                    ? 'friends.list.loading'
+                    : 'friends.list.empty'
+                  ) | translate
+                }}
+              </p>
+            }
+          }
+        </div>
+      </section>
+    }
+
+    @if (selected === 'online') {
+      @for (
+        friendship of onlineFriendships();
+        track friendship.id;
+        let i = $index
+      ) {
+        <div class="people-panel__content card">
+          <app-person-row [uid]="friendshipState.otherMember(friendship)">
+            <button
+              actions
+              type="button"
+              class="btn btn--secondary btn--small"
+              (click)="openChat(friendship)"
+            >
+              <ion-icon name="chatbubble-outline" aria-hidden="true"></ion-icon>
+            </button>
+            <button
+              actions
+              type="button"
+              class="btn btn--small"
+              [disabled]="isBusy(friendship)"
+              (click)="openFriendMenu(friendship)"
+            >
+              <ion-icon name="ellipsis-vertical" aria-hidden="true"></ion-icon>
+            </button>
+          </app-person-row>
+          @if (onlineFriendships().length - 1 !== i) {
+            <app-divider></app-divider>
+          }
+        </div>
+      } @empty {
+        <p class="people-panel__info" role="status">
+          {{ 'mainPage.onlineFriendsUi.empty' | translate }}
+        </p>
+      }
+    }
+
+    @if (selected === 'fr-requests') {
+      <app-friend-requests />
+
+      @if (friendshipState.outgoingRequests().length) {
+        <section class="people-panel">
+          <header class="people-panel__header">
+            <ion-icon name="send-outline" aria-hidden="true"></ion-icon>
+            <h3 class="heading-tertiary">
+              {{ 'friends.sent.title' | translate }}
+              ({{ friendshipState.outgoingRequests().length }})
+            </h3>
+          </header>
+
+          <div class="people-panel__content card">
+            @for (
+              request of friendshipState.outgoingRequests();
+              track request.id
+            ) {
+              <app-person-row [uid]="friendshipState.otherMember(request)">
+                <span sent-request__span>Válaszra vár</span>
+                <button
+                  actions
+                  type="button"
+                  class="btn btn--outline btn--small"
+                  [disabled]="isBusy(request)"
+                  (click)="friendshipState.cancel(request)"
+                >
+                  {{ 'friends.sent.cancel' | translate }}
+                </button>
+              </app-person-row>
+            }
+          </div>
+        </section>
+      }
+    }
+  </div>
+</ion-content>

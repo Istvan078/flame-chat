@@ -245,13 +245,11 @@ export class PostsService {
     const picturesPath = `pictures/public-posts/${userKey}/${file.name}`;
     const storageRef = this.fireStorage.ref(picturesPath);
     const upload = this.fireStorage.upload(picturesPath, file);
-    storageRef.list().subscribe(list => console.log(list));
     upload
       .snapshotChanges()
       .pipe(
         finalize(() => {
           storageRef.getDownloadURL().subscribe((url: string) => {
-            console.log(url);
             const obj = {
               url,
               name: file.name,
@@ -274,7 +272,7 @@ export class PostsService {
       const storageRef = this.fireStorage.ref(
         `pictures/public-posts/${userKey}/${fileName}`,
       );
-      storageRef.delete().subscribe(() => console.log(`Sikeres törlés!`));
+      storageRef.delete().subscribe();
     }
     await this.document(this.sharedPostRef, sharedPostId).delete();
     if (myPostId) {
@@ -297,18 +295,12 @@ export class PostsService {
     if (!isShared)
       return this.document(myPostsRef, docId)
         .update(updatedData)
-        .then(() => {
-          console.log('Document successfully updated!');
-        })
         .catch(error => {
           console.error('Error updating document: ', error);
         });
     if (isShared)
       return this.document(this.sharedPostRef, docId)
         .update(updatedData)
-        .then(() => {
-          console.log('Document successfully updated!');
-        })
         .catch(error => {
           console.error('Error updating document: ', error);
         });

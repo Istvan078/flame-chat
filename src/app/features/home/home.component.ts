@@ -191,7 +191,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   messSubscription: Subscription = Subscription.EMPTY;
 
   openOnlineFriend(uid: string): void {
-    console.log('Open conversation with:', uid);
     void this.router.navigate(['/message', uid]);
   }
   onAnimate() {
@@ -299,7 +298,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
       if (this.userProfile?.uid) {
         this.getFriendsSub = this.getFriendsAndNotFriends().subscribe({
           next: (res: any) => {
-            console.log(res);
             // this.getNumberOfNewMessages();
             setTimeout(() => {
               this.messagesService.getAllMessagesSubject.next({
@@ -308,7 +306,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
             }, 2000);
           },
           complete: async () => {
-            console.log('***OBSERVABLE BEFEJEZŐDÖTT***');
             await this.base.updateUserData(
               { online: true },
               this.userProfile?.key,
@@ -431,7 +428,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
 
   ngAfterViewInit() {
     setTimeout(() => this.updateSuggNav());
-    console.log(this.notConfirmedMeUsers);
   }
 
   async showProfPics(friend: any) {
@@ -477,7 +473,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   // }
 
   async confirmedFriend(friend: UserClass) {
-    console.log(friend);
     // const friendProf = this.notConfirmedMeUsers.find(uP => {
     //   if (uP.displayName === friend) return uP.displayName === friend;
     //   if (uP.email === friend) return uP.email === friend;
@@ -756,7 +751,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
       .subscribe((myPosts: any[]) => {
         myPosts.map(myPost => {
           if (!this.seenMyPosts.includes(myPost.fromPostId)) {
-            console.log(myPost);
             this.seenMyPosts.push(myPost.fromPostId);
             this.firestore.getMyPostsNotiSubj().next(this.seenMyPosts.length);
           }
@@ -812,7 +806,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     });
     this.messagesService.newMessageNotiSubject.next(forNotiSubArr);
     this.newMessageNumber = obj.newMessageNumber;
-    console.log(`****GET NUMBER OF NEW MESSAGES BEFEJEZŐDÖTT****`);
   }
 
   getSharedPosts() {

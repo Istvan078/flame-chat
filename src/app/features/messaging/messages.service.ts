@@ -354,7 +354,6 @@ export class MessagesService {
             if (nMessArr?.length)
               nMessArr.map((mess: any) => {
                 this.updateMessage(mess.key, mess, friend.friendKey, userKey);
-                console.log('Message delivered!', mess);
               });
           });
       }

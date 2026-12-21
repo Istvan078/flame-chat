@@ -1,0 +1,13 @@
+@if (showPhoto()) {
+  <img
+    [src]="photo()"
+    alt=""
+    loading="lazy"
+    decoding="async"
+    (error)="failedPhoto.set(photo())"
+  />
+} @else {
+  <span class="person-avatar__initials" aria-hidden="true">
+    {{ initials() }}
+  </span>
+}

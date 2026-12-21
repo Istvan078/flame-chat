@@ -134,6 +134,62 @@
     "favourites": "Favourites",
     "newMessage": "New message"
   },
+  "friends": {
+    "unknownUser": "Unknown user",
+    "showLess": "Show less",
+    "requests": {
+      "title": "Friend requests"
+    },
+    "suggestions": {
+      "loading": "Loading suggestions...",
+      "empty": "No new suggestions right now. Search for your friends by name."
+    },
+    "list": {
+      "title": "Your friends",
+      "message": "Message",
+      "loading": "Loading friends...",
+      "empty": "You have no friends yet. Check the suggestions or search for someone by name."
+    },
+    "sent": {
+      "title": "Sent requests",
+      "waiting": "Waiting for reply",
+      "cancel": "Cancel"
+    },
+    "relation": {
+      "friend": "Friends",
+      "outgoing": "Sent"
+    },
+    "removeDialog": {
+      "title": "Remove {{name}} from your friends?",
+      "description": "You will no longer see each other's online status, and you will need to send a new friend request.",
+      "confirm": "Remove",
+      "cancel": "Cancel"
+    },
+    "blockDialog": {
+      "title": "Block {{name}}?",
+      "description": "Your friendship ends and they can't send you a friend request again.",
+      "confirm": "Block",
+      "cancel": "Cancel"
+    },
+    "toast": {
+      "loadFailed": "Could not load your friends.",
+      "requestSent": "Friend request sent.",
+      "requestFailed": "Could not send the friend request.",
+      "accepted": "You are now friends.",
+      "declined": "Friend request declined.",
+      "cancelled": "Friend request cancelled.",
+      "removed": "Friend removed.",
+      "blocked": "Blocked.",
+      "actionFailed": "Something went wrong. Please try again."
+    },
+    "search": {
+      "failed": "Search failed.",
+      "placeholder": "Search people by name",
+      "minChars": "Type at least 2 letters.",
+      "searching": "Searching...",
+      "noResults": "No results."
+    }
+  },
   "menu": {
     "online": "Online",
     "offline": "Offline",
@@ -163,6 +219,7 @@
   "bottom-nav": {
     "messages": "Messages",
     "mainPage": "Home",
+    "friends": "Friends",
     "menu": "Menu"
   },
   "directions": {

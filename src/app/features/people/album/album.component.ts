@@ -77,7 +77,6 @@ export class AlbumComponent implements OnInit, OnDestroy {
             }
           });
       })
-        .then(res => console.log(res))
         .catch(err =>
           this.snackbar.open(
             'Nincs feltöltött kép, tölts fel képeket az albumodba!',
@@ -133,11 +132,10 @@ export class AlbumComponent implements OnInit, OnDestroy {
                   centered: true,
                 });
                 fileModal.componentInstance.picturesUploaded = true;
-                console.log('****SIKERS FELTÖLTÉS****');
               }
             });
         })
-        .catch(err => console.log(err));
+        .catch(err => console.error(err));
     });
   }
 

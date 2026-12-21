@@ -142,14 +142,12 @@ export class AuthService {
     return new Observable(obs => {
       const interval = setInterval(() => {
         if (options.successCondition) {
-          console.log(options.nextData);
           clearInterval(interval);
           obs.next(options.nextData);
         }
       }, options.intervalCheckTime);
       setTimeout(() => {
         if (options.failureCondition) {
-          console.log(options.failureData);
           clearInterval(interval);
           obs.next(options.failureData);
         }

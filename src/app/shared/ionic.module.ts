@@ -20,6 +20,7 @@ import {
   IonTab,
   IonToggle,
   IonBackButton,
+  IonAvatar,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import {
@@ -49,6 +50,7 @@ import {
   home,
   menuOutline,
   personAdd,
+  personAddOutline,
   logIn,
   ellipsisVertical,
   pencilOutline,
@@ -71,6 +73,11 @@ import {
   ellipsisHorizontal,
   videocamOutline,
   playCircle,
+  shieldCheckmarkOutline,
+  documentTextOutline,
+  settingsOutline,
+  personRemoveOutline,
+  checkmarkOutline,
 } from 'ionicons/icons';
 
 addIcons({
@@ -100,11 +107,17 @@ addIcons({
   home,
   menuOutline,
   personAdd,
+  personAddOutline,
+  shieldCheckmarkOutline,
+  documentTextOutline,
+  settingsOutline,
   logIn,
   ellipsisVertical,
   sendOutline,
   pencilOutline,
+  checkmarkOutline,
   starOutline,
+  personRemoveOutline,
   banOutline,
   archiveOutline,
   colorPaletteOutline,
@@ -145,6 +158,7 @@ addIcons({
     IonTab,
     IonToggle,
     IonBackButton,
+    IonAvatar,
   ],
 
   exports: [
@@ -158,6 +172,7 @@ addIcons({
     IonCardHeader,
     IonInput,
     IonSelectOption,
+    IonAvatar,
     IonSelect,
     IonItem,
     IonList,

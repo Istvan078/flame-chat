@@ -8,6 +8,9 @@ import { PostCardComponent } from '../posts/post-card/post-card.component';
 import { PostFeedComponent } from '../posts/post-feed/post-feed.component';
 import { PostComposerComponent } from '../posts/post-composer/post-composer.component';
 import { OnlineFriendsComponent } from '../presence/components/online-friends/online-friends.component';
+import { FriendRequestsComponent } from '../friendships/components/friend-requests/friend-requests.component';
+import { FriendSuggestionsComponent } from '../friendships/components/friend-suggestions/friend-suggestions.component';
+import { PeopleSearchComponent } from '../people/components/people-search/people-search.component';
 
 // HA NINCS DISPLAYNAME A USERNEK NEM LÉPHET BE A CHAT ÚTVONALRA //
 // Visszanavigálom profillétrehozó felületre
@@ -30,6 +33,9 @@ import { OnlineFriendsComponent } from '../presence/components/online-friends/on
     PostFeedComponent,
     PostComposerComponent,
     OnlineFriendsComponent,
+    FriendRequestsComponent,
+    FriendSuggestionsComponent,
+    PeopleSearchComponent,
   ],
   exports: [],
 })

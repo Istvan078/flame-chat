@@ -62,7 +62,6 @@ export class AdminComponent implements OnInit {
         this.userProfiles = AllUserDtls.userProfiles;
         this.userProfile = AllUserDtls.userProfile;
         this.userProfilesUidsArr = AllUserDtls.userProfilesUidsArr;
-        console.log('ÖSSZES FELHASZNÁLÓ ADAT MEGÉRKEZETT A UTIL SERVICE-TŐL');
         this.init();
       },
     );

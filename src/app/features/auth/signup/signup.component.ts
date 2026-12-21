@@ -77,7 +77,6 @@ export class SignupComponent implements OnInit {
           .getUserProfiles()
           .pipe(
             map((profs: UserClass[]) => {
-              console.log(profs);
               const prof = profs.find(
                 (prof: UserClass) => prof.uid === userCreds?.user?.uid,
               );
@@ -118,7 +117,7 @@ export class SignupComponent implements OnInit {
         return this.router.navigate(['/auth/login']);
       }
     } catch (err: any) {
-      console.log(err.message);
+      console.error(err);
     }
   }
 }

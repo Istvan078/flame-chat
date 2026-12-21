@@ -93,7 +93,9 @@
           <h3 class="heading-tertiary username">
             {{ userProfile.displayName }}
           </h3>
-          <span class="text-muted">{{ 'user.online.lastTimeOnline' | translate }}</span>
+          <span class="text-muted">{{
+            'user.online.lastTimeOnline' | translate
+          }}</span>
         </div>
         <button class="icon-wrapper icon--primary" type="button">
           <ion-icon
@@ -213,7 +215,9 @@
     </div>
     <!-- MENU OTHER -->
     <div class="menu__other">
-      <h4 class="heading-tertiary menu__heading--4">{{ 'menu.other' | translate }}</h4>
+      <h4 class="heading-tertiary menu__heading--4">
+        {{ 'menu.other' | translate }}
+      </h4>
       <div class="other menu-card">
         <div class="icon-wrapper icon--1 icon--primary-light icon--rounded">
           <ion-icon
@@ -235,7 +239,10 @@
         </div>
         <app-divider class="divider--5"></app-divider>
 
-        <p class="paragraph account__blocked-people body--2">
+        <p
+          routerLink="/main-menu/privacy"
+          class="paragraph account__blocked-people body--2"
+        >
           {{ 'menu.privacy' | translate }}
         </p>
         <app-divider class="divider--6"></app-divider>

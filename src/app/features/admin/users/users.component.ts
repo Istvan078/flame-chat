@@ -123,14 +123,18 @@ export class UsersComponent implements OnInit, OnDestroy {
     this.base.getUserProfiles().subscribe(uPfs => (this.userProfiles = uPfs));
     this.userProfiles.forEach(uP => {
       if (!uP?.age && uP?.age !== 0 && uP.birthDate) {
-        const uProf = new UserClass('', uP.birthDate);
+        const uProf = new UserClass(
+          uP.surname,
+          uP.firstname,
+          uP.displayName,
+          uP.birthDate,
+        );
         uProf?.ageCalc();
         const updatedAge = { age: uProf.age };
         this.base.updateUserData(updatedAge, uP.key);
       }
       this.users.map(user => {
-        if (user.uid === uP.uid) user.curPosition = uP.curPosition;
-        console.log(user);
+        // if (user.uid === uP.uid) user.curPosition = uP.curPosition;
         if (uP.lastTimeOnline) {
           const lastTOnlineDate = new Date(uP.lastTimeOnline);
           const formattedDateStr =
@@ -140,7 +144,6 @@ export class UsersComponent implements OnInit, OnDestroy {
         }
       });
     });
-    console.log(this.users);
   }
 
   getCurPosition(curPos: string) {

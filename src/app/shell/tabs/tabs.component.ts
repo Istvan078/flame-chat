@@ -1,6 +1,7 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import {
+  IonBadge,
   IonIcon,
   IonLabel,
   IonTabBar,
@@ -10,6 +11,7 @@ import {
 import { TranslateModule } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
 import { AuthService } from 'src/app/core/session/auth.service';
+import { FriendshipStateService } from 'src/app/features/friendships/friendship-state.service';
 import { MessagesService } from 'src/app/features/messaging/messages.service';
 import { PeopleStateService } from 'src/app/features/people/people-state.service';
 import { PeopleService } from 'src/app/features/people/people.service';
@@ -23,6 +25,7 @@ import { PeopleService } from 'src/app/features/people/people.service';
     IonTabButton,
     IonIcon,
     IonLabel,
+    IonBadge,
     TranslateModule,
   ],
   styleUrl: './tabs.component.scss',
@@ -34,6 +37,7 @@ export class SignedInTabsComponent implements OnInit {
   private peopleService = inject(PeopleService);
   private peopleStateService = inject(PeopleStateService);
   private auth = inject(AuthService);
+  readonly friendshipState = inject(FriendshipStateService);
 
   userLoggedIn = false;
   userLoggedInSubjSub: Subscription = Subscription.EMPTY;

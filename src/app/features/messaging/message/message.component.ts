@@ -249,9 +249,6 @@ export class MessageComponent implements OnInit, OnDestroy {
             this.animateMessages();
             this.updMessSub = this.getUpdatedMessages();
             this.updateSeenMessages(this.allChatsArray, true);
-            console.log(
-              'ÖSSZES FELHASZNÁLÓ ADAT MEGÉRKEZETT A UTIL SERVICE-TŐL',
-            );
 
             let docIdsArr: any[] = [];
             this.settingFilesArr();
@@ -273,7 +270,6 @@ export class MessageComponent implements OnInit, OnDestroy {
                         });
                       }
                     });
-                    console.log('**** FÁJLOK LEKÉRVE ****');
                     this.firestore.filesBehSubject.next(this.sentFilesArr);
                   });
                 clearInterval(getFilesInt);
@@ -364,8 +360,6 @@ export class MessageComponent implements OnInit, OnDestroy {
   }
 
   async setReactionForMsg(reac: any, msg: any) {
-    console.log('Reaction selected:', reac, msg);
-
     msg.message.reaction = {
       reactionIcon: reac.reactionIcon,
       color: reac.color,
@@ -431,7 +425,6 @@ export class MessageComponent implements OnInit, OnDestroy {
                 this.sendMessNotifications(this.message);
                 this.scrollToLastMsg();
                 this.message = new Chat();
-                console.log(res, 'Sikeres üzenetfelvitel az adatbázisba.');
               });
             clearInterval(checkNewMessNumInt);
           }
@@ -453,15 +446,12 @@ export class MessageComponent implements OnInit, OnDestroy {
     if (mess.replyMessage?.message) {
       oldReplyMessage = mess.replyMessage.message;
       await this.setMessage(reply, false, oldReplyMessage);
-      console.log('Már válaszoltam');
     } else {
       reply.message.message = mess.message.message;
       await this.setMessage(reply, false);
-      console.log('Még nem válaszoltam', reply);
     }
     const replDiagSub = replyDialog.afterClosed().subscribe(async dat => {
       if (dat === 'message-sent') {
-        console.log(reply);
         await this.sendMessage(reply);
         await this.base.updateMessage(
           reply.key,
@@ -557,7 +547,6 @@ export class MessageComponent implements OnInit, OnDestroy {
         }, 1500);
         const [entry] = entries;
         if (entry.isIntersecting) {
-          console.log('****INTERSECTIONOBS***', entry);
           this.scrollMsgs();
           observer.unobserve(this.lastMsgPos!);
           setTimeout(() => {
@@ -594,7 +583,6 @@ export class MessageComponent implements OnInit, OnDestroy {
       this.userProfile.key,
       this.updateFrsFrObj,
     );
-    console.log('ÜZENET ELKÜLDVE, JELZÉS BARÁTNAK ELKÜLDVE');
   }
 
   updateChatsAndVisMessArr(message: Chat | ReplyMessage) {
@@ -710,7 +698,6 @@ export class MessageComponent implements OnInit, OnDestroy {
       .deleteFilesFromFirestore(docId, this.userProfile.key)
       .then(val => {
         this.sentFilesArr.splice(i, 1);
-        console.log('----FÁJL TÖRÖLVE----', val);
         this.firestore.filesBehSubject.next(this.sentFilesArr);
       });
   }
@@ -748,7 +735,7 @@ export class MessageComponent implements OnInit, OnDestroy {
           reaction: reaction,
           sub: pushSub,
         })
-        .subscribe(res => console.log(res));
+        .subscribe();
     });
   }
 
@@ -819,7 +806,6 @@ export class MessageComponent implements OnInit, OnDestroy {
                 this.textMessages.push(msg);
               this.sortingMsgsArr.push(msg);
               msgScrolled++;
-              console.log('****LEFUTÁS****', msg);
             }
             sub.unsubscribe();
           });
@@ -842,7 +828,6 @@ export class MessageComponent implements OnInit, OnDestroy {
                 if (!msg.message?.message.includes('https://'))
                   this.textMessages.push(msg);
                 msgScrolled++;
-                console.log('****LEFUTÁS****', msg);
               }
               clearInterval(int);
               sub.unsubscribe();
@@ -858,7 +843,6 @@ export class MessageComponent implements OnInit, OnDestroy {
         });
         this.visibleMessages.push(...this.sortingMsgsArr);
         this.sortingMsgsArr = [];
-        console.log(`MESSAGE SORT AND FILTER AFTER SCROLL****`);
         clearInterval(int);
       }
     }, 200);
@@ -921,9 +905,6 @@ export class MessageComponent implements OnInit, OnDestroy {
       this.mediaRecorder.stop();
     }
   }
-  devFunction(msg: any) {
-    console.log('DEV FUNCTION CALLED', msg.voiceMessage);
-  }
 
   autoGrow(event: Event) {
     const textarea = event.target as HTMLTextAreaElement;
@@ -958,7 +939,6 @@ export class MessageComponent implements OnInit, OnDestroy {
     let arr: any = [];
     this.disabled = true;
     this.selectedFiles.map(async (file: any) => {
-      console.log(file);
       if (
         file?.name?.includes('.m4a') ||
         file?.name?.includes('.webm') ||
@@ -991,14 +971,6 @@ export class MessageComponent implements OnInit, OnDestroy {
 
     this.firestore.filesSubject.subscribe((file: any) => {
       this.filesArr.push(file);
-      console.log(
-        'FÁJL FELTÖLTVE AZ ÜZENETHEZ:',
-        this.filesArr,
-        this.sentFilesArr,
-      );
-      setTimeout(() => {
-        console.log('FÁJLOK TÖMB:', this.filesArr, this.sentFilesArr);
-      }, 2000);
 
       this.disabled = false;
       const format = file.fileName.split('.').pop();
@@ -1035,7 +1007,6 @@ export class MessageComponent implements OnInit, OnDestroy {
       })
       .catch(err => {
         arr.push('Meglévő fájl');
-        console.log('Már van ilyen fájl az adatbázisban');
 
         if (arr.length === this.selectedFiles.length) {
           this.selectedFiles = [];
@@ -1177,7 +1148,6 @@ export class MessageComponent implements OnInit, OnDestroy {
         );
       }
     });
-    console.log(`****GET VISIBLE MESSAGES***`);
     // INTERSECTION OBSERVER INTERSZEKTÁL A TÖMB UTOLSÓ ÜZENETÉNÉL ÉS SCROLLMSGS LEFUT
     // HA LEGALÁBB 14 ÜZENET VAN A TÖMBBEN
     if (this.visibleMessages?.length > 13) {
@@ -1198,7 +1168,6 @@ export class MessageComponent implements OnInit, OnDestroy {
     return this.base
       .getUpdatedMessages(this.userProfile.key, this.selectedFriend.key)
       .subscribe(async mess => {
-        console.log(`***FRISSÍTETT ÜZENETEK LEKÉRVE***`, mess);
         mess.map((updatedMess: any) => {
           if (updatedMess.message?.status === 'delivered')
             delKeyArr.push(updatedMess.key);
@@ -1251,7 +1220,6 @@ export class MessageComponent implements OnInit, OnDestroy {
       .getNewMessages(this.userProfile.key, this.selectedFriend.key)!
       .subscribe(mess => {
         this.updateFrNewMessNumToZero(true);
-        console.log('***ÚJ ÜZENETEK LEKÉRVE***');
         let msgArr: any[] = [];
         if (mess.length) {
           msgArr = mess;
@@ -1266,7 +1234,6 @@ export class MessageComponent implements OnInit, OnDestroy {
               msg.message.senderId !== userProfile?.uid &&
               msg.participants[1] === userProfile?.uid,
           );
-          console.log(msgArr);
         }
 
         for (let msg of msgArr) {

@@ -1,0 +1,57 @@
+@use 'src/styles/_styles.scss' as *;
+
+.friends-content {
+  --background: transparent;
+}
+
+.friends-page {
+  display: grid;
+  gap: 2.4rem;
+  width: min(100%, 72rem);
+  margin: 0 auto;
+  padding: 2rem 1.6rem 4rem;
+
+  &__header {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+
+    h2 {
+      margin: 0;
+    }
+  }
+
+  &__logo img {
+    display: block;
+    width: min(100%, 19rem);
+  }
+
+  @include respond(phone) {
+    gap: 1.6rem;
+    padding: 1rem 1rem 3rem;
+  }
+}
+
+app-divider {
+  --divider-width: 92%;
+  --divider-height: 0.5px;
+  --divider-color: #{$color-border};
+  transform: translateX(3%);
+}
+
+.actions-bar {
+  display: flex;
+
+  button {
+    color: $color-primary;
+    padding: 0.8rem 0.5rem;
+    margin: 0 0.25rem;
+  }
+}
+
+.people-panel {
+  gap: 0;
+  &__header {
+    margin: 0 1rem;
+  }
+}

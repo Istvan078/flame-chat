@@ -32,14 +32,10 @@ export class BlockedUsersComponent implements OnInit {
     this.blockedUsers = this.peopleState.userProfiles().filter(profile =>
       this.blockedUids.includes(profile.uid),
     );
-    console.log(this.blockedUids, this.blockedUsers);
-    console.log(this.peopleState.forUserSubject, this.peopleState.userProfile);
   }
 
   async unblockUser(uid: string) {
     this.blockedUids = this.blockedUids.filter(ui => ui !== uid);
-    console.log(uid);
-    console.log(this.blockedUids);
     try {
       await this.peopleService.updateUserData(
         { blockedPeople: this.blockedUids },

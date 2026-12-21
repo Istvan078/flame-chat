@@ -60,12 +60,7 @@
 
     <!-- SEARCHBAR -->
     <section class="searchbar">
-      <ion-input
-        class="searchbar__input"
-        [placeholder]="'mainPage.search' | translate"
-      >
-        <ion-icon slot="start" name="search-outline"></ion-icon>
-      </ion-input>
+      <app-people-search class="searchbar__search" />
     </section>
 
     <!-- POST FEED SECTION -->
@@ -202,70 +197,10 @@
         </div> -->
       </section>
 
-      <!-- FRIEND SUGGESTIONS SECTION -->
-      <section class="friend-suggestions-section">
-        <div class="friend-suggestions-section__header">
-          <ion-icon
-            name="person-outline"
-            class="u-icon-medium u-color-primary"
-          ></ion-icon>
-          <h3 class="heading-tertiary">
-            {{ 'user.suggestedFriends' | translate }}
-          </h3>
-          <button class="btn btn--show-all-online u-margin-left-auto">
-            {{ 'mainPage.viewAll' | translate }}
-            <ion-icon slot="end" name="chevron-forward-outline"></ion-icon>
-          </button>
-        </div>
-        <div class="friend-suggestions-section__content">
-          <div class="img-wrapper img-wrapper--rounded">
-            <img
-              class="img-wrapper__img"
-              [src]="userProfile.profilePicture"
-              [alt]="'user.profilePic' | translate"
-            />
-          </div>
-          <div>
-            <h4 class="heading-quaternary">Szabó Máté</h4>
-            <span class="text-muted">
-              {{ 'mainPage.friendSuggestions.oneMutualFriend' | translate }}
-            </span>
-          </div>
-          <button type="button" class="btn btn--sign-friend">
-            <ion-icon
-              class="u-icon-medium"
-              slot="start"
-              name="add-outline"
-            ></ion-icon>
-            {{ 'user.signAsFriend' | translate }}
-          </button>
+      <app-friend-requests class="friend-requests-section" />
 
-          <div class="img-wrapper img-wrapper--rounded">
-            <img
-              class="img-wrapper__img"
-              [src]="userProfile.profilePicture"
-              [alt]="'user.profilePic' | translate"
-            />
-          </div>
-          <div>
-            <h4 class="heading-quaternary">Varga Lilla</h4>
-            <span class="text-muted">
-              {{
-                'mainPage.friendSuggestions.mutualFriends'
-                  | translate: { count: 2 }
-              }}
-            </span>
-          </div>
-          <button type="button" class="btn btn--sign-friend">
-            <ion-icon
-              class="u-icon-medium"
-              slot="start"
-              name="add-outline"
-            ></ion-icon>
-            {{ 'user.signAsFriend' | translate }}
-          </button>
-        </div>
-      </section>
+      <!-- FRIEND SUGGESTIONS SECTION -->
+      <app-friend-suggestions class="friend-suggestions-section" />
 
       <!-- NOTIFICATIONS SECTION -->
       <section class="notifications-section">

@@ -13,7 +13,6 @@ export class ChatModalComponent {
   @Output() reactionSelected = new EventEmitter<any>();
 
   setReactionForMsg(reaction: any) {
-    console.log('Reaction selected:', reaction);
     this.reactionSelected.emit( reaction );
   }
 }

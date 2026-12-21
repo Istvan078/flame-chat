@@ -7,10 +7,17 @@ import fileParser from 'express-multipart-file-parser';
 import webpush from 'web-push';
 import cors from 'cors';
 import {
+  onDocumentCreated,
   onDocumentDeleted,
   onDocumentWritten,
 } from 'firebase-functions/v2/firestore';
 import { updatePresenceAccess } from './utils/presence-access.js';
+import {
+  computeAllSuggestions,
+  initialSuggestionsFor,
+  syncFriendLists,
+} from './utils/friend-suggestions.js';
+import { createFriendshipId, isValidMemberUid } from './utils/friendships.js';
 admin.initializeApp();
 
 const app = express();
@@ -149,6 +156,35 @@ app.get('/users/:uid/claims', (req, res) => {
       console.error('Hiba történt a felhasználó lekérdezésekor:', error);
       res.sendStatus(500);
     });
+});
+
+app.post('/friends/block', async (req, res) => {
+  const callerUid = req.user.uid;
+  const targetUid = req.body?.uid;
+  if (
+    !isValidMemberUid(callerUid) ||
+    !isValidMemberUid(targetUid) ||
+    targetUid === callerUid
+  )
+    return res.sendStatus(400);
+
+  const db = admin.firestore();
+  const friendshipId = createFriendshipId(callerUid, targetUid);
+  try {
+    const batch = db.batch();
+    batch.delete(db.doc(`friendships/${friendshipId}`));
+    batch.set(
+      db.doc(`profiles/${callerUid}/private/info`),
+      { blockedPeople: admin.firestore.FieldValue.arrayUnion(targetUid) },
+      { merge: true },
+    );
+    await batch.commit();
+    await updatePresenceAccess(friendshipId);
+    res.json({ blocked: targetUid });
+  } catch (error) {
+    console.error('Hiba történt a tiltáskor:', error);
+    res.sendStatus(500);
+  }
 });
 
 // const vapidKeys = {
@@ -293,20 +329,55 @@ export const cleanupDeletedPost = onDocumentDeleted(
   },
 );
 
+const acceptedStatusChanged = event =>
+  (event.data?.before?.get('status') === 'accepted') !==
+  (event.data?.after?.get('status') === 'accepted');
+
 export const syncPresenceAccess = onDocumentWritten(
   {
     document: 'friendships/{friendshipId}',
     maxInstances: 2,
-    retry: false,
+    retry: true,
   },
   async event => {
-    const before = event.data?.before;
-    const after = event.data?.after;
-
-    const wasAccepted = before?.data()?.status === 'accepted';
-    const isAccepted = after?.data()?.status === 'accepted';
-    if (wasAccepted === isAccepted) return;
-
+    if (!acceptedStatusChanged(event)) return;
     await updatePresenceAccess(event.params.friendshipId);
+  },
+);
+
+export const syncFriendGraph = onDocumentWritten(
+  {
+    document: 'friendships/{friendshipId}',
+    maxInstances: 2,
+    retry: true,
+  },
+  async event => {
+    if (!acceptedStatusChanged(event)) return;
+    await syncFriendLists(event.params.friendshipId);
+  },
+);
+
+export const refreshFriendSuggestions = onSchedule(
+  {
+    schedule: '0 3 * * *',
+    timeZone: 'Europe/Budapest',
+    timeoutSeconds: 300,
+  },
+  async () => {
+    const result = await computeAllSuggestions();
+    console.log(
+      `Javaslatok frissítve: ${result.users} user, ${result.writes.length} írás, ${result.deletes.length} törlés`,
+    );
+  },
+);
+
+export const initFriendSuggestions = onDocumentCreated(
+  {
+    document: 'profiles/{uid}',
+    maxInstances: 2,
+    retry: true,
+  },
+  async event => {
+    await initialSuggestionsFor(event.params.uid);
   },
 );

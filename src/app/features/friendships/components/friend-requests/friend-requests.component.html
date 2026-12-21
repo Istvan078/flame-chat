@@ -1,0 +1,43 @@
+@if (friendshipState.incomingRequestsCount()) {
+  <section class="people-panel">
+    <header class="people-panel__header">
+      <ion-icon name="person-add-outline" aria-hidden="true"></ion-icon>
+      <h3 class="heading-tertiary">
+        Beérkezett jelölések ({{ friendshipState.incomingRequestsCount() }})
+      </h3>
+    </header>
+
+    <div class="people-panel__content card">
+      @for (
+        request of friendshipState.incomingRequests();
+        track request.id;
+        let i = $index
+      ) {
+        <app-person-row [uid]="friendshipState.otherMember(request)">
+          <button
+            friend-req-actions
+            type="button"
+            class="btn btn--primary btn--small"
+            [disabled]="isBusy(request)"
+            (click)="friendshipState.accept(request)"
+          >
+            <ion-icon name="checkmark-outline"></ion-icon>
+            Elfogadás
+          </button>
+          <button
+            friend-req-actions
+            type="button"
+            class="btn btn--outline btn--small"
+            [disabled]="isBusy(request)"
+            (click)="friendshipState.decline(request)"
+          >
+            Elutasítás
+          </button>
+        </app-person-row>
+        @if (friendshipState.incomingRequests().length - 1 !== i) {
+          <app-divider></app-divider>
+        }
+      }
+    </div>
+  </section>
+}

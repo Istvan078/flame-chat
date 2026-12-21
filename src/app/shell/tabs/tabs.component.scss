@@ -29,7 +29,6 @@ ion-tab-bar {
   padding: 0;
   border-top: 1px solid #ddd;
   flex-basis: 100%;
-  // z-index: 1000;
 
   button {
     display: flex;
@@ -59,4 +58,8 @@ ion-tab-bar {
       text-shadow: 0px 0px 3px rgba($color-secondary, 0.32);
     }
   }
+}
+
+ion-badge {
+  padding: 0.2rem 0.3rem;
 }

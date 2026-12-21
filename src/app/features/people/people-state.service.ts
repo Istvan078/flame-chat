@@ -132,7 +132,6 @@ export class PeopleStateService {
   getFriends() {
     return this.base.getFriends(this.forUserSubject.userProfile.key).pipe(
       map(val => {
-        console.log(`****GET FRIENDS LEFUTOTT****`);
         if (val.length) this.userFriends = val;
         if (this.userFriends.length) {
           this.setUserFriendsArray(this.userFriends);
@@ -146,7 +145,6 @@ export class PeopleStateService {
   getFriendsForNotifUpdate() {
     return this.base.getFriends(this.userProfile.key)?.pipe(
       map(frs => {
-        console.log(`**GetFriendsForNotiUpdate**`);
         const friends = frs;
         let friendProfile: any = {};
         const seenMeArr = friends
@@ -192,7 +190,6 @@ export class PeopleStateService {
     // objektum ami segít kiszűrni a duplikációkat a tömbből
     const seenFriendIds: any = {};
     const friendsWithNewMess: any[] = [];
-    console.log(this.archFriendsUidsArr);
     showFriendsMess = allFriendsAndNMessFromArr.filter((fr, i) => {
       if (
         (fr?.archived &&
@@ -218,7 +215,6 @@ export class PeopleStateService {
       }
       return false;
     });
-    console.log(showFriendsMess);
     friendsWithNewMess.sort((a, b) => b?.newMessSentTime - a?.newMessSentTime);
     const didntSendMsgToMeArr = showFriendsMess
       .filter(fr => !fr.newMessageNumber && !fr.newMessSentTime)
@@ -228,10 +224,8 @@ export class PeopleStateService {
       .sort((a, b) => b.newMessSentTime - a.newMessSentTime);
     showFriendsMess = [...sentMsgToMeArr, ...didntSendMsgToMeArr];
     showFriendsMess.unshift(...friendsWithNewMess);
-    console.log('***ISMERŐS ÜZENETFEJEK SZŰRVE(FSM)***');
     if (this.forUserSubject.archivedFriends?.length)
       this.subjectValueTransfer(this.forUserSubject, this.userSubject);
-    console.log(showFriendsMess);
     return showFriendsMess;
   }
 

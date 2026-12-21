@@ -1,6 +1,5 @@
 import { PostFormService } from 'src/app/features/posts/post-form.service';
 import {
-  AfterContentInit,
   Component,
   DestroyRef,
   inject,
@@ -25,7 +24,7 @@ import { PeopleStateService } from 'src/app/features/people/people-state.service
   standalone: true,
   imports: [SharedModule],
 })
-export class PostsComponent implements OnInit, AfterContentInit {
+export class PostsComponent implements OnInit {
   private postFormService = inject(PostFormService);
 
   @ViewChild('ngcontent') ngcontent: any;
@@ -71,9 +70,6 @@ export class PostsComponent implements OnInit, AfterContentInit {
       });
   }
 
-  ngAfterContentInit(): void {
-    console.log(this.ngcontent);
-  }
   addPictures(event: any) {
     this.chosenFiles = this.fBuilder.control(event.target.files);
     (this.publishForm.get('pictures') as FormArray).clear();

@@ -164,7 +164,7 @@ export class PeopleService {
     this.refUser.remove(file.key).then(() => {
       const picturePath = `${this.basePath}/${user.displayName}/${file.name}`;
       const storegeRef = this.fireStorage.ref(picturePath);
-      storegeRef.delete().subscribe(() => console.log('Kép sikeres törlése'));
+      storegeRef.delete().subscribe();
     });
   }
 

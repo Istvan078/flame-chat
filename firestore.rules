@@ -79,11 +79,12 @@ service cloud.firestore {
     // PROFILES
     // A mezőlisták egyezzenek a profile.model.ts-ben lévőkkel.
     function isValidPublicProfile(data) {
-      return data.keys().hasOnly(['displayName', 'profilePicture', 'gender', 'visibility'])
+      return data.keys().hasOnly(['displayName', 'profilePicture', 'gender', 'visibility', 'searchName'])
         && (!('displayName' in data) || data.displayName is string)
         && (!('profilePicture' in data) || data.profilePicture is string)
         && (!('gender' in data) || data.gender is string)
-        && (!('visibility' in data) || data.visibility is bool);
+        && (!('visibility' in data) || data.visibility is bool)
+        && (!('searchName' in data) || (data.searchName is string && data.searchName.size() <= 60));
     }
 
     function isValidPrivateProfile(data) {
@@ -104,10 +105,25 @@ service cloud.firestore {
       }
     }
 
+    match /friendSuggestions/{uid} {
+      allow read: if isOwner(uid);
+    }
+
     match /friendships/{friendshipId} {
       function isParticipant() {
         return request.auth != null
           && request.auth.uid in resource.data.members;
+      }
+
+      function hasBlocked(uid, otherUid) {
+        let path = /databases/$(database)/documents/profiles/$(uid)/private/info;
+        return exists(path)
+          && otherUid in get(path).data.get('blockedPeople', []);
+      }
+
+      function isBlockedBetween(members) {
+        return hasBlocked(members[0], members[1])
+          || hasBlocked(members[1], members[0]);
       }
 
       function isValidRequest() {
@@ -143,7 +159,8 @@ service cloud.firestore {
       allow read: if isParticipant();
 
       allow create: if request.auth != null
-        && isValidRequest();
+        && isValidRequest()
+        && !isBlockedBetween(request.resource.data.members);
 
       allow update: if isParticipant()
         && resource.data.status == 'pending'
@@ -152,7 +169,8 @@ service cloud.firestore {
         && request.resource.data.acceptedAt == request.time
         && request.resource.data.diff(resource.data)
           .affectedKeys()
-          .hasOnly(['status', 'acceptedAt']);
+          .hasOnly(['status', 'acceptedAt'])
+        && !isBlockedBetween(resource.data.members);
 
       allow delete: if isParticipant();
 }

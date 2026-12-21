@@ -139,7 +139,6 @@ export class UserProfileComponent implements AfterViewInit, OnInit, OnDestroy {
         (this.chosenProfPic as any) = this.chosenProfPicFromUploads;
       }
 
-      console.log('fut a chosenProfilePicInterval');
       if (this.index < this.filteredProfilePicsArr.length - 1)
         this.isRightArrow = true;
     }, 1000);
@@ -156,7 +155,6 @@ export class UserProfileComponent implements AfterViewInit, OnInit, OnDestroy {
           await user?.updateProfile({
             displayName: this.userProf.displayName,
           });
-          console.log('SIKERES FELHASZNÁLÓI PROFIL FRISSÍTÉS');
         }
         if (!this.userProf.age) this.userProf.ageCalc();
         if (this.profilePhotoUrl) {
@@ -198,7 +196,6 @@ export class UserProfileComponent implements AfterViewInit, OnInit, OnDestroy {
     const quality = 0.8; // Tömörítési szint (0.0 - 1.0)
     resizeImage(this.profilePhoto, maxWidth, maxHeight, quality)
       .then(resizedBlob => {
-        console.log(resizedBlob);
         const resizedFile = new File([resizedBlob], this.profilePhoto.name, {
           type: 'image/jpg',
         });
@@ -214,11 +211,10 @@ export class UserProfileComponent implements AfterViewInit, OnInit, OnDestroy {
                 centered: true,
               });
               fileModal.componentInstance.picturesUploaded = true;
-              console.log('****SIKERES FELTÖLTÉS****');
             }
           });
       })
-      .catch(err => console.log(err));
+      .catch(err => console.error(err));
   }
 
   ///////////////////////////// TESZT ALATT VAN ////////////////////
@@ -292,7 +288,6 @@ export class UserProfileComponent implements AfterViewInit, OnInit, OnDestroy {
       this.filteredProfilePicsArr.unshift(deletedProfPicUrlArr[0]);
       this.profilePicsArr = this.filteredProfilePicsArr.slice(0, 1);
       this.fadeIn();
-      console.log(this.profilePicsArr);
     }, 100);
   }
 
@@ -336,7 +331,6 @@ export class UserProfileComponent implements AfterViewInit, OnInit, OnDestroy {
       this.userProf.key,
     );
     this.profiles.saveProfile(this.userProf.uid, { profilePicture: picUrl });
-    console.log('sikeres update');
   }
 
   ngOnDestroy(): void {

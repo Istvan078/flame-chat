@@ -1,0 +1,31 @@
+<div class="sheet-container">
+  <div class="friend-header">
+    <ion-avatar>
+      <img [src]="friend.profilePicture" alt="" />
+    </ion-avatar>
+
+    <div>
+      <h2>{{ friend.displayName }}</h2>
+      <span>Ismerős</span>
+    </div>
+  </div>
+
+  <button class="action" (click)="selectAction('profile')">
+    <ion-icon name="person-outline"></ion-icon>
+    <span>Profil megtekintése</span>
+  </button>
+
+  <div class="divider"></div>
+
+  <button class="action danger" (click)="selectAction('remove')">
+    <ion-icon name="person-remove-outline"></ion-icon>
+    <span>Ismerős eltávolítása</span>
+  </button>
+
+  <button class="action danger" (click)="selectAction('block')">
+    <ion-icon name="ban-outline"></ion-icon>
+    <span>Letiltás</span>
+  </button>
+
+  <button class="cancel-button" (click)="cancel()">Mégse</button>
+</div>

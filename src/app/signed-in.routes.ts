@@ -17,6 +17,13 @@ export const signedInRoutes: Routes = [
             mod => mod.MessagedFriendsComponent,
           ),
       },
+      {
+        path: 'friends',
+        loadComponent: () =>
+          import('./features/friendships/friends-page/friends-page.component').then(
+            mod => mod.FriendsPageComponent,
+          ),
+      },
       { path: 'main-menu', component: MainMenuComponent },
       {
         path: 'main-menu/blocked-users',
@@ -37,6 +44,13 @@ export const signedInRoutes: Routes = [
         loadComponent: () =>
           import('./features/settings/language/language.component').then(
             m => m.LanguageComponent,
+          ),
+      },
+      {
+        path: 'main-menu/privacy',
+        loadComponent: () =>
+          import('./features/settings/privacy/privacy.component').then(
+            m => m.PrivacyComponent,
           ),
       },
     ],

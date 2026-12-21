@@ -143,7 +143,6 @@ export class MessagedFriendsComponent implements OnInit, OnDestroy {
         this.userProfiles = AllUserDtls.userProfiles;
         this.userProfile = AllUserDtls.userProfile;
         this.userFriends = AllUserDtls.userFriends!;
-        console.log('ÖSSZES FELHASZNÁLÓ ADAT MEGÉRKEZETT A UTIL SERVICE-TŐL');
         this.utilService.forUserSubject.userProfile = this.userProfile;
         this.utilService.forUserSubject.userProfiles = this.userProfiles;
         this.utilService.forUserSubject.userFriends = this.userFriends;
@@ -188,7 +187,6 @@ export class MessagedFriendsComponent implements OnInit, OnDestroy {
         if (obj.showFriendsMess) {
           this.showFriendsMess = obj.showFriendsMess;
           setTimeout(() => {
-            console.log(`SHOWF LEFUTITT SUBJECTNÉL`);
             this.showFriendsMess = this.utilService.filterShowFriendsMessArr(
               this.haventSeenMessagesArr!,
               this.showFriendsMess,
@@ -272,7 +270,6 @@ export class MessagedFriendsComponent implements OnInit, OnDestroy {
     );
     deletedFriend.messaging = false;
     this.isRemoveFrFromShowFriendsMess = false;
-    console.log('Üzenetek a barattal törölve az adatbázisból.');
   }
 
   areFriendsOnline() {
@@ -481,7 +478,6 @@ export class MessagedFriendsComponent implements OnInit, OnDestroy {
           }
         });
 
-        console.log(`****GETNEWMESS FILTERSHOWFRMS****`);
         this.userFriends?.map((fr, ind) => {
           if (fr?.messaging) {
             const msgsObs = this.base.getUserMessagesRefactored(

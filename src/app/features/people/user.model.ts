@@ -5,11 +5,6 @@ type Claims = {
   superAdmin: boolean;
 };
 
-type Position = {
-  position: string;
-  time: number;
-};
-
 export interface Friends {
   displayName?: string;
   email?: string;
@@ -64,6 +59,8 @@ export class UserClass {
   public pushNotificationsOn?: boolean;
   public blockedPeople?: string[];
   public blockedFromApp?: boolean;
+  public appVersion: number = 1;
+
   constructor(
     public surname: string = '',
     public firstname: string = '',
@@ -73,9 +70,6 @@ export class UserClass {
     public pictures: { name: string; url: string }[] = [],
     public profilePicture: string = '',
     public visibility: boolean = true,
-    public appVersion: number = 1,
-    public positions: Position[] = [],
-    public curPosition: string = ''
   ) {
     this.claims = {
       basic: true,
@@ -110,8 +104,6 @@ export class UserClass {
 
     if (this.birthDate.includes('.'))
       birthDate = this.birthDate.trim().split('.');
-    console.log(dateArr);
-    console.log(birthDate);
     const actDateObj = {
       year: Number(dateArr[0].trim().substring(0, 4)),
       month: Number(dateArr[1].trim().substring(0, 2)),
@@ -131,6 +123,5 @@ export class UserClass {
       birthDateObj.year -
       (birthDateObj.month * 30 - actDateObj.month * 30) / 360;
     this.age = Math.floor(this.age);
-    console.log(this.age);
   }
 }

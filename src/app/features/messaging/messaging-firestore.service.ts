@@ -114,16 +114,13 @@ export class MessagingFirestoreService {
       next: mD => {
         if (mD.name === file.name) {
           upload.cancel();
-          console.log(mD.name, 'Már létezik ilyen fájl, feltöltés megszakítva');
           storageRef.getDownloadURL().subscribe(url => {
             const urlObj = { url, fileName: file.name };
             this.filesSubject.next(urlObj);
-            console.log('url átadva');
           });
         }
       },
       error: () => {
-        console.log('Fájl nem létezik az adatbázisban');
         upload
           .snapshotChanges()
           .pipe(
@@ -131,11 +128,10 @@ export class MessagingFirestoreService {
               storageRef.getDownloadURL().subscribe((url: string) => {
                 const urlObj = { url, fileName: file.name };
                 this.filesSubject.next(urlObj);
-                console.log('url átadva');
               });
             }),
           )
-          .subscribe(() => console.log('url átadva'));
+          .subscribe();
       },
     });
 

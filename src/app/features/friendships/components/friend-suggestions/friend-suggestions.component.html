@@ -1,0 +1,62 @@
+<section class="people-panel">
+  <header class="people-panel__header">
+    <ion-icon name="person-outline" aria-hidden="true"></ion-icon>
+    <h3 class="heading-tertiary">{{ 'user.suggestedFriends' | translate }}</h3>
+
+    @if (canShowAll()) {
+      <button
+        type="button"
+        class="people-panel__toggle"
+        [attr.aria-expanded]="showAll()"
+        (click)="toggleShowAll()"
+      >
+        {{ (showAll() ? 'friends.showLess' : 'mainPage.viewAll') | translate }}
+      </button>
+    }
+  </header>
+
+  <div class="people-panel__content card">
+    @for (
+      suggestion of visibleSuggestions();
+      track suggestion.uid;
+      let i = $index
+    ) {
+      <app-person-row [uid]="suggestion.uid">
+        @if (suggestion.mutualCount === 1) {
+          <span suggestions__span>
+            {{ 'mainPage.friendSuggestions.oneMutualFriend' | translate }}
+          </span>
+        } @else if (suggestion.mutualCount > 1) {
+          <span suggestions__span>
+            {{
+              'mainPage.friendSuggestions.mutualFriends'
+                | translate: { count: suggestion.mutualCount }
+            }}
+          </span>
+        }
+        <button
+          actions
+          type="button"
+          class="btn btn--outline btn--small"
+          [disabled]="isBusy(suggestion.uid)"
+          (click)="friendshipState.sendRequest(suggestion.uid)"
+        >
+          <ion-icon name="person-add-outline" aria-hidden="true"></ion-icon>
+          {{ 'user.signAsFriend' | translate }}
+        </button>
+      </app-person-row>
+      @if (visibleSuggestions().length - 1 !== i) {
+        <app-divider></app-divider>
+      }
+    } @empty {
+      <p class="people-panel__info" role="status">
+        {{
+          (state.loading()
+            ? 'friends.suggestions.loading'
+            : 'friends.suggestions.empty'
+          ) | translate
+        }}
+      </p>
+    }
+  </div>
+</section>

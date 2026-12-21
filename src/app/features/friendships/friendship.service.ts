@@ -4,9 +4,12 @@ import {
   Injectable,
   runInInjectionContext,
 } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
 import firebase from 'firebase/compat/app';
-import { FriendshipData } from './friendship.model';
+import { firstValueFrom } from 'rxjs';
+import { Environments } from 'src/app/environments';
+import { FriendshipData, FriendSuggestionsData } from './friendship.model';
 
 @Injectable({
   providedIn: 'root',
@@ -14,6 +17,7 @@ import { FriendshipData } from './friendship.model';
 export class FriendshipService {
   private readonly firestore = inject(AngularFirestore);
   private readonly injector = inject(EnvironmentInjector);
+  private readonly http = inject(HttpClient);
 
   private readonly collectionPath = 'friendships';
 
@@ -64,6 +68,22 @@ export class FriendshipService {
           ref.where('members', 'array-contains', uid),
         )
         .valueChanges({ idField: 'id' }),
+    );
+  }
+
+  watchSuggestions(uid: string) {
+    return runInInjectionContext(this.injector, () =>
+      this.firestore
+        .doc<FriendSuggestionsData>(`friendSuggestions/${uid}`)
+        .valueChanges(),
+    );
+  }
+
+  blockUser(friendUid: string): Promise<unknown> {
+    return firstValueFrom(
+      this.http.post(`${Environments.API_URL}friends/block`, {
+        uid: friendUid,
+      }),
     );
   }
 }

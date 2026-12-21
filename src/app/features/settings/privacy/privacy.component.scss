@@ -1,0 +1,12 @@
+@use 'src/styles/_styles.scss' as *;
+
+.delete-text {
+  color: $color-danger;
+}
+
+app-divider {
+  --divider-height: 0.1rem;
+  --divider-color: #{$color-border};
+  --divider-width: 71%;
+  transform: translateX(7.2rem);
+}

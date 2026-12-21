@@ -76,11 +76,9 @@ export class PushNotificationsService {
             rej('Nincs feliratkozás');
           } else {
             docs.forEach((doc: any) => {
-              console.log(doc.id, doc.data());
               const deletedDoc = this.document(notiSubPath, doc.id)
                 .delete()
                 .then(() => {
-                  console.log('törlés');
                   res('');
                 });
             });

@@ -1,0 +1,43 @@
+@use 'src/styles/_styles.scss' as *;
+
+.person-row {
+  &__online-status {
+    &--1 {
+      color: $color-dark-green;
+    }
+    &--2 {
+      color: $color-text;
+    }
+  }
+
+  &__identity {
+    position: relative;
+  }
+
+  &__dot {
+    position: absolute;
+    display: inline-block;
+    right: 0;
+    bottom: 0;
+    width: 1.4rem;
+    aspect-ratio: 1;
+    border: 2px solid $color-card;
+    border-radius: 50%;
+    background: $color-dark-green;
+  }
+}
+
+.person-row__actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn {
+  padding: 0;
+}
+
+.request__actions {
+  margin-top: 0.8rem;
+  display: flex;
+  gap: 0.5rem;
+}

@@ -1,0 +1,57 @@
+<div class="person-row card__row">
+  <button
+    type="button"
+    class="person-row__identity btn"
+    [disabled]="!profile()"
+    (click)="openProfile()"
+  >
+    <app-person-avatar
+      [name]="profile()?.displayName ?? ''"
+      [photo]="profile()?.profilePicture ?? ''"
+    />
+    @if (presence() === 'online') {
+      <span class="person-row__dot"></span>
+    }
+  </button>
+
+  <ng-container class="person-row__text">
+    @if (profile(); as person) {
+      <div>
+        <h4 class="person-row__name heading-quaternary">
+          {{ person.displayName }}
+        </h4>
+
+        <div class="sent-request">
+          <ng-content select="[sent-request__span]"></ng-content>
+        </div>
+
+        <div class="suggestions">
+          <ng-content select="[suggestions__span]"></ng-content>
+        </div>
+
+        <div class="request__actions">
+          <ng-content select="[friend-req-actions]"></ng-content>
+        </div>
+
+        @if (presence() === 'online') {
+          <p class="text-muted person-row__online-status--1">Elérhető</p>
+        }
+        @if (presence() === 'offline') {
+          <p class="text-muted person-row__online-status--2">Nem elérhető</p>
+        }
+      </div>
+    } @else if (loading()) {
+      <p
+        class="person-row__name person-row__name--loading"
+        aria-hidden="true"
+      ></p>
+    } @else {
+      <p class="person-row__name">
+        {{ 'friends.unknownUser' | translate }}
+      </p>
+    }
+  </ng-container>
+
+  <ng-content select="[subtitle]" />
+  <div class="person-row__actions"><ng-content select="[actions]" /></div>
+</div>

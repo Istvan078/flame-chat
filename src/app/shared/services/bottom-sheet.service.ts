@@ -16,15 +16,16 @@ export interface SheetOptions {
   initialBreakpoint?: number;
   handle?: boolean;
   component?: ComponentType<any>;
-  componentProps?: {
-    [index: string]: string | undefined | object;
-    title?: string;
-    description?: string;
-    icon?: string;
-    confirmText?: string;
-    cancelText?: string;
-    textAreaPlaceholder?: string;
-  };
+  componentProps?:
+    | Record<string, unknown>
+    | {
+        title?: string;
+        description?: string;
+        icon?: string;
+        confirmText?: string;
+        cancelText?: string;
+        textAreaPlaceholder?: string;
+      };
 }
 
 const DEFAULTS: Required<Omit<SheetOptions, 'icon'>> = {
@@ -48,6 +49,39 @@ const DEFAULTS: Required<Omit<SheetOptions, 'icon'>> = {
 export class BottomSheetService {
   private readonly modalCtrl = inject(ModalController);
   private activeModal: HTMLIonModalElement | null = null;
+
+  async open<T = unknown>(
+    options: SheetOptions,
+  ): Promise<{ data?: T; role?: string }> {
+    const opts = {
+      ...DEFAULTS,
+      cssClass: 'bottom-sheet',
+      ...options,
+    };
+
+    await this.dismissActive();
+
+    const sheet = await this.modalCtrl.create({
+      component: opts.component,
+      componentProps: opts.componentProps,
+      cssClass: opts.cssClass,
+      animated: opts.animated,
+      backdropDismiss: opts.backdropDismiss,
+      breakpoints: opts.breakpoints,
+      initialBreakpoint: opts.initialBreakpoint,
+      handle: opts.handle,
+    });
+
+    this.activeModal = sheet;
+
+    try {
+      await sheet.present();
+
+      return await sheet.onDidDismiss();
+    } finally {
+      if (this.activeModal === sheet) this.activeModal = null;
+    }
+  }
 
   async confirm(
     options: SheetOptions = {},

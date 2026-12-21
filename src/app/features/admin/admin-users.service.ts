@@ -47,8 +47,6 @@ export class AdminUsersService {
       .post(this.usersApiUrl + 'setCustomClaims', body, {
         headers: this.httpHeaders,
       })
-      .subscribe({
-        next: () => console.log('A claims beállítása sikeres!'),
-      });
+      .subscribe();
   }
 }

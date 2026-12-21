@@ -134,6 +134,62 @@
     "favourites": "Kedvencek",
     "newMessage": "Új üzenet"
   },
+  "friends": {
+    "unknownUser": "Ismeretlen felhasználó",
+    "showLess": "Kevesebb",
+    "requests": {
+      "title": "Ismerősnek jelöltek"
+    },
+    "suggestions": {
+      "loading": "Javaslatok betöltése...",
+      "empty": "Most nincs új javaslat. Keress rá ismerőseidre név szerint a keresőben."
+    },
+    "list": {
+      "title": "Ismerőseid",
+      "message": "Üzenet",
+      "loading": "Ismerősök betöltése...",
+      "empty": "Még nincs ismerősöd. Nézd meg a javaslatokat, vagy keress rá valakire név szerint."
+    },
+    "sent": {
+      "title": "Elküldött jelölések",
+      "waiting": "Válaszra vár",
+      "cancel": "Visszavonás"
+    },
+    "relation": {
+      "friend": "Ismerős",
+      "outgoing": "Elküldve"
+    },
+    "removeDialog": {
+      "title": "Törlöd az ismerőseid közül: {{name}}?",
+      "description": "Nem látjátok többé egymás online állapotát, és újra jelölnötök kell egymást.",
+      "confirm": "Törlés",
+      "cancel": "Mégse"
+    },
+    "blockDialog": {
+      "title": "Letiltod: {{name}}?",
+      "description": "Az ismerősségetek megszűnik, és nem tud újra ismerősnek jelölni.",
+      "confirm": "Letiltás",
+      "cancel": "Mégse"
+    },
+    "toast": {
+      "loadFailed": "Az ismerősök betöltése sikertelen.",
+      "requestSent": "Jelölés elküldve.",
+      "requestFailed": "A jelölés nem sikerült.",
+      "accepted": "Mostantól ismerősök vagytok.",
+      "declined": "Jelölés elutasítva.",
+      "cancelled": "Jelölés visszavonva.",
+      "removed": "Ismerős törölve.",
+      "blocked": "Letiltottad.",
+      "actionFailed": "A művelet nem sikerült. Próbáld újra."
+    },
+    "search": {
+      "failed": "A keresés nem sikerült.",
+      "placeholder": "Ismerősök keresése...",
+      "minChars": "Írj be legalább 2 betűt.",
+      "searching": "Keresés...",
+      "noResults": "Nincs találat."
+    }
+  },
   "menu": {
     "online": "Elerhető",
     "offline": "Nem látható",
@@ -163,6 +219,7 @@
   "bottom-nav": {
     "messages": "Üzenetek",
     "mainPage": "Kezdőlap",
+    "friends": "Ismerősök",
     "menu": "Menü"
   },
   "directions": {

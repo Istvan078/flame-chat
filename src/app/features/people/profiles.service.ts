@@ -5,12 +5,16 @@ import {
   runInInjectionContext,
 } from '@angular/core';
 import { AngularFirestore } from '@angular/fire/compat/firestore';
+import { map, Observable } from 'rxjs';
 import {
   PRIVATE_PROFILE_FIELDS,
+  PrivateProfile,
   ProfileFields,
+  ProfileSummary,
   PUBLIC_PROFILE_FIELDS,
   PublicProfile,
 } from './profile.model';
+import { toSearchName } from './search-name';
 
 @Injectable({
   providedIn: 'root',
@@ -22,6 +26,8 @@ export class ProfilesService {
   async saveProfile(uid: string, data: ProfileFields): Promise<void> {
     if (!uid) return;
     const publicData = pickFields(data, PUBLIC_PROFILE_FIELDS);
+    if (data.displayName != null)
+      publicData.searchName = toSearchName(data.displayName);
     const privateData = pickFields(data, PRIVATE_PROFILE_FIELDS);
     const hasPublic = Object.keys(publicData).length > 0;
     const hasPrivate = Object.keys(privateData).length > 0;
@@ -56,6 +62,39 @@ export class ProfilesService {
     });
     if (!snapshot.exists) return null;
     return snapshot.data() as PublicProfile;
+  }
+
+  watchBlockedPeople(uid: string): Observable<string[]> {
+    return runInInjectionContext(this.injector, () =>
+      this.fireStore
+        .doc<Partial<PrivateProfile>>(`profiles/${uid}/private/info`)
+        .valueChanges(),
+    ).pipe(
+      map(info =>
+        Array.isArray(info?.blockedPeople) ? info.blockedPeople : [],
+      ),
+    );
+  }
+
+  async searchProfiles(prefix: string, limit = 10): Promise<ProfileSummary[]> {
+    const snapshot = await runInInjectionContext(this.injector, () =>
+      this.fireStore.firestore
+        .collection('profiles')
+        .where('searchName', '>=', prefix)
+        .where('searchName', '<=', `${prefix}\uf8ff`)
+        .orderBy('searchName')
+        .limit(limit)
+        .get(),
+    );
+
+    return snapshot.docs.map(doc => {
+      const data = doc.data() as Partial<PublicProfile>;
+      return {
+        uid: doc.id,
+        displayName: data.displayName || '',
+        profilePicture: data.profilePicture || '',
+      };
+    });
   }
 }
 

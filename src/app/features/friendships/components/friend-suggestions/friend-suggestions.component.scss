@@ -1,0 +1,20 @@
+@use 'src/styles/_styles.scss' as *;
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.people-panel {
+  gap: 0;
+  &__header {
+    margin: 0 1rem;
+  }
+}
+
+app-divider {
+  --divider-width: 92%;
+  --divider-height: 0.5px;
+  --divider-color: #{$color-border};
+  transform: translateX(3%);
+}
